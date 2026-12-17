@@ -2,6 +2,8 @@
 
 Craft Daily Notes behält Get, Add, Update und Delete für Tasks. Craft Documents v2 bietet diese Operationen unter All Documents (Space) → Task.
 
+**Noch nicht veröffentlicht.** In Craft Daily Notes akzeptiert Task → Delete im Feld Task IDs eine einzelne ID, eine kommagetrennte Liste oder ein JSON-Array aus ID-Strings. Enthält die Liste einen leeren oder ungültigen Eintrag, stoppt der Node vor dem Löschen.
+
 Get: Wähle Active, Upcoming, Inbox, Logbook oder Document. Der Dokumentbereich im Space-Node benötigt ein Dokument, ausgewählt über Name oder ID. Update/Delete verwenden eine Task-Auswahl mit Bereichsfilter oder eine direkte Task-ID.
 
 Add: Gib den Inhalt ein und wähle im Space-Node Inbox, Daily Note mit Datum oder Document als Ablageort. Jedes eingehende n8n-Item erzeugt einen Task.

@@ -42,7 +42,6 @@ describe('createCollectionPreSend', () => {
 			);
 			expect(options.body).toEqual({
 				items: [{ title: 'A task', properties: {} }],
-				allowNewSelectOptions: false,
 			});
 		},
 	);

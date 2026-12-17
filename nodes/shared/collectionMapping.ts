@@ -99,7 +99,7 @@ export interface BuildBodyArgs {
 	mode: ResourceMapperMode;
 	mapperValue: IDataObject;
 	relations: RelationEntry[];
-	allowNewSelectOptions: boolean;
+	allowNewSelectOptions?: boolean;
 }
 
 /** Identifies values that Craft should omit rather than send as empty properties. */
@@ -146,7 +146,7 @@ export function buildCollectionItemBody(args: BuildBodyArgs): IDataObject {
 		item[contentKey] = contentValue as IDataObject[string];
 	}
 
-	return mode === 'update'
-		? { itemsToUpdate: [item], allowNewSelectOptions }
-		: { items: [item], allowNewSelectOptions };
+	const body: IDataObject = mode === 'update' ? { itemsToUpdate: [item] } : { items: [item] };
+	if (allowNewSelectOptions === true) body.allowNewSelectOptions = true;
+	return body;
 }

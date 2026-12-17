@@ -5,6 +5,7 @@
  * KEY DIFFERENCE: Uses documentIds filter instead of date range
  */
 import type { INodeProperties } from 'n8n-workflow';
+import { createIdListPreSend } from '../../../shared/idList';
 
 const showOnlyForCollectionList = { operation: ['list'], resource: ['collection'] };
 
@@ -31,14 +32,7 @@ export const collectionListDescription: INodeProperties[] = [
 				filterByDocuments: [true],
 			},
 		},
-		routing: {
-			send: {
-				type: 'query',
-				property: 'documentIds',
-				// Safely parse as JSON array or split by comma
-				value: '={{ $value ? ($value.trim().startsWith("[") ? (() => { try { return JSON.parse($value); } catch { return $value.split(",").map(id => id.trim()).filter(id => id); } })() : $value.split(",").map(id => id.trim()).filter(id => id)) : undefined }}',
-			},
-		},
+		routing: { send: { preSend: [createIdListPreSend('documentIds')] } },
 	},
 	{
 		displayName: 'Filter Mode',

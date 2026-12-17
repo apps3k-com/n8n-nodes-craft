@@ -89,7 +89,6 @@ describe('buildCollectionItemBody', () => {
 					},
 				},
 			],
-			allowNewSelectOptions: false,
 		});
 	});
 	it('update: pulls id, keeps only provided properties', () => {
@@ -101,8 +100,20 @@ describe('buildCollectionItemBody', () => {
 		});
 		expect(body).toEqual({
 			itemsToUpdate: [{ id: 'item-9', properties: { prioritt: '🟡 SOLL' } }],
-			allowNewSelectOptions: false,
 		});
+	});
+	it.each(['add', 'update'] as const)('only sends an explicit opt-in for %s', (mode) => {
+		const args = { schema, mode, mapperValue: { id: 'item', was: 'A' }, relations: [] };
+		expect(buildCollectionItemBody(args)).not.toHaveProperty('allowNewSelectOptions');
+		for (const value of [false, undefined]) {
+			expect(buildCollectionItemBody({ ...args, allowNewSelectOptions: value })).not.toHaveProperty(
+				'allowNewSelectOptions',
+			);
+		}
+		expect(buildCollectionItemBody({ ...args, allowNewSelectOptions: true })).toHaveProperty(
+			'allowNewSelectOptions',
+			true,
+		);
 	});
 	it('throws when updating without an Item ID', () => {
 		expect(() =>

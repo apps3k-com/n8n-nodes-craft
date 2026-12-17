@@ -131,7 +131,50 @@ const assert = require('node:assert/strict');
 				itemSelectionMode: 'selectItem',
 				itemId: locator('item'),
 				columns: { mappingMode: 'defineBelow', value: { title: 'Updated' } },
+				allowNewSelectOptions: false,
 			},
+		],
+		[
+			'Add with default select options',
+			2,
+			{
+				resource: 'collection',
+				operation: 'addItems',
+				collectionId: locator('collection'),
+				columns: { mappingMode: 'defineBelow', value: { title: 'Added' } },
+			},
+		],
+		[
+			'Delete collection item by expression',
+			2,
+			{
+				resource: 'collection',
+				operation: 'deleteItems',
+				collectionId: locator('collection'),
+				idsToDelete: '={{ $json.items[0].id }}',
+			},
+		],
+		[
+			'Delete daily note block by JSON list',
+			2,
+			{
+				resource: 'block',
+				operation: 'delete',
+				blockIds: '={{ JSON.stringify([$json.items[0].id]) }}',
+			},
+			'craftDailyNotes',
+		],
+		[
+			'Add with explicit select opt-in',
+			2,
+			{
+				resource: 'collection',
+				operation: 'addItems',
+				collectionId: locator('daily'),
+				columns: { mappingMode: 'defineBelow', value: { title: 'Daily' } },
+				allowNewSelectOptions: '={{ $json.items.length > 0 }}',
+			},
+			'craftDailyNotes',
 		],
 		[
 			'Legacy collection',
@@ -174,14 +217,14 @@ const assert = require('node:assert/strict');
 			position: [0, 0],
 			parameters: {},
 		},
-		...scenarios.map(([name, version, parameters], index) => ({
+		...scenarios.map(([name, version, parameters, node = 'craftDocuments'], index) => ({
 			id: `node-${index}`,
 			name,
-			type: 'CUSTOM.craftDocuments',
+			type: `CUSTOM.${node}`,
 			typeVersion: version,
 			position: [index * 200 + 200, 0],
 			parameters,
-			credentials: { craftDocumentsApi: { id: 'fixture-credential', name: 'Fixture only' } },
+			credentials: { [`${node}Api`]: { id: `fixture-${node}`, name: node } },
 		})),
 	];
 	const connections = {};
@@ -190,14 +233,14 @@ const assert = require('node:assert/strict');
 	const credentials = path.join(directory, 'credentials.json');
 	await writeFile(
 		credentials,
-		JSON.stringify([
-			{
-				id: 'fixture-credential',
-				name: 'Fixture only',
-				type: 'craftDocumentsApi',
+		JSON.stringify(
+			['craftDocuments', 'craftDailyNotes'].map((node) => ({
+				id: `fixture-${node}`,
+				name: node,
+				type: `${node}Api`,
 				data: { apiUrl: `http://127.0.0.1:${server.address().port}`, apiKey: 'fixture-only' },
-			},
-		]),
+			})),
+		),
 	);
 	const workflowFile = path.join(directory, 'workflow.json');
 	await writeFile(
@@ -233,7 +276,20 @@ const assert = require('node:assert/strict');
 		assert.deepEqual(find('PUT', '/tasks').body, {
 			tasksToUpdate: [{ id: 'task', taskInfo: { state: 'done' } }],
 		});
-		assert.equal(find('PUT', '/collections/collection/items').body.itemsToUpdate[0].id, 'item');
+		assert.deepEqual(find('PUT', '/collections/collection/items').body, {
+			itemsToUpdate: [{ id: 'item', title: 'Updated', properties: {} }],
+		});
+		assert.deepEqual(find('POST', '/collections/collection/items').body, {
+			items: [{ title: 'Added', properties: {} }],
+		});
+		assert.deepEqual(find('POST', '/collections/daily/items').body, {
+			items: [{ title: 'Daily', properties: {} }],
+			allowNewSelectOptions: true,
+		});
+		assert.deepEqual(find('DELETE', '/collections/collection/items').body, {
+			idsToDelete: ['fixture-id'],
+		});
+		assert.deepEqual(find('DELETE', '/blocks').body, { blockIds: ['fixture-id'] });
 		assert.ok(find('GET', '/collections/collection/items'), 'Legacy collection read');
 		assert.deepEqual(find('PUT', '/documents/move').body, {
 			documentIds: ['doc'],

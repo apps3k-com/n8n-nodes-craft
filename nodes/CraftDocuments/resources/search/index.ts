@@ -6,6 +6,7 @@
  * instead of GET /daily-notes/search with date range
  */
 import type { INodeProperties } from 'n8n-workflow';
+import { createIdListPreSend } from '../../../shared/idList';
 
 const showOnlyForSearch = { resource: ['search'] };
 
@@ -129,14 +130,7 @@ export const searchDescription: INodeProperties[] = [
 				filterByDocuments: [true],
 			},
 		},
-		routing: {
-			send: {
-				type: 'query',
-				property: 'documentIds',
-				// Safely parse as JSON array or split by comma
-				value: '={{ $value ? ($value.trim().startsWith("[") ? (() => { try { return JSON.parse($value); } catch { return $value.split(",").map(id => id.trim()).filter(id => id); } })() : $value.split(",").map(id => id.trim()).filter(id => id)) : undefined }}',
-			},
-		},
+		routing: { send: { preSend: [createIdListPreSend('documentIds')] } },
 	},
 	{
 		displayName: 'Filter Mode',

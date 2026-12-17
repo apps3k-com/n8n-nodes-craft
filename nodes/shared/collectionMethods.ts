@@ -231,7 +231,7 @@ export function createCollectionPreSend(credentialName: string, mode: ResourceMa
 		const relationsParam = this.getNodeParameter('relations', {}) as {
 			relation?: RelationEntry[];
 		};
-		const allowNewSelectOptions = this.getNodeParameter('allowNewSelectOptions', false) as boolean;
+		const allowNewSelectOptions = this.getNodeParameter('allowNewSelectOptions', false) === true;
 		const itemSelectionMode =
 			this.getNode().typeVersion >= 2
 				? (this.getNodeParameter('itemSelectionMode', 'mappedId') as string)

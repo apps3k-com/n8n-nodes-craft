@@ -3,6 +3,7 @@
  * PUT /blocks/move - Move blocks to reorder or move to different daily note
  */
 import type { INodeProperties } from 'n8n-workflow';
+import { createIdListPreSend } from '../../../shared/idList';
 
 const showOnlyForBlockMove = { operation: ['move'], resource: ['block'] };
 
@@ -17,15 +18,7 @@ export const blockMoveDescription: INodeProperties[] = [
 		placeholder: 'ID1, ID2, ID3 or ["ID1", "ID2"]',
 		description: 'Block IDs to move. Provide as comma-separated values or JSON array.',
 		displayOptions: { show: showOnlyForBlockMove },
-		routing: {
-			send: {
-				type: 'body',
-				property: 'blockIds',
-				// Safely parse as JSON array or split by comma
-				value:
-					'={{ $value && $value.trim().startsWith("[") ? (() => { try { return JSON.parse($value); } catch { return $value.split(",").map(id => id.trim()).filter(id => id); } })() : ($value ? $value.split(",").map(id => id.trim()).filter(id => id) : []) }}',
-			},
-		},
+		routing: { send: { preSend: [createIdListPreSend('blockIds')] } },
 	},
 
 	// Position
