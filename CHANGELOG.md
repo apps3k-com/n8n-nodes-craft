@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.4.1] - Pending publication
+
 ### Fixed
 
 - Both nodes now handle single IDs, expressions, comma-separated IDs and JSON lists for block deletion and moves and collection item deletion. The same fix covers Daily Notes task deletion and document filters in Craft Documents. Empty or malformed target lists stop the write before it reaches Craft.

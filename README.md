@@ -71,7 +71,7 @@ To set a **relation** (a link to items in another collection), use the **Relatio
 
 Both documented `select` fields with text options and older `singleSelect` object options are recognized. API/authentication errors are shown instead of silently returning an empty picker. Related-item names come from the target collection's title field.
 
-**Unreleased fixes.** Add Items and Update Items omit `allowNewSelectOptions` unless explicitly enabled. For [collection item deletion](docs/wiki/en/04-collections.md) and [block deletion or movement](docs/wiki/en/05-blocks-files.md), supply a single ID, a comma-separated list or a JSON array of ID strings. An invalid list stops the request for that input item.
+**2.4.1 fixes (unreleased).** Add Items and Update Items omit `allowNewSelectOptions` unless explicitly enabled. For [collection item deletion](docs/wiki/en/04-collections.md) and [block deletion or movement](docs/wiki/en/05-blocks-files.md), supply a single ID, a comma-separated list or a JSON array of ID strings. An invalid list stops the request for that input item.
 
 ## Uploading files
 
