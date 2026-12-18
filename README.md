@@ -32,26 +32,27 @@ In n8n, open **Settings → Community nodes → Install** and enter `n8n-nodes-c
 | Document creation, moves, Trash and folder discovery | Space connections, node v2 | — |
 | Block (get, insert, update, delete, move, search) | ✅ | ✅ |
 | Collection (list, schema, items CRUD) | ✅ | ✅ |
+| Collection matching and saved views | Node v2 | Node v2 |
 | Task get, add, update, delete | Space connections, node v2 (also document scope) | ✅ |
 | Search within the connection | ✅ | ✅ |
 | **File (upload)** | ✅ | ✅ |
 
 Use document or page IDs for documents. For daily notes, enter `today`, `tomorrow`, `yesterday` or a date in `YYYY-MM-DD` format.
 
-## Coming next (unreleased, node version 2)
+## New in 2.5.0 for node version 2
 
 - Paste a Craft app or editor link into a document picker, or use **Document → Find by Link** to pass the returned ID to another step. Public share links and links to individual blocks are unsupported.
 - **Document → List** in a Space offers **Date Filters** and **Hide Trash**. Both are optional.
 - **Task → Add** and **Task → Update** support **Fixed Schedule** and **After Completion**. Use **Clear Dates** to remove individual dates. Reminders are off for new rules until enabled.
 - **Collection → Add or Update Item** previews a match by title, text or number. Review the differences and optionally enable **Write Changes**. Use one input at a time and avoid concurrent writes to the same key.
 - Use **Collection → List Views** to see saved layouts, create a table, gallery or Kanban board, rename it or choose the active view. **Delete View** requires confirmation and only removes an inactive layout.
-- Import one of the three starter workflows from the [English](docs/wiki/en/07-development.md) or [German](docs/wiki/de/07-development.md) guide. They start manually with writes disabled. Select your connection after importing.
+- Import one of the three starter workflows from the [English](https://apps3k-com.github.io/n8n-nodes-craft/wiki/en/07-development.html) or [German](https://apps3k-com.github.io/n8n-nodes-craft/wiki/de/07-development.html) guide. They start manually with writes disabled. Select your connection after importing.
 
-These controls are in the development branch. The published 2.4.2 package keeps its existing fields.
+After updating, open **Settings → Community nodes** to check that **n8n-nodes-craft-apps3k** shows **2.5.0**. Add a new Craft node to try the new actions. Saved version-1 nodes keep their original controls.
 
 ## Choose by name in node version 2
 
-Check the package version under **Settings → Community nodes**. Version 2.4.2 includes the fixes described below. Saved version-1 nodes retain their parameter layout and string IDs. New version-2 nodes offer searchable **From List** and **By ID** modes for documents and collections. Expressions remain available. Lists page locally over the resources returned by Craft, which does not document server pagination.
+Saved version-1 nodes retain their string IDs. New version-2 nodes offer searchable **From List** and **By ID** modes for documents and collections. Expressions remain available. Lists page locally over the resources returned by Craft, which does not document server pagination.
 
 For **Craft Documents**, set **Connection Scope** to match the connection created in Craft. **Selected Documents** is the default. **All Documents (Space)** enables folder discovery, document creation/moving/trashing, and Space tasks. Selecting Space does not grant permissions to a Selected Documents API URL.
 

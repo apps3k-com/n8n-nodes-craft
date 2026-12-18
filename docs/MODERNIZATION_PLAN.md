@@ -8,6 +8,10 @@ Implemented features include named document, collection, folder and task
 selectors, direct IDs, local picker pagination, space document management,
 task operations, collection schema compatibility and clear selection errors.
 
+Version 2.5.0 adds link lookup, date filters, repeating tasks, row previews
+and saved collection views. The guide includes three manual workflow
+examples that start with writes disabled.
+
 Version 2.4.2 fixes cover the Space document picker, task scopes, search and
 collection filters, block positions and attachment names. The
 [public guide](https://apps3k-com.github.io/n8n-nodes-craft/) includes

@@ -28,7 +28,7 @@ In **Search → Search Across Documents**, enable **Filter by Documents** and en
 
 ## Find a document by link
 
-> **Unreleased · Node version 2** · Works with **Selected Documents** and **All Documents (Space)**.
+> **Since 2.5.0 · Node version 2** · Works with **Selected Documents** and **All Documents (Space)**.
 
 1. Open a document in Craft. Copy its document link in the app or copy the web editor address.
 2. Paste the link into the **From List** search box and select the title that appears.
@@ -38,7 +38,7 @@ The last part of the address can differ from the ID you need. The node matches t
 
 ## Filter documents by date
 
-> **Unreleased · All Documents (Space)**
+> **Since 2.5.0 · All Documents (Space)**
 
 Choose **Document → List**. Turn on **Hide Trash** to skip deleted documents. Under **Date Filters → Add Date Filter**, use **Created From** for the creation date or **Last Modified From** for changes. Choose the corresponding **Through** field for the end date. Both boundary dates are included.
 

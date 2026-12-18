@@ -1,6 +1,6 @@
 # Craft Connect API coverage
 
-## In development (unreleased)
+## Added in 2.5.0
 
 - **Find by Link** and picker searches compare the space and document tokens of Craft app and web editor links with `clickableLink` from `GET /documents?fetchMetadata=true`. No request goes to the pasted URL. Space lookups subtract Trash. The result contains the API document ID.
 - Space document lists support the six inclusive date filters for creation, modification and daily notes. **Hide Trash** adds a second read. Existing lists keep their default response.
@@ -8,7 +8,7 @@
 - **Add or Update Item** reads `GET /collections/{collectionId}/items?maxDepth=0` and the schema. It compares title, text or numeric values locally. Saving is opt-in. A single input can create one row with POST or change only mapped differences with PUT. Duplicate matches stop the operation. Separate requests cannot guarantee uniqueness across concurrent runs.
 - **Collection views** use GET and POST on `/collections/{collectionId}/views`, PUT and DELETE on `/collections/{collectionId}/views/{viewId}`, and PUT on `/collections/{collectionId}/active-view`. Version 2 creates a table, gallery or Kanban layout with one optional sort rule and a required group for Kanban. Updates currently rename a view. Advanced filters, visibility, calculations and detailed layout settings stay in Craft. **Get Items** continues to read the collection independently of its active layout.
 
-## Current behavior
+## Changes in 2.4.2
 
 The [implementation notes](#implementation-outcome-in-this-branch) describe
 the node version 2 baseline. The changes below are included in 2.4.2.

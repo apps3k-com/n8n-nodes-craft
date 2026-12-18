@@ -2,7 +2,9 @@
 
 Check the installed package version under **Settings → Community nodes**. Compare it with [the package on npm](https://www.npmjs.com/package/n8n-nodes-craft-apps3k). This guide can describe features before your n8n installation has them.
 
-## Unreleased
+## 2.5.0 · December 18, 2026
+
+Update the package under **Settings → Community nodes** and add a new Craft node to try these features. Existing version-1 nodes keep their previous fields.
 
 - [Find documents by link](02-connections.md) and filter a space by creation, modification or daily note dates. **Hide Trash** excludes deleted documents.
 - [Repeat tasks](03-tasks.md), set reminders and remove individual dates. Node version 2 validates task dates before sending them.

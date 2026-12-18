@@ -27,7 +27,7 @@ Under **Task → Update → Tasks to Update**, use the ID from **Get**. Under **
 
 ## Repeat a task
 
-> **Unreleased · Node version 2** · Available in **Craft Documents → All Documents (Space)** and **Craft Daily Notes**.
+> **Since 2.5.0 · Node version 2** · Available in **Craft Documents → All Documents (Space)** and **Craft Daily Notes**.
 
 1. Choose **Task → Add**. In Daily Notes add one row per task under **Tasks to Add**.
 2. Enter “Water the plants” and set **Schedule Date** to `tomorrow`.
@@ -39,6 +39,6 @@ Check the result with **Task → Get**. On **Update**, **Don't Change** keeps th
 
 ## Remove a date
 
-> **Unreleased · Node version 2**
+> **Since 2.5.0 · Node version 2**
 
 In **Task → Update**, choose **Schedule Date** or **Deadline Date** under **Clear Dates**. Leave the corresponding date field empty. To set a new date, deselect it in **Clear Dates** and enter `YYYY-MM-DD`, `today`, `tomorrow` or `yesterday`. Leaving a date blank on its own keeps the current value.

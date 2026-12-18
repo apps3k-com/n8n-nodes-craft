@@ -2,9 +2,9 @@
 
 Starte mit **Manual Trigger** und einer einzigen Eingabe. Verwende für Änderungen ein Testdokument, das du in Craft wieder öffnen kannst.
 
-## Mit einer Vorlage starten · Noch nicht veröffentlicht
+## Mit einer Vorlage starten · Ab 2.5.0
 
-Die Vorlagen starten von Hand. Sie enthalten keine Zugangsdaten und schreiben mit den voreingestellten Optionen nichts nach Craft. Verwende die beiden letzten Vorlagen erst mit einer Node-Version, in der du die jeweiligen Aktionen schon siehst.
+Die Vorlagen starten von Hand. Sie enthalten keine Zugangsdaten und schreiben mit den voreingestellten Optionen nichts nach Craft. Für die letzten beiden Vorlagen brauchst du das Paket 2.5.0 oder neuer.
 
 | Vorlage | Was du auswählst | Was du nach dem Start siehst |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ Manual Trigger → Craft Documents → Craft Documents
 
 Weitere Anleitungen findest du unter [Aufgaben](03-tasks.md), [Collections](04-collections.md) und [Dateien hochladen](05-blocks-files.md).
 
-## Den Lagerbestand abgleichen · Noch nicht veröffentlicht
+## Den Lagerbestand abgleichen · Ab 2.5.0
 
 1. Erstelle eine Test-Collection mit dem Titel **Produkt**, der Textspalte **Artikelnummer** und der Zahlenspalte **Bestand**. Trage eine Zeile mit **Laterne**, **L-007** und **3** ein.
 2. Verbinde **Manual Trigger** mit **Craft Documents → Collection → Add or Update Item**. Wähle diese Tabelle und **Artikelnummer** zum Abgleich. Trage unter **Fields** dieselben Angaben ein und setze **Bestand** auf **5**.

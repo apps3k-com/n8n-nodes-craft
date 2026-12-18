@@ -20,7 +20,7 @@ A collection is a table in a Craft document. Each row is an item and each column
 
 In **Relations**, choose a relation field, then select the target rows. The connection must have access to the related table.
 
-## Compare before saving · Unreleased
+## Compare before saving · Since 2.5.0
 
 Use **Collection → Add or Update Item** in node version 2 to find or create a row without knowing its internal ID. Both nodes support this operation. The selected connection needs read access to the collection and write access to save changes.
 
@@ -33,7 +33,7 @@ Matching ignores leading and trailing spaces and respects letter case. Use a tex
 
 Send one input at a time when saving. Use [Loop Over Items](07-development.md) with **Batch Size** `1`. Each comparison reads every row without nested content. Concurrent runs for the same key can create duplicates between reading and saving. After a connection failure, check the collection before trying again.
 
-## Views for the same rows · Unreleased
+## Views for the same rows · Since 2.5.0
 
 A view controls how Craft displays a collection. **List Views** shows the stored layouts. Look for `isActive` to identify the active one. Use **Get Items** for rows. Filters and sorting apply to the display in Craft. Reading items in n8n still returns the rows of the whole collection.
 

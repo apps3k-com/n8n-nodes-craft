@@ -20,7 +20,7 @@ Eine Collection ist eine Tabelle in einem Craft-Dokument. Jede Zeile ist ein Ein
 
 Unter **Relations** wählst du eine Verknüpfungsspalte und anschließend die Zielzeilen. Dazu braucht die Verbindung Zugriff auf die andere Tabelle.
 
-## Erst vergleichen, dann speichern · Noch nicht veröffentlicht
+## Erst vergleichen, dann speichern · Ab 2.5.0
 
 Mit **Collection → Add or Update Item** in Node-Version 2 kannst du eine Zeile anlegen oder wiederfinden, ohne ihre interne Kennung zu kennen. Beide Nodes unterstützen die Aktion. Die gewählte Verbindung braucht Lesezugriff auf die Tabelle und zum Speichern zusätzlich Schreibzugriff.
 
@@ -33,7 +33,7 @@ Text wird ohne Leerzeichen am Anfang und Ende verglichen. Groß- und Kleinschrei
 
 Verarbeite beim Schreiben genau eine Eingabe pro Durchlauf. Nutze dafür [Loop Over Items](07-development.md) mit **Batch Size** `1`. Der Vergleich liest alle Zeilen ohne Unterinhalte. Gleichzeitige Läufe für denselben Schlüssel können zwischen Lesen und Speichern doppelte Zeilen erzeugen. Prüfe nach einem Verbindungsabbruch zuerst den Tabelleninhalt.
 
-## Ansichten für dieselben Zeilen · Noch nicht veröffentlicht
+## Ansichten für dieselben Zeilen · Ab 2.5.0
 
 Eine Ansicht legt fest, wie Craft die Tabelle darstellt. **List Views** zeigt die gespeicherten Ansichten. Die aktive erkennst du an `isActive`. Für die Tabellenzeilen selbst nutze **Get Items**. Die Sortierung und Filter einer Ansicht gelten für die Anzeige in Craft. Der Abruf in n8n liefert weiterhin die Zeilen der gesamten Tabelle.
 

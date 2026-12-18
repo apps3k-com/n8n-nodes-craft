@@ -2,9 +2,9 @@
 
 Start with **Manual Trigger** and one incoming item. For writes, use test content you can reopen in Craft.
 
-## Start from a template · Unreleased
+## Start from a template · Since 2.5.0
 
-These workflows start manually. They contain no credentials and make no changes to Craft with the supplied settings. Use the last two examples once the respective actions appear in your node.
+These workflows start manually. They contain no credentials and make no changes to Craft with the supplied settings. The last two examples require package 2.5.0 or later.
 
 | Template | What to select | What you should see after running |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ Manual Trigger → Craft Documents → Craft Documents
 
 For more examples, see [Tasks](03-tasks.md), [Collections](04-collections.md) and [File uploads](05-blocks-files.md).
 
-## Sync stock levels · Unreleased
+## Sync stock levels · Since 2.5.0
 
 1. Make a test collection with the title field **Product**, a text column **Product code** and a number column **Stock**. Add one row with **Lantern**, **L-007** and **3**.
 2. Connect **Manual Trigger** to **Craft Documents → Collection → Add or Update Item**. Select the table and match on **Product code**. Enter the same values under **Fields** and change **Stock** to **5**.

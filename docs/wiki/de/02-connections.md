@@ -28,7 +28,7 @@ In **Search → Search Across Documents** kannst du unter **Filter by Documents*
 
 ## Ein Dokument per Link finden
 
-> **Noch nicht veröffentlicht · Node-Version 2** · Für **Selected Documents** und **All Documents (Space)**.
+> **Ab 2.5.0 · Node-Version 2** · Für **Selected Documents** und **All Documents (Space)**.
 
 1. Öffne das Dokument in Craft. Kopiere seinen Dokumentlink aus der App oder die Adresse aus dem Webeditor.
 2. Füge den Link im Suchfeld unter **From List** ein. Wähle den angezeigten Titel aus.
@@ -38,7 +38,7 @@ Der Text am Ende der Adresse kann sich von der benötigten Kennung unterscheiden
 
 ## Dokumente nach Datum auswählen
 
-> **Noch nicht veröffentlicht · All Documents (Space)**
+> **Ab 2.5.0 · All Documents (Space)**
 
 Wähle **Document → List** und schalte **Hide Trash** ein, wenn du nur vorhandene Dokumente weitergeben möchtest. Unter **Date Filters → Add Date Filter** schränkt **Created From** das Erstellungsdatum und **Last Modified From** die letzte Änderung ein. Die Felder mit **Through** setzen jeweils das Enddatum. Beide Grenztage zählen mit.
 

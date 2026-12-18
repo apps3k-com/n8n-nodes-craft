@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-18
+
 ### Added
 
 - Find a document by pasting a Craft app or web editor link into a document picker or **Document → Find by Link**. The result uses the connected document's actual ID.

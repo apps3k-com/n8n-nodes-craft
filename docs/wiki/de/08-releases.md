@@ -2,7 +2,9 @@
 
 Unter **Settings → Community nodes** siehst du die installierte Paketversion. Vergleiche sie mit [dem Paket auf npm](https://www.npmjs.com/package/n8n-nodes-craft-apps3k). Eine neue Anleitung bedeutet nicht automatisch, dass die zugehörigen Felder schon in deinem n8n verfügbar sind.
 
-## Noch nicht veröffentlicht
+## 2.5.0 · 18. Dezember 2026
+
+Aktualisiere das Paket unter **Settings → Community nodes**. Füge zum Ausprobieren einen neuen Craft-Node hinzu. Bestehende Nodes der Version 1 behalten ihre bisherigen Felder.
 
 - [Dokumente per Link finden](02-connections.md) und im Space nach Erstellungsdatum, letzter Änderung oder Tag der Notiz filtern. **Hide Trash** blendet gelöschte Dokumente aus.
 - [Aufgaben wiederholen](03-tasks.md), Erinnerungen einstellen und einzelne Termine entfernen. Node-Version 2 prüft Datumsangaben vor dem Senden.

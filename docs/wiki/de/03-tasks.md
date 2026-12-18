@@ -27,7 +27,7 @@ Unter **Task → Update → Tasks to Update** gibst du die Kennung aus **Get** a
 
 ## Eine Aufgabe wiederholen
 
-> **Noch nicht veröffentlicht · Node-Version 2** · Für **Craft Documents → All Documents (Space)** und **Craft Daily Notes**.
+> **Ab 2.5.0 · Node-Version 2** · Für **Craft Documents → All Documents (Space)** und **Craft Daily Notes**.
 
 1. Wähle **Task → Add**. In Daily Notes öffnest du unter **Tasks to Add** für jede Aufgabe eine eigene Zeile.
 2. Gib „Pflanzen gießen“ ein und setze **Schedule Date** auf `tomorrow`.
@@ -39,6 +39,6 @@ Mit **Task → Get** kannst du das Ergebnis prüfen. Bei **Update** behält **Do
 
 ## Einen Termin entfernen
 
-> **Noch nicht veröffentlicht · Node-Version 2**
+> **Ab 2.5.0 · Node-Version 2**
 
 Wähle bei **Task → Update** unter **Clear Dates** den Eintrag **Schedule Date** für den geplanten Tag oder **Deadline Date** für die Frist. Lass das ausgewählte Datumsfeld leer. Zum Ändern eines Datums trägst du dort stattdessen `YYYY-MM-DD`, `today`, `tomorrow` oder `yesterday` ein und entfernst die Auswahl unter **Clear Dates**. Ein leeres Feld allein behält den bisherigen Termin.
