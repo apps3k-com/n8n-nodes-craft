@@ -1,9 +1,10 @@
 import type { INodeProperties, INodePropertyOptions } from 'n8n-workflow';
+import { viewOperations, viewProperties } from './collectionViewUi';
 import { createCollectionPreSend } from './collectionMethods';
 import { createMatchHandler } from './collectionMatch';
 import { collectionLocatorProperties } from './resourceLocator';
 
-/** Preserves the v1 selector and adds preview-first operations to v2. */
+/** Preserves the v1 selector and adds matching and view actions to v2. */
 export function collectionOperations(credentialName: string): INodeProperties[] {
 	const original: INodePropertyOptions[] = [
 		{
@@ -99,6 +100,9 @@ export function collectionOperations(credentialName: string): INodeProperties[] 
 			output: { postReceive: [createMatchHandler(credentialName)] },
 		},
 	};
+	const extended = [...original, upsert, ...viewOperations(credentialName)].sort((a, b) =>
+		a.name.localeCompare(b.name, 'en'),
+	);
 	const show = { resource: ['collection'], operation: ['upsertItem'], '@version': [2] };
 	return [
 		...[1, 2].map(
@@ -108,11 +112,12 @@ export function collectionOperations(credentialName: string): INodeProperties[] 
 				type: 'options',
 				noDataExpression: true,
 				displayOptions: { show: { resource: ['collection'], '@version': [version] } },
-				options: version === 1 ? original : [original[0], upsert, ...original.slice(1)],
+				options: version === 1 ? original : extended,
 				// eslint-disable-next-line n8n-nodes-base/node-param-default-wrong-for-options -- Both versioned lists include the existing default List action.
 				default: 'list',
 			}),
 		),
+		...viewProperties,
 		...collectionLocatorProperties({ show }).filter((p) => p.type === 'resourceLocator'),
 		{
 			displayName: 'Match Column Name or ID',

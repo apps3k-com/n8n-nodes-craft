@@ -44,6 +44,7 @@ Use document or page IDs for documents. For daily notes, enter `today`, `tomorro
 - **Document → List** in a Space offers **Date Filters** and **Hide Trash**. Both are optional.
 - **Task → Add** and **Task → Update** support **Fixed Schedule** and **After Completion**. Use **Clear Dates** to remove individual dates. Reminders are off for new rules until enabled.
 - **Collection → Add or Update Item** previews a match by title, text or number. Review the differences and optionally enable **Write Changes**. Use one input at a time and avoid concurrent writes to the same key.
+- Use **Collection → List Views** to see saved layouts, create a table, gallery or Kanban board, rename it or choose the active view. **Delete View** requires confirmation and only removes an inactive layout.
 
 These controls are in the development branch. The published 2.4.2 package keeps its existing fields.
 

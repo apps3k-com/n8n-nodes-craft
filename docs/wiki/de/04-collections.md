@@ -33,6 +33,20 @@ Text wird ohne Leerzeichen am Anfang und Ende verglichen. Groß- und Kleinschrei
 
 Verarbeite beim Schreiben genau eine Eingabe pro Durchlauf. Nutze dafür [Loop Over Items](07-development.md) mit **Batch Size** `1`. Der Vergleich liest alle Zeilen ohne Unterinhalte. Gleichzeitige Läufe für denselben Schlüssel können zwischen Lesen und Speichern doppelte Zeilen erzeugen. Prüfe nach einem Verbindungsabbruch zuerst den Tabelleninhalt.
 
+## Ansichten für dieselben Zeilen · Noch nicht veröffentlicht
+
+Eine Ansicht legt fest, wie Craft die Tabelle darstellt. **List Views** zeigt die gespeicherten Ansichten. Die aktive erkennst du an `isActive`. Für die Tabellenzeilen selbst nutze **Get Items**. Die Sortierung und Filter einer Ansicht gelten für die Anzeige in Craft. Der Abruf in n8n liefert weiterhin die Zeilen der gesamten Tabelle.
+
+Beide Nodes bieten diese Aktionen ab Node-Version 2 an. Wähle eine Verbindung mit Zugriff auf die Collection. Änderungen brauchen Schreibzugriff und betreffen die gespeicherte Ansicht in Craft.
+
+1. Wähle **Collection → Create View**, dann deine Tabelle. Gib unter **View Name** einen freien Namen wie **Lieferungen** ein.
+2. Unter **Layout** zeigt **Table** eine Tabelle, **Gallery** zeigt Karten und **Kanban** gruppiert Karten in Spalten. Wähle für Kanban unter **Group By Column Name or ID** zum Beispiel die Textspalte **Status**. Zahlenspalten kannst du zum Sortieren nutzen.
+3. Optional kannst du unter **Sort By Column Name or ID** eine Spalte wählen. Aktiviere **Descending**, wenn der größte Wert zuerst erscheinen soll.
+4. Prüfe mit **List Views** das Ergebnis. Wähle **Set Active View**, um die gespeicherte Ansicht für die Collection zu aktivieren. Mit **Rename View** änderst du nur den Namen.
+5. Um eine Ansicht zu entfernen, wähle **Delete View**. Prüfe die Auswahl und aktiviere **Confirm Delete View**. Die Zeilen bleiben erhalten. Aktiviere vorher eine andere Ansicht. Die letzte Ansicht bleibt geschützt.
+
+Falls der Name schon vergeben ist, prüfe zuerst **List Views**. Sende beim Ändern jeweils nur eine Eingabe. Über **From List** kannst du die gewünschte Ansicht nach ihrem Namen suchen.
+
 ## Zeilen löschen
 
 **Delete Items** erwartet in **Item IDs** die Kennungen der Zeilen. Du findest sie unter **Get Items**. Nutze eine einzelne Kennung, mehrere mit Kommas oder eine Liste wie `["item-1", "item-2"]`. Prüfe vor dem Löschen sowohl die Tabelle als auch die Zeilen.

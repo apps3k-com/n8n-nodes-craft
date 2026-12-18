@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Narrow a Space document list by creation, modification or daily note dates. Turn on **Hide Trash** to omit deleted documents.
 - Set fixed or completion-based task schedules and optional reminder times in both nodes. **Clear Dates** removes individual dates and **Stop Repeating** ends a schedule without deleting the task.
 - **Collection → Add or Update Item** previews a row by title, text or number in both nodes. Enable **Write Changes** to create or update one row. Matching multiple rows stops the operation and repeated values skip the write.
+- Both nodes can list, create, rename, activate and remove collection views. Choose a table, gallery or Kanban board. Deletion requires confirmation and protects the active and last view. Existing row operations are unchanged.
 
 ### Changed
 

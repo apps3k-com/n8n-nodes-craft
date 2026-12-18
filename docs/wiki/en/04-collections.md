@@ -33,6 +33,20 @@ Matching ignores leading and trailing spaces and respects letter case. Use a tex
 
 Send one input at a time when saving. Use [Loop Over Items](07-development.md) with **Batch Size** `1`. Each comparison reads every row without nested content. Concurrent runs for the same key can create duplicates between reading and saving. After a connection failure, check the collection before trying again.
 
+## Views for the same rows · Unreleased
+
+A view controls how Craft displays a collection. **List Views** shows the stored layouts. Look for `isActive` to identify the active one. Use **Get Items** for rows. Filters and sorting apply to the display in Craft. Reading items in n8n still returns the rows of the whole collection.
+
+Both nodes offer these actions in node version 2. Choose a connection that can access the collection. Changes require write access and affect the view stored in Craft.
+
+1. Choose **Collection → Create View**, then select a collection. Under **View Name**, enter an unused name such as **Deliveries**.
+2. Under **Layout**, **Table** shows rows and columns, **Gallery** shows cards and **Kanban** groups cards into columns. For Kanban, select a field such as the **Status** text column under **Group By Column Name or ID**. Number columns are available for sorting.
+3. Optionally select a field under **Sort By Column Name or ID**. Turn on **Descending** to put the largest value first.
+4. Check the result using **List Views**. Choose **Set Active View** to make the view active for the collection. **Rename View** changes only its name.
+5. To remove a view, choose **Delete View**. Check your selection and enable **Confirm Delete View**. The rows stay in the collection. Activate a different view first. The last view stays protected.
+
+If the name is taken, check **List Views** before trying again. Send one input at a time for changes. Choose **From List** to search for a view by name.
+
 ## Delete rows
 
 **Delete Items** takes row IDs under **Item IDs**. Get them from **Get Items**. Enter a single ID, comma-separated IDs or a list such as `["item-1", "item-2"]`. Check the table and the rows before deleting.

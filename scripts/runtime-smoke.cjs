@@ -52,7 +52,18 @@ const assert = require('node:assert/strict');
 						: [],
 				}),
 			);
-		else if (url.pathname.startsWith('/collections/match-')) {
+		else if (url.pathname === '/collections/layouts/views' && req.method === 'GET') {
+			res.end(
+				JSON.stringify({
+					collectionBlockId: 'layouts',
+					activeViewId: 'main',
+					views: [
+						{ id: 'main', name: 'Main', type: 'table', isActive: true },
+						{ id: 'next/one', name: 'Catalog', type: 'gallery', isActive: false },
+					],
+				}),
+			);
+		} else if (url.pathname.startsWith('/collections/match-')) {
 			const id = url.pathname.includes('create') ? 'created-item' : 'matched-item';
 			res.end(JSON.stringify({ items: [{ id, title: 'Fixture', properties: { count: 0 } }] }));
 		} else if (url.pathname === '/connection')
@@ -514,6 +525,30 @@ const assert = require('node:assert/strict');
 			node,
 		]);
 	}
+	for (const [operation, fields, node] of [
+		['listViews', {}, 'craftDocuments'],
+		[
+			'createView',
+			{
+				viewName: 'Board',
+				viewType: 'kanban',
+				viewGroupColumn: 'title',
+				viewSortColumn: 'title',
+				viewDescending: true,
+			},
+			'craftDailyNotes',
+		],
+		['renameView', { viewId: locator('next/one'), viewName: 'Revised' }, 'craftDocuments'],
+		['setActiveView', { viewId: locator('main') }, 'craftDailyNotes'],
+		['deleteView', { viewId: locator('next/one'), confirmDeleteView: true }, 'craftDocuments'],
+	]) {
+		scenarios.push([
+			'View ' + operation,
+			2,
+			{ resource: 'collection', operation, collectionId: locator('layouts'), ...fields },
+			node,
+		]);
+	}
 	const nodes = [
 		{
 			id: 'start',
@@ -586,6 +621,19 @@ const assert = require('node:assert/strict');
 				);
 			} else assert.equal(writes.length, 0);
 		}
+		const viewPath = '/collections/layouts/views';
+		assert.equal(requests.filter((r) => r.path === viewPath && r.method === 'GET').length, 5);
+		assert.deepEqual(find('POST', viewPath).body, {
+			view: {
+				name: 'Board',
+				type: 'kanban',
+				groupBy: [{ property: 'title', ascending: true }],
+				sortBy: [{ property: 'title', ascending: false }],
+			},
+		});
+		assert.deepEqual(find('PUT', viewPath + '/next%2Fone').body, { view: { name: 'Revised' } });
+		assert.deepEqual(find('PUT', '/collections/layouts/active-view').body, { viewId: 'main' });
+		assert.ok(find('DELETE', viewPath + '/next%2Fone'));
 		assert.ok(find('GET', '/folders'), 'Folder default route');
 		assert.deepEqual(find('POST', '/documents').body, {
 			documents: [{ title: 'Fixture title' }],

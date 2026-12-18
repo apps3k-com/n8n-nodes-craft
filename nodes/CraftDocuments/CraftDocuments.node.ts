@@ -31,8 +31,10 @@ import { withDocumentLocators } from '../shared/documentUi';
 import { getBlocks } from './loadOptions/getBlocks';
 
 // Shared collection field-mapping methods (resource mapper + relation pickers)
+import { createViewMethods } from '../shared/collectionViews';
 import { createCollectionFieldMethods } from '../shared/collectionMethods';
 
+const viewMethods = createViewMethods('craftDocumentsApi');
 const collectionMethods = createCollectionFieldMethods('craftDocumentsApi');
 
 export class CraftDocuments implements INodeType {
@@ -149,6 +151,7 @@ export class CraftDocuments implements INodeType {
 	methods = {
 		listSearch: {
 			searchCollectionItems: collectionMethods.searchCollectionItems,
+			searchCollectionViews: viewMethods.searchCollectionViews,
 			searchCollections,
 			searchDocuments,
 			searchFolders,
@@ -161,6 +164,8 @@ export class CraftDocuments implements INodeType {
 			getCollections,
 			getBlocks,
 			getMatchColumns: collectionMethods.getMatchColumns,
+			getViewGroupColumns: viewMethods.getViewGroupColumns,
+			getViewSortColumns: viewMethods.getViewSortColumns,
 			getRelationFields: collectionMethods.getRelationFields,
 			getRelationTargetItems: collectionMethods.getRelationTargetItems,
 		},

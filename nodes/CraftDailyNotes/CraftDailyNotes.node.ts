@@ -18,8 +18,10 @@ import { uploadPreSend, uploadPostReceive } from '../shared/uploadUi';
 import { getCollections, searchCollections } from './loadOptions/getCollections';
 
 // Shared collection field-mapping methods (resource mapper + relation pickers)
+import { createViewMethods } from '../shared/collectionViews';
 import { createCollectionFieldMethods } from '../shared/collectionMethods';
 
+const viewMethods = createViewMethods('craftDailyNotesApi');
 const collectionMethods = createCollectionFieldMethods('craftDailyNotesApi');
 
 export class CraftDailyNotes implements INodeType {
@@ -109,11 +111,14 @@ export class CraftDailyNotes implements INodeType {
 	methods = {
 		listSearch: {
 			searchCollectionItems: collectionMethods.searchCollectionItems,
+			searchCollectionViews: viewMethods.searchCollectionViews,
 			searchCollections,
 		},
 		loadOptions: {
 			getCollections,
 			getMatchColumns: collectionMethods.getMatchColumns,
+			getViewGroupColumns: viewMethods.getViewGroupColumns,
+			getViewSortColumns: viewMethods.getViewSortColumns,
 			getRelationFields: collectionMethods.getRelationFields,
 			getRelationTargetItems: collectionMethods.getRelationTargetItems,
 		},

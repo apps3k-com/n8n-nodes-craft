@@ -6,6 +6,7 @@
 - Space document lists support the six inclusive date filters for creation, modification and daily notes. **Hide Trash** adds a second read. Existing lists keep their default response.
 - Both task-capable connections support fixed and completion-based `repeat` on add and update, an optional same-day reminder, and explicit removal of a rule or individual task dates. A new rule sends the reminder setting explicitly. The date fields accept ISO dates and Craft's three relative day names.
 - **Add or Update Item** reads `GET /collections/{collectionId}/items?maxDepth=0` and the schema. It compares title, text or numeric values locally. Saving is opt-in. A single input can create one row with POST or change only mapped differences with PUT. Duplicate matches stop the operation. Separate requests cannot guarantee uniqueness across concurrent runs.
+- **Collection views** use GET and POST on `/collections/{collectionId}/views`, PUT and DELETE on `/collections/{collectionId}/views/{viewId}`, and PUT on `/collections/{collectionId}/active-view`. Version 2 creates a table, gallery or Kanban layout with one optional sort rule and a required group for Kanban. Updates currently rename a view. Advanced filters, visibility, calculations and detailed layout settings stay in Craft. **Get Items** continues to read the collection independently of its active layout.
 
 ## Current behavior
 
