@@ -1,0 +1,61 @@
+{
+	"name": "Craft · Preview a collection change",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "8c280748-7af6-5ea5-ac3c-de97807d4bde",
+			"name": "Start",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [
+				0,
+				0
+			]
+		},
+		{
+			"parameters": {
+				"connectionScope": "space",
+				"resource": "collection",
+				"operation": "upsertItem",
+				"collectionId": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"matchColumn": "title",
+				"columns": {
+					"mappingMode": "defineBelow",
+					"value": {}
+				},
+				"writeChanges": false
+			},
+			"id": "db0a7e09-3235-510d-bac2-c23755a2384b",
+			"name": "Preview Row",
+			"type": "n8n-nodes-craft-apps3k.craftDocuments",
+			"typeVersion": 2,
+			"position": [
+				330,
+				0
+			],
+			"notes": "Select a collection and fill in Fields. Keep Write Changes off.\nWähle eine Tabelle und fülle Fields aus. Lass Write Changes aus.",
+			"notesInFlow": true
+		}
+	],
+	"connections": {
+		"Start": {
+			"main": [
+				[
+					{
+						"node": "Preview Row",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"active": false,
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

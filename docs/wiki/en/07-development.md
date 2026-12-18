@@ -2,6 +2,21 @@
 
 Start with **Manual Trigger** and one incoming item. For writes, use test content you can reopen in Craft.
 
+## Start from a template · Unreleased
+
+These workflows start manually. They contain no credentials and make no changes to Craft with the supplied settings. Use the last two examples once the respective actions appear in your node.
+
+| Template | What to select | What you should see after running |
+| --- | --- | --- |
+| <a href="../../examples/craft-inbox.json" download>Download the task inbox example</a> | Your **Craft Daily Notes** connection | Your tasks in `items`. Also works with package 2.4.2. |
+| <a href="../../examples/craft-document-by-link.json" download>Read a document by link</a> | The same Space connection in both steps and a link under **Document Link** | The second step reads the matched document and its first level of content. |
+| <a href="../../examples/craft-row-preview.json" download>Preview a collection change</a> | A Space connection, a collection and the title and proposed values under **Fields** | `changes` shows the differences. **Write Changes** stays off. |
+
+1. Save a JSON file from the table. On the GitHub file page, choose **Download raw file**.
+2. Start a blank workflow in n8n. Open the three-dot menu in the top right and choose [**Import JSON**](https://docs.n8n.io/build/manage-workflows/export-and-import/).
+3. Select the file. Open each Craft step and select your connection. Fill in the remaining settings from the table.
+4. Click **Execute workflow** and review the last step's output. If an action is missing, [check the installed package and version](08-releases.md).
+
 ## Check the task inbox
 
 Manual Trigger → Craft Daily Notes

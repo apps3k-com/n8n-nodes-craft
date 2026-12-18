@@ -45,6 +45,7 @@ Use document or page IDs for documents. For daily notes, enter `today`, `tomorro
 - **Task → Add** and **Task → Update** support **Fixed Schedule** and **After Completion**. Use **Clear Dates** to remove individual dates. Reminders are off for new rules until enabled.
 - **Collection → Add or Update Item** previews a match by title, text or number. Review the differences and optionally enable **Write Changes**. Use one input at a time and avoid concurrent writes to the same key.
 - Use **Collection → List Views** to see saved layouts, create a table, gallery or Kanban board, rename it or choose the active view. **Delete View** requires confirmation and only removes an inactive layout.
+- Import one of the three starter workflows from the [English](docs/wiki/en/07-development.md) or [German](docs/wiki/de/07-development.md) guide. They start manually with writes disabled. Select your connection after importing.
 
 These controls are in the development branch. The published 2.4.2 package keeps its existing fields.
 

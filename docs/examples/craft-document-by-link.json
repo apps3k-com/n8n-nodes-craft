@@ -1,0 +1,85 @@
+{
+	"name": "Craft · Read a document by link",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "bcaed675-aa3c-5281-9d53-ae0c4e32e539",
+			"name": "Start",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [
+				0,
+				0
+			]
+		},
+		{
+			"parameters": {
+				"connectionScope": "space",
+				"resource": "document",
+				"operation": "resolveLink",
+				"documentLink": ""
+			},
+			"id": "7b941443-8334-5432-b7ca-19248ec531fe",
+			"name": "Find by Link",
+			"type": "n8n-nodes-craft-apps3k.craftDocuments",
+			"typeVersion": 2,
+			"position": [
+				330,
+				0
+			],
+			"notes": "Select your space and paste a document link.\nWähle deinen Space und füge einen Dokumentlink ein.",
+			"notesInFlow": true
+		},
+		{
+			"parameters": {
+				"connectionScope": "space",
+				"resource": "block",
+				"operation": "get",
+				"blockId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "={{ $json.id }}"
+				},
+				"maxDepth": 1
+			},
+			"id": "5f3073a5-f3ad-517d-b958-604b4e9b94fd",
+			"name": "Read Document",
+			"type": "n8n-nodes-craft-apps3k.craftDocuments",
+			"typeVersion": 2,
+			"position": [
+				660,
+				0
+			],
+			"notes": "Use the same connection in both steps.\nNutze in beiden Schritten dieselbe Verbindung.",
+			"notesInFlow": true
+		}
+	],
+	"connections": {
+		"Start": {
+			"main": [
+				[
+					{
+						"node": "Find by Link",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Find by Link": {
+			"main": [
+				[
+					{
+						"node": "Read Document",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"active": false,
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

@@ -2,6 +2,21 @@
 
 Starte mit **Manual Trigger** und einer einzigen Eingabe. Verwende für Änderungen ein Testdokument, das du in Craft wieder öffnen kannst.
 
+## Mit einer Vorlage starten · Noch nicht veröffentlicht
+
+Die Vorlagen starten von Hand. Sie enthalten keine Zugangsdaten und schreiben mit den voreingestellten Optionen nichts nach Craft. Verwende die beiden letzten Vorlagen erst mit einer Node-Version, in der du die jeweiligen Aktionen schon siehst.
+
+| Vorlage | Was du auswählst | Was du nach dem Start siehst |
+| --- | --- | --- |
+| <a href="../../examples/craft-inbox.json" download>Aufgaben-Posteingang herunterladen</a> | Deine Verbindung für **Craft Daily Notes** | Die Liste `items` mit deinen Aufgaben. Funktioniert auch mit Paket 2.4.2. |
+| <a href="../../examples/craft-document-by-link.json" download>Dokument per Link lesen</a> | Dieselbe Space-Verbindung in beiden Schritten und einen Dokumentlink unter **Document Link** | Der zweite Schritt liest das gefundene Dokument mit der ersten Inhaltsebene. |
+| <a href="../../examples/craft-row-preview.json" download>Tabellenänderung vorschauen</a> | Eine Space-Verbindung, deine Tabelle und unter **Fields** den Titel und die gewünschten Werte | `changes` zeigt die Unterschiede. **Write Changes** bleibt aus. |
+
+1. Speichere die gewünschte JSON-Datei. Falls du auf GitHub die Dateiansicht siehst, wähle **Download raw file**.
+2. Erstelle in n8n einen leeren Workflow. Öffne oben rechts das Menü mit den drei Punkten und wähle [**Import JSON**](https://docs.n8n.io/build/manage-workflows/export-and-import/).
+3. Wähle die Datei. Öffne jeden Craft-Schritt und wähle deine Verbindung. Ergänze die Angaben aus der Tabelle.
+4. Klicke auf **Execute workflow** und prüfe die Ausgabe des letzten Schritts. Fehlt eine Aktion, prüfe [Paket und Version](08-releases.md).
+
 ## Den Aufgaben-Posteingang prüfen
 
 Manual Trigger → Craft Daily Notes

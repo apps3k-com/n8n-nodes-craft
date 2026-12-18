@@ -1,0 +1,50 @@
+{
+	"name": "Craft · Read the task inbox",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "b89a2d75-5752-5935-8af0-4c2c43965cd9",
+			"name": "Start",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [
+				0,
+				0
+			]
+		},
+		{
+			"parameters": {
+				"resource": "task",
+				"operation": "get",
+				"scope": "inbox"
+			},
+			"id": "7d723d81-ac61-5fa0-9564-e7e1ebb3a9ae",
+			"name": "Read Inbox",
+			"type": "n8n-nodes-craft-apps3k.craftDailyNotes",
+			"typeVersion": 2,
+			"position": [
+				330,
+				0
+			],
+			"notes": "Choose your Daily Notes connection.\nWähle deine Daily-Notes-Verbindung.",
+			"notesInFlow": true
+		}
+	],
+	"connections": {
+		"Start": {
+			"main": [
+				[
+					{
+						"node": "Read Inbox",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"active": false,
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

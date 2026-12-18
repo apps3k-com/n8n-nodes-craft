@@ -47,6 +47,8 @@ craft-api-changes/
 # last so they win over the broad ignores above.
 !AGENTS.md
 !CLAUDE.md
+!docs/examples/
+!docs/examples/*.json
 !docs/wiki/
 !docs/wiki/**
 !docs/_config.yml

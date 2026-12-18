@@ -8,6 +8,7 @@ Check the installed package version under **Settings → Community nodes**. Comp
 - [Repeat tasks](03-tasks.md), set reminders and remove individual dates. Node version 2 validates task dates before sending them.
 - [Match collection rows](04-collections.md) and preview the changes before saving. Multiple matches stop the operation. [Stock example](07-development.md).
 - [Manage collection views](04-collections.md). Create a table, gallery or Kanban layout, rename it or set the active view. Removing an inactive view requires confirmation.
+- [Three n8n templates](07-development.md) for the task inbox, reading by link and previewing a collection change. The templates contain no credentials.
 
 ## 2.4.2 · December 18, 2026
 

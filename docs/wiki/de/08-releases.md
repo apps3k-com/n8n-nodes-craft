@@ -8,6 +8,7 @@ Unter **Settings → Community nodes** siehst du die installierte Paketversion. 
 - [Aufgaben wiederholen](03-tasks.md), Erinnerungen einstellen und einzelne Termine entfernen. Node-Version 2 prüft Datumsangaben vor dem Senden.
 - [Tabellenzeilen abgleichen](04-collections.md) und vor dem Speichern die Änderungen prüfen. Bei mehreren Treffern stoppt der Node. [Beispiel mit Lagerbestand](07-development.md).
 - [Tabellenansichten verwalten](04-collections.md). Lege eine Tabelle, Galerie oder ein Kanban-Board an, ändere den Namen oder aktiviere eine Ansicht. Zum Löschen einer inaktiven Ansicht ist eine Bestätigung nötig.
+- [Drei Vorlagen für n8n](07-development.md) für den Aufgaben-Posteingang, das Lesen per Link und eine Vorschau für Tabellenänderungen. Die Vorlagen enthalten keine Zugangsdaten.
 
 ## 2.4.2 · 18. Dezember 2026
 
