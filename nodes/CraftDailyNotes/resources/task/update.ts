@@ -8,16 +8,10 @@ import type {
 	IHttpRequestOptions,
 	INodeProperties,
 } from 'n8n-workflow';
+import { taskScheduleFields } from '../../../shared/taskScheduleUi';
+import { taskTiming } from '../../../shared/taskSchedule';
 
 const showOnlyForTaskUpdate = { operation: ['update'], resource: ['task'] };
-
-interface TaskChange {
-	id: string;
-	markdown?: string;
-	state?: string;
-	scheduleDate?: string;
-	deadlineDate?: string;
-}
 
 /** Preserve saved 'cancelled' choices while sending the canonical Craft task state. */
 async function updateTasks(
@@ -25,18 +19,17 @@ async function updateTasks(
 	request: IHttpRequestOptions,
 ): Promise<IHttpRequestOptions> {
 	const { taskValues = [] } = this.getNodeParameter('tasksToUpdate', {}) as {
-		taskValues?: TaskChange[];
+		taskValues?: IDataObject[];
 	};
-	const tasksToUpdate = taskValues.map(({ id, markdown, state, scheduleDate, deadlineDate }) => {
-		const task: IDataObject = { id };
-		if (markdown) task.markdown = markdown;
-		const taskInfo: IDataObject = {};
-		if (state) taskInfo.state = state === 'cancelled' ? 'canceled' : state;
-		if (scheduleDate) taskInfo.scheduleDate = scheduleDate;
-		if (deadlineDate) taskInfo.deadlineDate = deadlineDate;
-		if (Object.keys(taskInfo).length) task.taskInfo = taskInfo;
-		return task;
-	});
+	const tasksToUpdate = taskValues.map((row) => ({
+		id: row.id,
+		...(row.markdown ? { markdown: row.markdown } : {}),
+		...taskTiming(
+			{ ...row, state: row.state === 'cancelled' ? 'canceled' : row.state },
+			true,
+			this.getNode().typeVersion,
+		),
+	}));
 	request.body = { tasksToUpdate };
 	return request;
 }
@@ -118,6 +111,7 @@ export const taskUpdateDescription: INodeProperties[] = [
 						placeholder: 'Task ID',
 						description: 'The ID of the task to update',
 					},
+					...taskScheduleFields(true),
 				],
 			},
 		],

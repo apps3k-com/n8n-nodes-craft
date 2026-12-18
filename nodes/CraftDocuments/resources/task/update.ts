@@ -1,4 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { taskScheduleFields } from '../../../shared/taskScheduleUi';
 import { taskUpdatePreSend, spaceTaskScopes } from './organization';
 
 const show = {
@@ -77,6 +78,8 @@ export const taskUpdateDescription: INodeProperties[] = [
 		displayName: 'Schedule Date',
 		name: 'scheduleDate',
 		type: 'string',
+		placeholder: 'today, tomorrow or YYYY-MM-DD',
+		description: 'Leave empty to keep the current date. To remove it, use Clear Dates.',
 		default: '',
 		displayOptions: { show },
 	},
@@ -84,6 +87,8 @@ export const taskUpdateDescription: INodeProperties[] = [
 		displayName: 'Deadline Date',
 		name: 'deadlineDate',
 		type: 'string',
+		placeholder: 'today, tomorrow or YYYY-MM-DD',
+		description: 'Leave empty to keep the current date. To remove it, use Clear Dates.',
 		default: '',
 		displayOptions: { show },
 	},
@@ -131,6 +136,7 @@ export const taskUpdateDescription: INodeProperties[] = [
 			{ displayName: 'By ID', name: 'id', type: 'string' },
 		],
 	},
+	...taskScheduleFields(true, show),
 ];
 
 export const taskUpdateRouting = {

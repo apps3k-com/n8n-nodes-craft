@@ -38,6 +38,14 @@ In n8n, open **Settings → Community nodes → Install** and enter `n8n-nodes-c
 
 Use document or page IDs for documents. For daily notes, enter `today`, `tomorrow`, `yesterday` or a date in `YYYY-MM-DD` format.
 
+## Coming next (unreleased, node version 2)
+
+- Paste a Craft app or editor link into a document picker, or use **Document → Find by Link** to pass the returned ID to another step. Public share links and links to individual blocks are unsupported.
+- **Document → List** in a Space offers **Date Filters** and **Hide Trash**. Both are optional.
+- **Task → Add** and **Task → Update** support **Fixed Schedule** and **After Completion**. Use **Clear Dates** to remove individual dates. Reminders are off for new rules until enabled.
+
+These controls are in the development branch. The published 2.4.2 package keeps its existing fields.
+
 ## Choose by name in node version 2
 
 Check the package version under **Settings → Community nodes**. Version 2.4.2 includes the fixes described below. Saved version-1 nodes retain their parameter layout and string IDs. New version-2 nodes offer searchable **From List** and **By ID** modes for documents and collections. Expressions remain available. Lists page locally over the resources returned by Craft, which does not document server pagination.

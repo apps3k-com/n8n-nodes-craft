@@ -1,12 +1,13 @@
 /**
  * DOCUMENT RESOURCE INDEX
- * Operations: List
+ * Operations: List, Find by Link, Create, Move, Delete
  */
 import type { INodeProperties } from 'n8n-workflow';
 
 import { documentCreateDescription } from './create';
 import { documentDeleteDescription } from './delete';
-import { documentListDescription } from './list';
+import { documentListDescription, filterListedDocuments, listDateFilters } from './list';
+import { documentLinkField, resolveLinkRouting } from './link';
 import { documentMoveDescription } from './move';
 import { documentCreatePreSend, documentDeletePreSend, documentMovePreSend } from './organization';
 
@@ -52,6 +53,13 @@ export const documentDescription: INodeProperties[] = [
 				description: 'Retrieve documents accessible through this connection',
 				routing: { request: { method: 'GET', url: '/documents' } },
 			},
+			{
+				name: 'Find by Link',
+				value: 'resolveLink',
+				action: 'Find a document by link',
+				description: 'Look up the document ID and title from a Craft app or web editor link',
+				routing: resolveLinkRouting,
+			},
 		],
 		default: 'list',
 	},
@@ -86,11 +94,22 @@ export const documentDescription: INodeProperties[] = [
 				},
 			},
 			{
+				name: 'Find by Link',
+				value: 'resolveLink',
+				action: 'Find a document by link',
+				description: 'Look up the document ID and title from a Craft app or web editor link',
+				routing: resolveLinkRouting,
+			},
+			{
 				name: 'List',
 				value: 'list',
 				action: 'List documents',
 				description: 'List documents in the connected Space',
-				routing: { request: { method: 'GET', url: '/documents' } },
+				routing: {
+					request: { method: 'GET', url: '/documents' },
+					send: { preSend: [listDateFilters] },
+					output: { postReceive: [filterListedDocuments] },
+				},
 			},
 			{
 				name: 'Move',
@@ -108,6 +127,7 @@ export const documentDescription: INodeProperties[] = [
 
 	// Spread operation-specific fields
 	...documentListDescription,
+	documentLinkField,
 	...documentCreateDescription,
 	...documentMoveDescription,
 	...documentDeleteDescription,

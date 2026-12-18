@@ -1,4 +1,5 @@
 import type { IDataObject, IExecuteSingleFunctions, IHttpRequestOptions } from 'n8n-workflow';
+import { spaceTaskTiming, taskTiming } from '../../../shared/taskSchedule';
 
 /** Shared scopes for fetching tasks and choosing targets to edit or delete. */
 export const spaceTaskScopes = [
@@ -66,21 +67,7 @@ function location(context: IExecuteSingleFunctions): IDataObject {
 	throw new Error('Task location must be Inbox, Daily Note, or Document.');
 }
 
-/** Include only explicitly supplied task state and date updates. */
-function taskInfo(context: IExecuteSingleFunctions): IDataObject {
-	const info: IDataObject = {};
-	const scheduleDate = String(context.getNodeParameter('scheduleDate', '')).trim();
-	const deadlineDate = String(context.getNodeParameter('deadlineDate', '')).trim();
-	const state = String(context.getNodeParameter('state', '')).trim();
-	if (state && !['todo', 'done', 'canceled'].includes(state))
-		throw new Error('Task state must be To Do, Done, or Canceled.');
-	if (scheduleDate) info.scheduleDate = scheduleDate;
-	if (deadlineDate) info.deadlineDate = deadlineDate;
-	if (state) info.state = state;
-	return info;
-}
-
-/** Builds POST /tasks for one or more user-entered task rows. */
+/** Builds POST /tasks for a single task. */
 export async function taskAddPreSend(
 	this: IExecuteSingleFunctions,
 	requestOptions: IHttpRequestOptions,
@@ -88,8 +75,7 @@ export async function taskAddPreSend(
 	const markdown = String(this.getNodeParameter('markdown', '')).trim();
 	if (!markdown) throw new Error('Task content is required.');
 	const task: IDataObject = { markdown, location: location(this) };
-	const info = taskInfo(this);
-	if (Object.keys(info).length) task.taskInfo = info;
+	Object.assign(task, taskTiming(spaceTaskTiming(this), false));
 	requestOptions.body = { tasks: [task] };
 	return requestOptions;
 }
@@ -102,8 +88,7 @@ export async function taskUpdatePreSend(
 	const task: IDataObject = { id: required(this, 'taskId', 'Task') };
 	const markdown = String(this.getNodeParameter('markdown', '')).trim();
 	if (markdown) task.markdown = markdown;
-	const info = taskInfo(this);
-	if (Object.keys(info).length) task.taskInfo = info;
+	Object.assign(task, taskTiming(spaceTaskTiming(this), true));
 	if (this.getNodeParameter('changeLocation', false)) task.location = location(this);
 	requestOptions.body = { tasksToUpdate: [task] };
 	return requestOptions;

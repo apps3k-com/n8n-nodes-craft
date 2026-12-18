@@ -1,5 +1,11 @@
 # Craft Connect API coverage
 
+## In development (unreleased)
+
+- **Find by Link** and picker searches compare the space and document tokens of Craft app and web editor links with `clickableLink` from `GET /documents?fetchMetadata=true`. No request goes to the pasted URL. Space lookups subtract Trash. The result contains the API document ID.
+- Space document lists support the six inclusive date filters for creation, modification and daily notes. **Hide Trash** adds a second read. Existing lists keep their default response.
+- Both task-capable connections support fixed and completion-based `repeat` on add and update, an optional same-day reminder, and explicit removal of a rule or individual task dates. A new rule sends the reminder setting explicitly. The date fields accept ISO dates and Craft's three relative day names.
+
 ## Current behavior
 
 The [implementation notes](#implementation-outcome-in-this-branch) describe

@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Find a document by pasting a Craft app or web editor link into a document picker or **Document → Find by Link**. The result uses the connected document's actual ID.
+- Narrow a Space document list by creation, modification or daily note dates. Turn on **Hide Trash** to omit deleted documents.
+- Set fixed or completion-based task schedules and optional reminder times in both nodes. **Clear Dates** removes individual dates and **Stop Repeating** ends a schedule without deleting the task.
+
+### Changed
+
+- Version 2 checks task dates before sending a request. Use a valid calendar date, `today`, `tomorrow` or `yesterday`. Existing tasks retain their dates and repeat settings unless you explicitly change them.
+
 ## [2.4.2] - 2026-12-18
 
 ### Fixed

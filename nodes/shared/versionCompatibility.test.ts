@@ -30,7 +30,15 @@ describe('n8n actual parameter display engine', () => {
 				});
 				const ops = props.filter((p) => p.name === 'operation');
 				expect(ops).toHaveLength(1);
-				expect(ops[0].options?.length).toBe(version === 2 && connectionScope === 'space' ? 4 : 1);
+				const expected =
+					version === 1
+						? ['list']
+						: connectionScope === 'space'
+							? ['create', 'delete', 'resolveLink', 'list', 'move']
+							: ['list', 'resolveLink'];
+				expect(
+					ops[0].options?.map((option) => ('value' in option ? option.value : undefined)),
+				).toEqual(expected);
 			}
 		},
 	);

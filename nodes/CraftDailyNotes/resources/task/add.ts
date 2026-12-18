@@ -2,7 +2,36 @@
  * TASK ADD OPERATION
  * POST /tasks - Create new tasks
  */
-import type { INodeProperties } from 'n8n-workflow';
+import type {
+	INodeProperties,
+	IDataObject,
+	IExecuteSingleFunctions,
+	IHttpRequestOptions,
+} from 'n8n-workflow';
+import { taskScheduleFields } from '../../../shared/taskScheduleUi';
+import { taskTiming } from '../../../shared/taskSchedule';
+
+/** Build each task separately so dates, schedules and locations cannot leak across rows. */
+async function addTasks(
+	this: IExecuteSingleFunctions,
+	request: IHttpRequestOptions,
+): Promise<IHttpRequestOptions> {
+	const { taskValues = [] } = this.getNodeParameter('tasksToAdd', {}) as {
+		taskValues?: IDataObject[];
+	};
+	const tasks = taskValues.map((row) => {
+		const task: IDataObject = {
+			markdown: row.markdown,
+			...taskTiming(row, false, this.getNode().typeVersion),
+		};
+		if (row.locationType === 'inbox') task.location = { type: 'inbox' };
+		else if (row.locationType === 'dailyNote')
+			task.location = { type: 'dailyNote', date: row.locationDate || 'today' };
+		return task;
+	});
+	request.body = { tasks };
+	return request;
+}
 
 const showOnlyForTaskAdd = { operation: ['add'], resource: ['task'] };
 
@@ -37,7 +66,8 @@ export const taskAddDescription: INodeProperties[] = [
 						type: 'string',
 						default: 'today',
 						placeholder: 'today, tomorrow, or YYYY-MM-DD',
-						description: 'Which daily note to add the task to (only used when Location Type is Daily Note)',
+						description:
+							'Which daily note to add the task to (only used when Location Type is Daily Note)',
 					},
 					{
 						displayName: 'Location Type',
@@ -75,16 +105,10 @@ export const taskAddDescription: INodeProperties[] = [
 						placeholder: 'Buy groceries',
 						description: 'The task content in markdown format',
 					},
+					...taskScheduleFields(false),
 				],
 			},
 		],
-		routing: {
-			send: {
-				type: 'body',
-				property: 'tasks',
-				value:
-					'={{ $value.taskValues ? $value.taskValues.map(t => { const task = { markdown: t.markdown }; if (t.scheduleDate || t.deadlineDate) { task.taskInfo = {}; if (t.scheduleDate) task.taskInfo.scheduleDate = t.scheduleDate; if (t.deadlineDate) task.taskInfo.deadlineDate = t.deadlineDate; } if (t.locationType === "inbox") { task.location = { type: "inbox" }; } else if (t.locationType === "dailyNote") { task.location = { type: "dailyNote", date: t.locationDate || "today" }; } return task; }) : [] }}',
-			},
-		},
+		routing: { send: { preSend: [addTasks] } },
 	},
 ];

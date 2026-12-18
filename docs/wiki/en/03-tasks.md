@@ -24,3 +24,21 @@ You can also change the text, **Schedule Date**, **Deadline Date** or location. 
 Under **Task → Update → Tasks to Update**, use the ID from **Get**. Under **Task → Delete**, **Task IDs** accepts one ID, comma-separated IDs or a list such as `["task-1", "task-2"]`.
 
 > **Since 2.4.2** · **Canceled** sends the correct state to Craft, including for previously saved workflows. Check the result in **Logbook**.
+
+## Repeat a task
+
+> **Unreleased · Node version 2** · Available in **Craft Documents → All Documents (Space)** and **Craft Daily Notes**.
+
+1. Choose **Task → Add**. In Daily Notes add one row per task under **Tasks to Add**.
+2. Enter “Water the plants” and set **Schedule Date** to `tomorrow`.
+3. Set **Repeat** to **After Completion**, **Frequency** to **Weekly** and **Repeat Every** to `2`. Craft schedules the next occurrence two weeks after you finish the task.
+4. For a schedule that stays on the original cycle even if you finish late, choose **Fixed Schedule**. Pick Friday under **Weekdays**, for example. For the end of each month choose **Monthly → Days of the Month → Last Day**.
+5. Reminders start off for new rules. Enable **Repeat Reminder** and set **Reminder Time** to a time such as `09:00` to receive one on the scheduled day.
+
+Check the result with **Task → Get**. On **Update**, **Don't Change** keeps the existing schedule. Setting a new rule replaces the previous repeat settings, including the reminder. **Stop Repeating** ends the series and keeps the task.
+
+## Remove a date
+
+> **Unreleased · Node version 2**
+
+In **Task → Update**, choose **Schedule Date** or **Deadline Date** under **Clear Dates**. Leave the corresponding date field empty. To set a new date, deselect it in **Clear Dates** and enter `YYYY-MM-DD`, `today`, `tomorrow` or `yesterday`. Leaving a date blank on its own keeps the current value.

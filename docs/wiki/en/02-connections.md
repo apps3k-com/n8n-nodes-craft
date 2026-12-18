@@ -25,3 +25,21 @@ Use [Craft Daily Notes](https://apps3k-com.github.io/n8n-nodes-craft/setup/daily
 In **Search → Search Across Documents**, enable **Filter by Documents** and enter document IDs from **Document → List**. **Include** limits the search to these documents. **Exclude** is intended to leave them out.
 
 > **Since 2.4.2** · In 2.4.1, **Exclude** for an entire space can return the very matches you wanted to omit. Until you update, use **Include** with the desired documents. With the fix, n8n removes excluded matches from the up to 20 results returned by Craft. You may get a shorter list. Enable **Include Matching Blocks** to receive the matched blocks and their IDs as well.
+
+## Find a document by link
+
+> **Unreleased · Node version 2** · Works with **Selected Documents** and **All Documents (Space)**.
+
+1. Open a document in Craft. Copy its document link in the app or copy the web editor address.
+2. Paste the link into the **From List** search box and select the title that appears.
+3. For links supplied by an earlier step, choose **Document → Find by Link**. Drag the field containing the link into **Document Link**. Select **Execute step**. Check `title`, then use **By ID** in the next step with the returned `id`.
+
+The last part of the address can differ from the ID you need. The node matches the link against documents available through your connection. Public share links and individual block links are unsupported. If no match appears, check permissions and Trash or search by title.
+
+## Filter documents by date
+
+> **Unreleased · All Documents (Space)**
+
+Choose **Document → List**. Turn on **Hide Trash** to skip deleted documents. Under **Date Filters → Add Date Filter**, use **Created From** for the creation date or **Last Modified From** for changes. Choose the corresponding **Through** field for the end date. Both boundary dates are included.
+
+For today's note choose **Location → Daily Notes** and enter `today` in both **Daily Note From** and **Daily Note Through**. If the note does not exist, the list is empty. Choose **Location → Trash** when you need deleted documents.

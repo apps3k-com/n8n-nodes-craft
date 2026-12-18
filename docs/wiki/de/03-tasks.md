@@ -24,3 +24,21 @@ Du kannst auch den Text, **Schedule Date** (geplanter Tag), **Deadline Date** (F
 Unter **Task → Update → Tasks to Update** gibst du die Kennung aus **Get** an. Unter **Task → Delete** akzeptiert **Task IDs** eine Kennung, mehrere durch Kommas getrennte Kennungen oder eine Liste wie `["task-1", "task-2"]`.
 
 > **Ab 2.4.2** · Die Auswahl **Canceled** übermittelt auch bei älteren Workflows die richtige Schreibweise an Craft. Prüfe das Ergebnis im **Logbook**.
+
+## Eine Aufgabe wiederholen
+
+> **Noch nicht veröffentlicht · Node-Version 2** · Für **Craft Documents → All Documents (Space)** und **Craft Daily Notes**.
+
+1. Wähle **Task → Add**. In Daily Notes öffnest du unter **Tasks to Add** für jede Aufgabe eine eigene Zeile.
+2. Gib „Pflanzen gießen“ ein und setze **Schedule Date** auf `tomorrow`.
+3. Wähle unter **Repeat** den Eintrag **After Completion**, unter **Frequency** den Eintrag **Weekly** und unter **Repeat Every** die Zahl `2`. Sobald du die Aufgabe erledigst, plant Craft den nächsten Termin zwei Wochen nach dem tatsächlichen Abschluss.
+4. Soll die Aufgabe auch bei verspäteter Erledigung im ursprünglichen Rhythmus bleiben, wähle **Fixed Schedule**. Unter **Weekdays** kannst du etwa Freitag auswählen. Für Monatsenden wähle **Monthly → Days of the Month → Last Day**.
+5. Eine Erinnerung ist bei einer neuen Regel ausgeschaltet. Aktiviere **Repeat Reminder** und trage unter **Reminder Time** etwa `09:00` ein, wenn du am geplanten Tag erinnert werden möchtest.
+
+Mit **Task → Get** kannst du das Ergebnis prüfen. Bei **Update** behält **Don't Change** die Serie bei. Eine neue Regel ersetzt die bisherigen Wiederholungseinstellungen einschließlich der Erinnerung. **Stop Repeating** beendet die Serie und lässt die Aufgabe bestehen.
+
+## Einen Termin entfernen
+
+> **Noch nicht veröffentlicht · Node-Version 2**
+
+Wähle bei **Task → Update** unter **Clear Dates** den Eintrag **Schedule Date** für den geplanten Tag oder **Deadline Date** für die Frist. Lass das ausgewählte Datumsfeld leer. Zum Ändern eines Datums trägst du dort stattdessen `YYYY-MM-DD`, `today`, `tomorrow` oder `yesterday` ein und entfernst die Auswahl unter **Clear Dates**. Ein leeres Feld allein behält den bisherigen Termin.

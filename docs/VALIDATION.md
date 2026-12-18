@@ -22,3 +22,7 @@ after publishing.
 
 Connection details, inventory counts, access procedures and operational evidence
 are maintained separately in internal documentation.
+
+## Unreleased checks
+
+Isolated n8n checks cover link resolution and a downstream read using the returned ID, document date boundaries, optional Trash filtering, repeat rules and explicit date removal. Tests against a separate Craft space confirmed that the document link token can differ from the API ID. Completing overdue fixed and flexible tasks produced different next dates. The tests read the disabled reminder back, checked text-only edits and removed the temporary tasks. Reminder delivery was not tested.

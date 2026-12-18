@@ -20,12 +20,14 @@ export function withDocumentLocators(properties: INodeProperties[]): INodeProper
 				type: 'resourceLocator' as const,
 				typeOptions: { loadOptionsDependsOn: ['connectionScope'] },
 				default: { mode: 'list', value: '' },
-				description: 'Choose a document by title, or enter a document or block ID',
+				description:
+					'Search by title or paste a Craft document link in From List. Use By ID for a document or block ID.',
 				modes: [
 					{
 						displayName: 'From List',
 						name: 'list',
 						type: 'list' as const,
+						placeholder: 'Search by title or paste a Craft link...',
 						typeOptions: { searchListMethod: 'searchDocuments', searchable: true },
 					},
 					{ displayName: 'By ID', name: 'id', type: 'string' as const },

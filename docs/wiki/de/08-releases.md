@@ -2,6 +2,11 @@
 
 Unter **Settings → Community nodes** siehst du die installierte Paketversion. Vergleiche sie mit [dem Paket auf npm](https://www.npmjs.com/package/n8n-nodes-craft-apps3k). Eine neue Anleitung bedeutet nicht automatisch, dass die zugehörigen Felder schon in deinem n8n verfügbar sind.
 
+## Noch nicht veröffentlicht
+
+- [Dokumente per Link finden](02-connections.md) und im Space nach Erstellungsdatum, letzter Änderung oder Tag der Notiz filtern. **Hide Trash** blendet gelöschte Dokumente aus.
+- [Aufgaben wiederholen](03-tasks.md), Erinnerungen einstellen und einzelne Termine entfernen. Node-Version 2 prüft Datumsangaben vor dem Senden.
+
 ## 2.4.2 · 18. Dezember 2026
 
 - Dokumentauswahl im Space ohne Einträge aus dem Papierkorb und **All** für die Aufgabenauswahl.

@@ -51,7 +51,24 @@ const assert = require('node:assert/strict');
 				}),
 			);
 		else if (url.pathname === '/connection') res.end(JSON.stringify({ space: { id: 'fixture' } }));
-		else if (url.pathname === '/documents/search' || url.pathname === '/collections') {
+		else if (url.pathname === '/documents' && req.method === 'GET') {
+			const items =
+				query.location === 'trash'
+					? [{ id: 'removed' }]
+					: [
+							{
+								id: 'link-token',
+								title: 'Same title',
+								clickableLink: 'craftdocs://open?spaceId=test&documentId=other',
+							},
+							{
+								id: 'resolved-id',
+								title: 'Same title',
+								clickableLink: 'craftdocs://open?spaceId=test&documentId=link-token',
+							},
+						];
+			res.end(JSON.stringify({ items }));
+		} else if (url.pathname === '/documents/search' || url.pathname === '/collections') {
 			res.end(
 				JSON.stringify({
 					items: [{ documentId: 'drop' }, { documentId: 'keep' }, { documentId: 'drop' }],
@@ -89,6 +106,12 @@ const assert = require('node:assert/strict');
 		return result.output;
 	}
 	const locator = (value) => ({ __rl: true, mode: 'id', value });
+	const schedule = {
+		repeatMode: 'fixed',
+		repeatInterval: 2,
+		repeatFrequency: 'weekly',
+		repeatWeekdays: ['friday'],
+	};
 	const scenarios = [
 		['Folder default', 2, { connectionScope: 'space', resource: 'folder' }],
 		[
@@ -339,6 +362,131 @@ const assert = require('node:assert/strict');
 				documentFilterMode: 'include',
 			},
 		],
+		...['selected', 'space'].flatMap((connectionScope) => [
+			[
+				'Find by link ' + connectionScope,
+				2,
+				{
+					connectionScope,
+					resource: 'document',
+					operation: 'resolveLink',
+					documentLink: 'https://docs.craft.do/editor/d/test/link-token',
+				},
+			],
+			[
+				'Read resolved document ' + connectionScope,
+				2,
+				{
+					connectionScope,
+					resource: 'block',
+					operation: 'get',
+					blockId: locator('={{ $json.id }}'),
+				},
+			],
+		]),
+		[
+			'Date range and Trash',
+			2,
+			{
+				connectionScope: 'space',
+				resource: 'document',
+				operation: 'list',
+				location: 'daily_notes',
+				hideTrash: true,
+				options: { fetchMetadata: true },
+				dateFilters: {
+					dailyNoteDateGte: 'yesterday',
+					dailyNoteDateLte: 'today',
+					createdDateGte: '2026-01-01',
+				},
+			},
+		],
+		[
+			'Document folder and modified date',
+			2,
+			{
+				connectionScope: 'space',
+				resource: 'document',
+				operation: 'list',
+				folderId: locator('work'),
+				dateFilters: { lastModifiedDateLte: 'tomorrow' },
+			},
+		],
+		[
+			'Create repeating task',
+			2,
+			{
+				connectionScope: 'space',
+				resource: 'task',
+				operation: 'add',
+				markdown: 'Repeating',
+				locationType: 'inbox',
+				...schedule,
+			},
+		],
+		[
+			'Change schedule',
+			2,
+			{
+				connectionScope: 'space',
+				resource: 'task',
+				operation: 'update',
+				taskId: locator('remove'),
+				clearDates: ['deadlineDate'],
+				repeatMode: 'remove',
+			},
+		],
+		[
+			'Daily repetitions',
+			2,
+			{
+				resource: 'task',
+				operation: 'add',
+				tasksToAdd: {
+					taskValues: [
+						{ markdown: 'A', locationType: 'inbox', ...schedule },
+						{
+							markdown: 'B',
+							locationType: 'dailyNote',
+							locationDate: 'today',
+							repeatMode: 'flexible',
+							repeatFrequency: 'daily',
+							repeatInterval: 3,
+							repeatReminder: true,
+							repeatTime: '07:05',
+						},
+					],
+				},
+			},
+			'craftDailyNotes',
+		],
+		[
+			'Daily date cleanup',
+			2,
+			{
+				resource: 'task',
+				operation: 'update',
+				tasksToUpdate: {
+					taskValues: [
+						{ id: 'daily', clearDates: ['scheduleDate'], repeatMode: 'remove' },
+						{ id: 'untouched', markdown: 'Edited' },
+					],
+				},
+			},
+			'craftDailyNotes',
+		],
+		[
+			'Legacy add tasks',
+			1,
+			{
+				resource: 'task',
+				operation: 'add',
+				tasksToAdd: {
+					taskValues: [{ markdown: 'Legacy', locationType: 'inbox', deadlineDate: 'tomorrow' }],
+				},
+			},
+			'craftDailyNotes',
+		],
 	];
 	const nodes = [
 		{
@@ -430,12 +578,9 @@ const assert = require('node:assert/strict');
 		assert.deepEqual(find('DELETE', '/documents').body, { documentIds: ['doc'] });
 		assert.deepEqual(find('DELETE', '/tasks').body, { idsToDelete: ['task'] });
 		assert.ok(requests.some((r) => r.path === '/tasks' && r.query.scope === 'all'));
-		assert.deepEqual(
-			requests.filter((r) => r.path === '/tasks' && r.method === 'PUT').at(-1).body,
-			{
-				tasksToUpdate: [{ id: 'saved', taskInfo: { state: 'canceled' } }],
-			},
-		);
+		assert.deepEqual(requests.filter((r) => r.path === '/tasks' && r.method === 'PUT')[1].body, {
+			tasksToUpdate: [{ id: 'saved', taskInfo: { state: 'canceled' } }],
+		});
 		assert.deepEqual(find('GET', '/documents/search').query, {
 			include: 'text',
 			fetchBlocks: 'true',
@@ -466,6 +611,65 @@ const assert = require('node:assert/strict');
 			blockIds: ['keep'],
 			position: { position: 'before', siblingId: 'existing' },
 		});
+		const gets = (path) =>
+			requests.filter((r) => r.path === path && r.method === 'GET').map((r) => r.query);
+		assert.deepEqual(gets('/documents'), [
+			{ fetchMetadata: 'true' },
+			{ fetchMetadata: 'true' },
+			{ location: 'trash' },
+			{
+				location: 'daily_notes',
+				fetchMetadata: 'true',
+				dailyNoteDateGte: 'yesterday',
+				dailyNoteDateLte: 'today',
+				createdDateGte: '2026-01-01',
+			},
+			{ location: 'trash' },
+			{ folderId: 'work', lastModifiedDateLte: 'tomorrow' },
+		]);
+		assert.deepEqual(
+			gets('/blocks')
+				.slice(-2)
+				.map((q) => q.id),
+			['resolved-id', 'resolved-id'],
+		);
+		const repeat = {
+			type: 'fixed',
+			frequency: 'weekly',
+			interval: 2,
+			weekly: { days: ['friday'] },
+			reminder: { enabled: false },
+		};
+		const adds = requests
+			.filter((r) => r.path === '/tasks' && r.method === 'POST')
+			.map((r) => r.body.tasks);
+		assert.deepEqual(adds.slice(-3), [
+			[{ markdown: 'Repeating', location: { type: 'inbox' }, repeat }],
+			[
+				{ markdown: 'A', location: { type: 'inbox' }, repeat },
+				{
+					markdown: 'B',
+					location: { type: 'dailyNote', date: 'today' },
+					repeat: {
+						type: 'flexible',
+						frequency: 'daily',
+						interval: 3,
+						reminder: { enabled: true, dateOffset: 425 },
+					},
+				},
+			],
+			[{ markdown: 'Legacy', location: { type: 'inbox' }, taskInfo: { deadlineDate: 'tomorrow' } }],
+		]);
+		const edits = requests
+			.filter((r) => r.path === '/tasks' && r.method === 'PUT')
+			.map((r) => r.body.tasksToUpdate);
+		assert.deepEqual(edits.slice(-2), [
+			[{ id: 'remove', repeat: null, taskInfo: { deadlineDate: null } }],
+			[
+				{ id: 'daily', repeat: null, taskInfo: { scheduleDate: null } },
+				{ id: 'untouched', markdown: 'Edited' },
+			],
+		]);
 		await writeFile(path.join(directory, 'requests.json'), JSON.stringify(requests, null, 2));
 		console.log(`PASS: ${scenarios.length} n8n runtime scenarios; fixture evidence: ${directory}`);
 	} finally {

@@ -1,4 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { taskScheduleFields } from '../../../shared/taskScheduleUi';
 import { taskAddPreSend } from './organization';
 
 const show = {
@@ -58,6 +59,8 @@ export const taskAddDescription: INodeProperties[] = [
 		displayName: 'Schedule Date',
 		name: 'scheduleDate',
 		type: 'string',
+		placeholder: 'today, tomorrow or YYYY-MM-DD',
+		description: 'Enter YYYY-MM-DD, today, tomorrow or yesterday',
 		default: '',
 		displayOptions: { show },
 	},
@@ -65,9 +68,12 @@ export const taskAddDescription: INodeProperties[] = [
 		displayName: 'Deadline Date',
 		name: 'deadlineDate',
 		type: 'string',
+		placeholder: 'today, tomorrow or YYYY-MM-DD',
+		description: 'Enter YYYY-MM-DD, today, tomorrow or yesterday',
 		default: '',
 		displayOptions: { show },
 	},
+	...taskScheduleFields(false, show),
 ];
 
 export const taskAddRouting = {
