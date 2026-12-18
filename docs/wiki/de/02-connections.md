@@ -14,7 +14,7 @@ Mit **All Documents (Space)** und einer passenden Craft-Verbindung kannst du in 
 - **Document → Delete** verschiebt das Dokument in den Papierkorb. Unter **Document → List → Location → Trash** findest du dessen Kennung. Mit **Move** kannst du es über **ID** wieder in einen Ordner verschieben.
 - **From List** sucht nach Namen. Unter **By ID** kannst du die Kennung aus einem früheren Schritt einsetzen. Bei gleichen Titeln hilft die Kennung, das richtige Dokument zu treffen.
 
-> **In Vorbereitung** · Die Dokumentauswahl blendet den Papierkorb aus. **List → All Locations** kann weiterhin Einträge aus dem Papierkorb enthalten. Prüfe deshalb das Ziel vor einem Schreibvorgang.
+> **Ab 2.4.2** · Die Dokumentauswahl blendet den Papierkorb aus. **List → All Locations** kann weiterhin Einträge aus dem Papierkorb enthalten. Prüfe deshalb das Ziel vor einem Schreibvorgang.
 
 ## Tagesnotizen
 
@@ -24,4 +24,4 @@ Mit [Craft Daily Notes](https://apps3k-com.github.io/n8n-nodes-craft/setup/daily
 
 In **Search → Search Across Documents** kannst du unter **Filter by Documents** die Dokumentkennungen aus **Document → List** einsetzen. **Include** sucht nur in diesen Dokumenten. **Exclude** soll sie auslassen.
 
-> **In Vorbereitung** · In Version 2.4.1 kann **Exclude** bei einem ganzen Space gerade die unerwünschten Treffer liefern. Nutze dort vorerst **Include** mit den gewünschten Dokumenten. Mit der Korrektur entfernt n8n ausgeschlossene Treffer aus den bis zu 20 Ergebnissen von Craft. Die Liste kann dadurch kürzer sein. **Include Matching Blocks** liefert auf Wunsch zusätzlich die gefundenen Blöcke mit ihren Kennungen.
+> **Ab 2.4.2** · In Version 2.4.1 kann **Exclude** bei einem ganzen Space gerade die unerwünschten Treffer liefern. Nutze dort vorerst **Include** mit den gewünschten Dokumenten. Mit der Korrektur entfernt n8n ausgeschlossene Treffer aus den bis zu 20 Ergebnissen von Craft. Die Liste kann dadurch kürzer sein. **Include Matching Blocks** liefert auf Wunsch zusätzlich die gefundenen Blöcke mit ihren Kennungen.

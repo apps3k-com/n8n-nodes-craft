@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.4.2] - 2026-12-18
+
 ### Fixed
 
 - The Space document picker removes trashed documents even if Craft omits the deletion flag. Explicit document listing still supports Trash.

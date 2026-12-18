@@ -3,7 +3,7 @@
 ## Current behavior
 
 The [implementation notes](#implementation-outcome-in-this-branch) describe
-the node version 2 baseline. The changes below are unreleased.
+the node version 2 baseline. The changes below are included in 2.4.2.
 
 - In a space, document pickers subtract IDs returned by `GET /documents?location=trash`
   before searching or paging. The explicit document list keeps its original scope.

@@ -8,7 +8,7 @@ A collection is a table in a Craft document. Each row is an item and each column
 2. Run **Collection → List** in n8n. Use **Collection → Get Items** to choose the table and read its rows.
 3. **Get Schema** shows the columns and choices available in the table.
 
-> **Unreleased** · When listing collections across a space, **Filter by Documents → Filter Mode → Exclude** removes collections in the excluded documents. In 2.4.1, use **Include** with the documents you want.
+> **Since 2.4.2** · When listing collections across a space, **Filter by Documents → Filter Mode → Exclude** removes collections in the excluded documents. In 2.4.1, use **Include** with the documents you want.
 
 ## Add or change a row
 

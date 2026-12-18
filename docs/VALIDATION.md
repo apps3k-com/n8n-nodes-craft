@@ -13,8 +13,7 @@ checks read the submitted file names back from Craft for PDF and text.
 Temporary test blocks and tasks were removed and the prior state checked.
 
 These checks use an isolated n8n runtime. Selected Documents filtering is
-covered by request tests. Live verification of every connection type and
-deployment of an updated package remain separate steps.
+covered by request tests. Live results for the test space do not establish the permissions or settings of other connections.
 
 The documentation uses Jekyll with `docs/` as its source. Verify the home
 page, both setup paths and the two eight-chapter handbooks under the project

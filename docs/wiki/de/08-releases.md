@@ -2,7 +2,7 @@
 
 Unter **Settings → Community nodes** siehst du die installierte Paketversion. Vergleiche sie mit [dem Paket auf npm](https://www.npmjs.com/package/n8n-nodes-craft-apps3k). Eine neue Anleitung bedeutet nicht automatisch, dass die zugehörigen Felder schon in deinem n8n verfügbar sind.
 
-## In Vorbereitung
+## 2.4.2 · 18. Dezember 2026
 
 - Dokumentauswahl im Space ohne Einträge aus dem Papierkorb und **All** für die Aufgabenauswahl.
 - Korrektes Ausschließen von Dokumenten in Suche und Collections. Die Suche kann vollständige Blöcke zurückgeben.

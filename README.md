@@ -40,19 +40,19 @@ Use document or page IDs for documents. For daily notes, enter `today`, `tomorro
 
 ## Choose by name in node version 2
 
-Features listed under **Unreleased** are under development. Check the published package and installed node version before using version-specific features. Saved version-1 nodes retain their parameter layout and string IDs. New version-2 nodes offer searchable **From List** and **By ID** modes for documents and collections. Expressions remain available. Lists page locally over the resources returned by Craft, which does not document server pagination.
+Check the package version under **Settings → Community nodes**. Version 2.4.2 includes the fixes described below. Saved version-1 nodes retain their parameter layout and string IDs. New version-2 nodes offer searchable **From List** and **By ID** modes for documents and collections. Expressions remain available. Lists page locally over the resources returned by Craft, which does not document server pagination.
 
 For **Craft Documents**, set **Connection Scope** to match the connection created in Craft. **Selected Documents** is the default. **All Documents (Space)** enables folder discovery, document creation/moving/trashing, and Space tasks. Selecting Space does not grant permissions to a Selected Documents API URL.
 
 To create a document, choose **Document → Create**, enter a title, then select Unsorted, Templates, or a named folder. **Move** accepts a document and destination. **Delete** moves it to Craft's Trash. Use Move with a known trashed document ID to restore it. Folder paths distinguish nested folders. Folder creation/deletion is not included.
 
-> **Unreleased** · The Space document picker hides trashed entries. **Document → List → All Locations** can still include Trash. Check the destination before writing.
+> **Since 2.4.2** · The Space document picker hides trashed entries. **Document → List → All Locations** can still include Trash. Check the destination before writing.
 
 ## Working with tasks
 
 **Craft Daily Notes** retains its existing task operations. **Craft Documents → All Documents (Space) → Task** adds Get, Add, Update, and Delete across the Space. Get filters by Active, Upcoming, Inbox, Logbook, or a named document. Update/Delete let you select the task by its content or supply its ID.
 
-**Unreleased** · Choose **All** to also find undated tasks in Space documents. Daily Notes sends the corrected state for **Canceled** in new and saved workflows.
+**Since 2.4.2** · Choose **All** to also find undated tasks in Space documents. Daily Notes sends the corrected state for **Canceled** in new and saved workflows.
 
 Add a task with readable content and choose Inbox, Daily Note (date), or Document as its location. Update can change content, To Do/Done/Canceled state, schedule, deadline, and location. Dates use Craft's documented date strings. Leave optional update fields empty to keep their values. The Space node changes one task or document per input item. Supply multiple input items for a batch. Delete removes the selected task, so use a dedicated test connection when testing writes.
 
@@ -72,7 +72,7 @@ Both documented `select` fields with text options and older `singleSelect` objec
 2. For **Start** or **End**, choose a document or a daily note date. For **Before** or **After**, enter the **Sibling Block ID**.
 3. Optionally enter **File Name**, including the extension. Each input item uploads one file and returns `blockId`, `assetUrl` and `fileName`. Craft marks this endpoint as experimental.
 
-**Unreleased** · Craft file attachments receive the custom or original file name. Plain text files use binary transfer. Images and videos retain their media type. In 2.4.1 the override affects only n8n output. Block insertion and moves also use a single destination for each position.
+**Since 2.4.2** · Craft file attachments receive the custom or original file name. Plain text files use binary transfer. Images and videos retain their media type. In 2.4.1 the override affects only n8n output. Block insertion and moves also use a single destination for each position.
 
 ## Troubleshooting
 
@@ -84,7 +84,7 @@ Both documented `select` fields with text options and older `singleSelect` objec
 
 ## Coverage and development
 
-Cross-document search returns up to 20 relevance-ranked matches. **Unreleased** · Enable **Include Matching Blocks** to get complete blocks. In a space, **Exclude** filters the returned results after this limit. In 2.4.1 use **Include** with the desired document IDs instead, both in search and when listing collections.
+Cross-document search returns up to 20 relevance-ranked matches. **Since 2.4.2** · Enable **Include Matching Blocks** to get complete blocks. In a space, **Exclude** filters the returned results after this limit. In 2.4.1 use **Include** with the desired document IDs instead, both in search and when listing collections.
 
 See the [API coverage matrix](docs/CONNECT_API_COVERAGE.md), [implementation plan](docs/MODERNIZATION_PLAN.md), and [validation evidence](docs/VALIDATION.md) for supported scopes and remaining limits.
 

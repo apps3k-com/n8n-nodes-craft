@@ -8,7 +8,7 @@ Start with **Craft Daily Notes** for a simple task list. To work with tasks in a
 2. Under **Scope**, choose which tasks to see. Start with **Inbox** for the task inbox. **Active** shows active tasks, **Upcoming** shows future tasks and **Logbook** shows completed or canceled tasks.
 3. For an entire space, you can also choose **Document** and select a document. Select **Execute step** and inspect the list.
 
-> **Unreleased** · **All** in a space also finds undated tasks in documents. You can use it when selecting a task for **Update** or **Delete**. The default stays **Active**.
+> **Since 2.4.2** · **All** in a space also finds undated tasks in documents. You can use it when selecting a task for **Update** or **Delete**. The default stays **Active**.
 
 ## Change a task in a space
 
@@ -23,4 +23,4 @@ You can also change the text, **Schedule Date**, **Deadline Date** or location. 
 
 Under **Task → Update → Tasks to Update**, use the ID from **Get**. Under **Task → Delete**, **Task IDs** accepts one ID, comma-separated IDs or a list such as `["task-1", "task-2"]`.
 
-> **Unreleased** · **Canceled** sends the correct state to Craft, including for previously saved workflows. Check the result in **Logbook**.
+> **Since 2.4.2** · **Canceled** sends the correct state to Craft, including for previously saved workflows. Check the result in **Logbook**.

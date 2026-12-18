@@ -10,7 +10,7 @@ Ein Block ist zum Beispiel ein Absatz, eine Überschrift oder ein Anhang. Mit **
 
 Für **Before Block** oder **After Block** brauchst du die Kennung des bestehenden Blocks unter **Reference Block ID**. Ziehe dafür dessen Feld `id` aus der Ausgabe des vorherigen Schritts in das Eingabefeld.
 
-> **In Vorbereitung** · Beim Einfügen und Verschieben sendet der Node je nach Position nur Dokument, Datum oder Referenzblock. Bei älteren Versionen können relative Positionen fehlschlagen. Verwende dann Anfang oder Ende.
+> **Ab 2.4.2** · Beim Einfügen und Verschieben sendet der Node je nach Position nur Dokument, Datum oder Referenzblock. Bei älteren Versionen können relative Positionen fehlschlagen. Verwende dann Anfang oder Ende.
 
 Zum Verschieben gibst du in **Block → Move → Block IDs** die zu verschiebenden Blöcke an und wählst unter **Position** das Ziel. **Block → Delete** löscht die angegebenen Blöcke. Beide Felder akzeptieren eine Kennung, mehrere mit Kommas oder eine Liste wie `["block-1", "block-2"]`.
 
@@ -21,4 +21,4 @@ Zum Verschieben gibst du in **Block → Move → Block IDs** die zu verschiebend
 3. Wähle unter **Position** Anfang oder Ende mit Dokument bzw. Datum. Für **Before** oder **After** gibst du die **Sibling Block ID** des Nachbarblocks an.
 4. Optional kannst du unter **File Name** etwa `Protokoll.pdf` eintragen. Prüfe danach `blockId`, `assetUrl` und `fileName` in der Ausgabe. Pro Eingabe wird eine Datei hochgeladen.
 
-In 2.4.1 gilt der Dateiname nur für die n8n-Ausgabe. **In Vorbereitung** ist die Übergabe an Craft für Anhänge. Ohne Eingabe übernimmt der Node den ursprünglichen Namen. Textdateien werden als Binärdaten übertragen. Bilder und Videos behalten ihre medientypische Darstellung. Craft kennzeichnet den Upload als experimentell.
+In 2.4.1 gilt der Dateiname nur für die n8n-Ausgabe. Ab **2.4.2** erhalten auch Anhänge in Craft diesen Namen. Ohne Eingabe übernimmt der Node den ursprünglichen Namen. Textdateien werden als Binärdaten übertragen. Bilder und Videos behalten ihre medientypische Darstellung. Craft kennzeichnet den Upload als experimentell.

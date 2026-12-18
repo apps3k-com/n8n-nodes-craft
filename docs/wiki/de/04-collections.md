@@ -8,7 +8,7 @@ Eine Collection ist eine Tabelle in einem Craft-Dokument. Jede Zeile ist ein Ein
 2. Führe in n8n **Collection → List** aus. Unter **Collection → Get Items** wählst du die Tabelle und liest ihre Zeilen.
 3. Mit **Get Schema** kannst du prüfen, welche Spalten und Auswahlmöglichkeiten die Tabelle hat.
 
-> **In Vorbereitung** · Bei **List** im ganzen Space entfernt **Filter by Documents → Filter Mode → Exclude** Einträge aus den ausgeschlossenen Dokumenten. In Version 2.4.1 verwende stattdessen **Include** mit den gewünschten Dokumenten.
+> **Ab 2.4.2** · Bei **List** im ganzen Space entfernt **Filter by Documents → Filter Mode → Exclude** Einträge aus den ausgeschlossenen Dokumenten. In Version 2.4.1 verwende stattdessen **Include** mit den gewünschten Dokumenten.
 
 ## Zeile hinzufügen oder ändern
 

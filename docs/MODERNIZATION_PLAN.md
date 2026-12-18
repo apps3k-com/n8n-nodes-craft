@@ -8,7 +8,7 @@ Implemented features include named document, collection, folder and task
 selectors, direct IDs, local picker pagination, space document management,
 task operations, collection schema compatibility and clear selection errors.
 
-Unreleased fixes cover the Space document picker, task scopes, search and
+Version 2.4.2 fixes cover the Space document picker, task scopes, search and
 collection filters, block positions and attachment names. The
 [public guide](https://apps3k-com.github.io/n8n-nodes-craft/) includes
 connection-specific setup and troubleshooting in two languages.

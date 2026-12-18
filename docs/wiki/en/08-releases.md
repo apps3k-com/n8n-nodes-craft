@@ -2,7 +2,7 @@
 
 Check the installed package version under **Settings → Community nodes**. Compare it with [the package on npm](https://www.npmjs.com/package/n8n-nodes-craft-apps3k). This guide can describe features before your n8n installation has them.
 
-## Unreleased
+## 2.4.2 · December 18, 2026
 
 - The space document picker hides items in Trash. **All** is available for space task selection.
 - Document exclusions work for search and collections. Searches can include full matching blocks.

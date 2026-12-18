@@ -14,7 +14,7 @@ Choose **All Documents (Space)** with a matching Craft connection. Node version 
 - **Document → Delete** moves a document to Trash. Get its ID from **Document → List → Location → Trash**. To restore it, choose **Move**, select **ID**, enter the ID and pick a destination folder.
 - Use **From List** to search by title. **By ID** takes an identifier from a previous step. The ID helps distinguish documents with the same title.
 
-> **Unreleased** · The document picker hides trashed documents. **List → All Locations** can still include items in Trash. Verify the destination before writing.
+> **Since 2.4.2** · The document picker hides trashed documents. **List → All Locations** can still include items in Trash. Verify the destination before writing.
 
 ## Daily notes
 
@@ -24,4 +24,4 @@ Use [Craft Daily Notes](https://apps3k-com.github.io/n8n-nodes-craft/setup/daily
 
 In **Search → Search Across Documents**, enable **Filter by Documents** and enter document IDs from **Document → List**. **Include** limits the search to these documents. **Exclude** is intended to leave them out.
 
-> **Unreleased** · In 2.4.1, **Exclude** for an entire space can return the very matches you wanted to omit. Until you update, use **Include** with the desired documents. With the fix, n8n removes excluded matches from the up to 20 results returned by Craft. You may get a shorter list. Enable **Include Matching Blocks** to receive the matched blocks and their IDs as well.
+> **Since 2.4.2** · In 2.4.1, **Exclude** for an entire space can return the very matches you wanted to omit. Until you update, use **Include** with the desired documents. With the fix, n8n removes excluded matches from the up to 20 results returned by Craft. You may get a shorter list. Enable **Include Matching Blocks** to receive the matched blocks and their IDs as well.

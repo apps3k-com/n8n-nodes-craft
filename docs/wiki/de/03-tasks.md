@@ -8,7 +8,7 @@ Für eine erste Aufgabenliste genügt **Craft Daily Notes**. Für Aufgaben in ei
 2. Unter **Scope** bestimmst du, welche Aufgaben du sehen möchtest. Beginne mit **Inbox** für den Posteingang. **Active** zeigt aktive Aufgaben, **Upcoming** kommende Aufgaben und **Logbook** erledigte oder abgebrochene Aufgaben.
 3. Im ganzen Space kannst du auch **Document** wählen und ein Dokument angeben. Klicke auf **Execute step** und prüfe die Liste.
 
-> **In Vorbereitung** · Mit **All** im Space findest du auch Aufgaben ohne Datum in Dokumenten. Diese Auswahl steht auch für **Update** und **Delete** zur Verfügung. Die Vorauswahl bleibt **Active**.
+> **Ab 2.4.2** · Mit **All** im Space findest du auch Aufgaben ohne Datum in Dokumenten. Diese Auswahl steht auch für **Update** und **Delete** zur Verfügung. Die Vorauswahl bleibt **Active**.
 
 ## Eine Aufgabe im Space ändern
 
@@ -23,4 +23,4 @@ Du kannst auch den Text, **Schedule Date** (geplanter Tag), **Deadline Date** (F
 
 Unter **Task → Update → Tasks to Update** gibst du die Kennung aus **Get** an. Unter **Task → Delete** akzeptiert **Task IDs** eine Kennung, mehrere durch Kommas getrennte Kennungen oder eine Liste wie `["task-1", "task-2"]`.
 
-> **In Vorbereitung** · Die Auswahl **Canceled** übermittelt auch bei älteren Workflows die richtige Schreibweise an Craft. Prüfe das Ergebnis im **Logbook**.
+> **Ab 2.4.2** · Die Auswahl **Canceled** übermittelt auch bei älteren Workflows die richtige Schreibweise an Craft. Prüfe das Ergebnis im **Logbook**.
