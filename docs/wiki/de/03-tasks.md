@@ -1,17 +1,26 @@
-# 03 · Tasks
+# 03 · Aufgaben
 
-Craft Daily Notes behält Get, Add, Update und Delete für Tasks. Craft Documents v2 bietet diese Operationen unter All Documents (Space) → Task.
+Für eine erste Aufgabenliste genügt **Craft Daily Notes**. Für Aufgaben in einem bestimmten Dokument brauchst du **Craft Documents → All Documents (Space)** und Node-Version 2.
 
-**Noch nicht veröffentlicht.** In Craft Daily Notes akzeptiert Task → Delete im Feld Task IDs eine einzelne ID, eine kommagetrennte Liste oder ein JSON-Array aus ID-Strings. Enthält die Liste einen leeren oder ungültigen Eintrag, stoppt der Node vor dem Löschen.
+## Aufgaben finden
 
-Get: Wähle Active, Upcoming, Inbox, Logbook oder Document. Der Dokumentbereich im Space-Node benötigt ein Dokument, ausgewählt über Name oder ID. Update/Delete verwenden eine Task-Auswahl mit Bereichsfilter oder eine direkte Task-ID.
+1. Wähle **Task → Get**.
+2. Unter **Scope** bestimmst du, welche Aufgaben du sehen möchtest. Beginne mit **Inbox** für den Posteingang. **Active** zeigt aktive Aufgaben, **Upcoming** kommende Aufgaben und **Logbook** erledigte oder abgebrochene Aufgaben.
+3. Im ganzen Space kannst du auch **Document** wählen und ein Dokument angeben. Klicke auf **Execute step** und prüfe die Liste.
 
-Add: Gib den Inhalt ein und wähle im Space-Node Inbox, Daily Note mit Datum oder Document als Ablageort. Jedes eingehende n8n-Item erzeugt einen Task.
+> **In Vorbereitung** · Mit **All** im Space findest du auch Aufgaben ohne Datum in Dokumenten. Diese Auswahl steht auch für **Update** und **Delete** zur Verfügung. Die Vorauswahl bleibt **Active**.
 
-Update: Wähle den Task und übergib geänderten Inhalt, Status (To Do, Done, Canceled), Planungsdatum, Fälligkeit oder Ablageort. Leere optionale Felder behalten vorhandene Werte; damit lassen sich Datumswerte nicht löschen. Der API-Wert für Canceled lautet canceled mit einem l.
+## Eine Aufgabe im Space ändern
 
-Delete entfernt den ausgewählten Task. Verwende für Schreibtests isolierte, ausdrücklich bestimmte Testinhalte. Lies Änderungen anschließend zurück und behalte die zurückgegebenen IDs für weitere Updates.
+1. Lege in einem Testdokument über **Task → Add** die Aufgabe „Angebot prüfen“ an. Wähle unter **Location** den Eintrag **Document** und dann dein Testdokument. Alternativ sind **Inbox** und **Daily Note** möglich.
+2. Merke dir die zurückgegebene Kennung. Bei mehreren Eingaben erstellt der Node je Eingabe eine Aufgabe.
+3. Wähle **Task → Update**. Suche unter **Task Scope → Document** in deinem Testdokument oder übergib die Kennung direkt. Setze **State** auf **Done**.
+4. Lies die Aufgabe im **Logbook** oder im Testdokument erneut. Mit **Delete** entfernst du eine Aufgabe. Prüfe vorher die Kennung.
 
-Beispiel: Manual Trigger → Craft Documents (Space, Task, Get, Inbox) liest den Posteingang. Für einen Schreibtest erstelle einen eindeutig benannten Task in einem eigenen Testdokument, behalte seine ID, setze ihn auf Done und lies den Dokumentbereich erneut. Ein Fixture-Test beweist keine Live-Schreibfunktion.
+Du kannst auch den Text, **Schedule Date** (geplanter Tag), **Deadline Date** (Fälligkeit) oder den Ablageort ändern. Leere optionale Felder behalten den bisherigen Wert.
 
-Lies für einen sicheren ersten Test einen erreichbaren Bereich. Erstelle oder ändere Tasks nur in einem dafür bestimmten Testdokument. Leere Ergebnisse belegen nicht das Verhalten befüllter Task-Listen.
+## Aufgaben in Daily Notes
+
+Unter **Task → Update → Tasks to Update** gibst du die Kennung aus **Get** an. Unter **Task → Delete** akzeptiert **Task IDs** eine Kennung, mehrere durch Kommas getrennte Kennungen oder eine Liste wie `["task-1", "task-2"]`.
+
+> **In Vorbereitung** · Die Auswahl **Canceled** übermittelt auch bei älteren Workflows die richtige Schreibweise an Craft. Prüfe das Ergebnis im **Logbook**.

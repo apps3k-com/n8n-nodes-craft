@@ -1,0 +1,29 @@
+title: Craft for n8n
+url: https://apps3k-com.github.io
+baseurl: /n8n-nodes-craft
+markdown: kramdown
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-relative-links
+  - jekyll-titles-from-headings
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+titles_from_headings:
+  enabled: true
+  strip_title: false
+readme_index:
+  enabled: true
+  remove_originals: true
+optional_front_matter:
+  remove_originals: true
+exclude:
+  - wiki/craft-pages.json
+  - CONNECT_API_COVERAGE.md
+  - MODERNIZATION_PLAN.md
+  - VALIDATION.md
+  - Gemfile
+  - Gemfile.lock

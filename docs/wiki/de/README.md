@@ -1,14 +1,16 @@
 # Benutzerhandbuch
 
-Öffentliches Benutzerhandbuch für n8n-nodes-craft-apps3k.
+Mit den beiden Craft-Nodes kannst du zum Beispiel offene Aufgaben lesen oder den Inhalt einer E-Mail in einer Tagesnotiz ablegen.
 
-[Craft](craftdocs://open?blockId=7BB4EA02-A628-45A2-BC16-539C59724748&spaceId=795ef48a-f554-14a8-afa5-a503c41068a6) · [en](../en/README.md)
+**Du bist gerade in n8n und sollst einen Zugang anlegen?** Öffne direkt die Anleitung für [Craft Documents](https://apps3k-com.github.io/n8n-nodes-craft/setup/documents/?lang=de) oder [Craft Daily Notes](https://apps3k-com.github.io/n8n-nodes-craft/setup/daily-notes/?lang=de).
 
 - [01 · Schnellstart](01-start.md)
 - [02 · Verbindungen und Nodes](02-connections.md)
-- [03 · Tasks](03-tasks.md)
+- [03 · Aufgaben](03-tasks.md)
 - [04 · Collections](04-collections.md)
-- [05 · Blöcke, Dateien und Workflows](05-blocks-files.md)
+- [05 · Blöcke und Dateien](05-blocks-files.md)
 - [06 · Fehlerbehebung](06-troubleshooting.md)
 - [07 · Workflow-Beispiele](07-development.md)
 - [08 · Versionen und Updates](08-releases.md)
+
+[English edition](https://apps3k-com.github.io/n8n-nodes-craft/wiki/en/)

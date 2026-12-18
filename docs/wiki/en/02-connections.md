@@ -1,13 +1,27 @@
 # 02 · Connections and nodes
 
-Craft Documents supports Selected Documents connections. Version 2 additionally offers All Documents (Space). Choose the scope that matches the Craft connection. Changing the selector does not grant additional permissions.
+The connection in Craft determines what you can access. Pick the matching scope in n8n. If you only work on a single project, you can share just its documents.
 
-Craft Documents: document listing, blocks, collections, search and file upload. With node v2 and a Space connection: document create/move/trash, folder discovery and task CRUD, including document-scoped tasks.
+## Individual documents
 
-Craft Daily Notes: date-based blocks, collections, tasks, search and uploads. Dates can use today, tomorrow, yesterday or YYYY-MM-DD where supported by the operation.
+In [Craft Documents](https://apps3k-com.github.io/n8n-nodes-craft/setup/documents/?lang=en), set **Connection Scope** to **Selected Documents**. Share each required document in Craft. You can search its content, add text, upload files and work with collections.
 
-Version 2 uses searchable From List and By ID selectors. Existing version-1 workflows retain their original layout and string IDs. Expressions remain available. Lists page locally over the resources returned by Craft; the node does not invent API pagination.
+## An entire space
 
-To create a document in v2, select Document → Create, enter its title and choose Unsorted, Templates or a folder. Move selects a document and destination. Delete moves a document to Trash. Folder creation/deletion is not implemented.
+Choose **All Documents (Space)** with a matching Craft connection. Node version 2 also lets you list folders, create and move documents and manage [tasks](03-tasks.md).
 
-Both nodes can be used as AI agent tools when the n8n host enables N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE=true. Check permissions and the requested operation before allowing an agent to write.
+- Use **Document → Create**, enter a title and set **Destination** to a folder, **Unsorted** or **Templates**.
+- **Document → Delete** moves a document to Trash. Get its ID from **Document → List → Location → Trash**. To restore it, choose **Move**, select **ID**, enter the ID and pick a destination folder.
+- Use **From List** to search by title. **By ID** takes an identifier from a previous step. The ID helps distinguish documents with the same title.
+
+> **Unreleased** · The document picker hides trashed documents. **List → All Locations** can still include items in Trash. Verify the destination before writing.
+
+## Daily notes
+
+Use [Craft Daily Notes](https://apps3k-com.github.io/n8n-nodes-craft/setup/daily-notes/?lang=en) to find a note by date. Enter `today`, `tomorrow`, `yesterday` or a date such as `2026-09-10`. Daily notes use their own credential.
+
+## Limit your search
+
+In **Search → Search Across Documents**, enable **Filter by Documents** and enter document IDs from **Document → List**. **Include** limits the search to these documents. **Exclude** is intended to leave them out.
+
+> **Unreleased** · In 2.4.1, **Exclude** for an entire space can return the very matches you wanted to omit. Until you update, use **Include** with the desired documents. With the fix, n8n removes excluded matches from the up to 20 results returned by Craft. You may get a shorter list. Enable **Include Matching Blocks** to receive the matched blocks and their IDs as well.

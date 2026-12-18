@@ -1,13 +1,24 @@
-# 05 · Blocks, files and workflows
+# 05 · Blocks and files
 
-Block operations read, insert, update, move, delete or search content. Select the document/page or the daily-note date required by the chosen node. For insertion, Start/End targets the parent page; Before/After targets a sibling block. Do not supply conflicting positions.
+A paragraph, heading or attachment is a block. Use **Block → Get** to read the content of a document or daily note and find the individual block IDs.
 
-**Unreleased.** For Block → Delete and Block → Move, use an expression such as `{{ $json.id }}` in Block IDs, separate multiple IDs with commas or enter a JSON array of ID strings. If the list is empty or any entry is invalid, the node sends no request for that input item.
+## Insert text
 
-Upload through File → Upload or Block → Upload File. The incoming item must contain binary data. Input Binary Field defaults to data. Use a page/date for Start/End or a Sibling Block ID for Before/After.
+1. Choose **Block → Insert** and enter “Next meeting on Friday” under **Markdown Content**. Plain text works.
+2. Under **Insert Position**, select the start or end. In **Craft Documents** pick the document. In **Craft Daily Notes** enter the date.
+3. Run the step once. Use **Block → Get** to check the content again.
 
-Uploads return blockId, assetUrl and fileName. File Name is an optional output override; it does not make Craft display a filename on the uploaded block. One file is uploaded per incoming item. The upstream upload endpoint is experimental.
+For **Before Block** or **After Block**, enter the ID of an existing block under **Reference Block ID**. Drag its `id` field from the output of the previous step into the input.
 
-Read-only workflow: Manual Trigger → Craft Documents → Document → List. Inspect returned IDs before adding dependent operations. File workflow: a node producing binary data → Craft File → Upload, with the same binary property name.
+> **Unreleased** · When inserting or moving blocks, the node sends just the document, date or reference block required for the selected position. If a relative position fails on an earlier version, try the start or end.
 
-For multiple writes, n8n processes incoming items separately. Avoid replaying Add operations blindly: they can create additional objects. Retain IDs and use Update when modifying existing content. Recheck scope before testing delete or move operations.
+To move content, enter the IDs of the blocks to move in **Block → Move → Block IDs** and select the destination under **Position**. **Block → Delete** removes the specified blocks. Both accept one ID, comma-separated IDs or a list such as `["block-1", "block-2"]`.
+
+## Attach a file
+
+1. Open **Output → Binary** on the previous step. Find the name of the field holding the file, for example `data`.
+2. Choose **File → Upload** or **Block → Upload File**. Enter that field name under **Input Binary Field**.
+3. Set **Position** to the start or end and supply a document or date. For **Before** or **After**, enter the neighboring block's **Sibling Block ID**.
+4. Optionally enter `Minutes.pdf` under **File Name**. Check `blockId`, `assetUrl` and `fileName` in the output. Each incoming item uploads one file.
+
+In 2.4.1, the file name only affects n8n output. **Unreleased** changes also send the name to Craft for file attachments, falling back to the original name if left blank. Plain text files use binary transfer. Images and videos keep their media presentation. Craft marks uploads as experimental.

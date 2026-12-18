@@ -1,11 +1,21 @@
 # 01 · Quick start
 
-Install `n8n-nodes-craft-apps3k` through Settings → Community Nodes → Install in n8n. This independent fork provides Craft Documents and Craft Daily Notes.
+Your first workflow reads data from Craft and leaves the content of your documents unchanged.
 
-Create a Craft Connect connection, then copy its API URL and separate API key. In n8n, create the matching Craft Documents API or Craft Daily Notes API credential. Store the key in credentials, never in workflow text or documentation. The credential test calls GET /connection.
+## Install the nodes
 
-Start with a read: Craft Documents → Document → List, or Craft Daily Notes → Task → Get with Inbox scope. Execute and inspect the output. An empty list can be a successful response.
+1. In n8n, open **Settings → Community nodes → Install**.
+2. Enter `n8n-nodes-craft-apps3k`. Check the `-apps3k` ending as several Craft packages exist.
+3. Review the notices from n8n and confirm installation.
 
-Use your own n8n installation. Community-node installation may require administrator access; contact your n8n administrator if the installation option is unavailable.
+If the menu is missing, ask your n8n administrator to check [community node installation](https://docs.n8n.io/integrations/community-nodes/installation/gui-install/).
 
-Check the installed package and node version before using version-specific features. Features listed under Unreleased are not a promise of availability in the published package.
+## Run your first workflow
+
+1. Create a workflow. Choose **Manual Trigger** so you control when it runs.
+2. Use the plus button to add **Craft Documents** or **Craft Daily Notes**.
+3. Follow the setup guide for [documents](https://apps3k-com.github.io/n8n-nodes-craft/setup/documents/?lang=en) or [daily notes](https://apps3k-com.github.io/n8n-nodes-craft/setup/daily-notes/?lang=en).
+4. For documents choose **Document → List**. For daily notes choose **Task → Get** with **Scope** set to **Inbox**.
+5. Select **Execute step** and open **Output**. Look for the documents or tasks under `items`. An empty area can return an empty list.
+
+[Choose your connection](02-connections.md) · [Troubleshooting](06-troubleshooting.md)

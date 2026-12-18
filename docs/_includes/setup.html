@@ -1,0 +1,74 @@
+{% assign lang = include.lang %}
+{% assign handbook = '/wiki/' | append: lang | append: '/' %}
+{% if include.kind == 'documents' %}
+  {% assign node_name = 'Craft Documents' %}
+  {% assign first_test = 'Document → List' %}
+{% else %}
+  {% assign node_name = 'Craft Daily Notes' %}
+  {% assign first_test = 'Task → Get → Inbox' %}
+{% endif %}
+<section class="edition guide" lang="{{ lang }}">
+  <a class="back" href="{{ '/' | relative_url }}?lang={{ lang }}">← {% if lang == 'de' %}Anderen Node wählen{% else %}Choose another node{% endif %}</a>
+  <h1>{{ node_name }}{% if lang == 'de' %} einrichten{% else %} setup{% endif %}</h1>
+  <p class="lead">{% if lang == 'de' %}Du brauchst zwei Angaben aus derselben Craft-Verbindung. Beim ersten Test liest du nur Daten.{% else %}You need two values from the same Craft connection. Your first test only reads data.{% endif %}</p>
+  <ol class="steps">
+  {% if lang == 'de' %}
+    <li><h2>Zugriff in Craft wählen</h2>
+      <p>Öffne in der Seitenleiste von Craft <strong>Connections</strong>. Je nach Version findest du die Verbindungen unter <strong>Imagine</strong>. Wähle eine bestehende API-Verbindung oder klicke auf <strong>Add Your First API Connection</strong>. Gib der Verbindung einen Namen. Für den ersten Test genügt Lesezugriff.</p>
+      {% if include.kind == 'documents' %}
+      <p>Wähle für ein einzelnes Projekt <strong>Selected Documents</strong> und füge über <strong>Add Document</strong> dein Dokument hinzu. Wähle <strong>All Documents</strong> für den ganzen Space, etwa um Ordner zu sehen oder neue Dokumente anzulegen.</p>
+      {% else %}
+      <p>Wähle <strong>Daily Notes &amp; Tasks</strong>. Damit kannst du eine Tagesnotiz über das Datum finden und Aufgaben abrufen.</p>
+      {% endif %}
+    </li>
+    <li><h2>Beide Angaben in n8n eintragen</h2>
+      <p>Öffne den Node <strong>{{ node_name }}</strong>. Wähle unter <strong>Credential to connect with</strong> einen neuen Zugang vom Typ <strong>{{ node_name }} API</strong>.</p>
+      <dl>
+        <dt>API URL</dt><dd>Kopiere die vollständige Verbindungsadresse aus Craft. Sie endet normalerweise auf <code>/api/v1</code>. Ein öffentlicher Freigabelink funktioniert hier nicht.</dd>
+        <dt>API Key</dt><dd>Kopiere den separaten Schlüssel derselben Verbindung. Lass das Wort <code>Bearer</code> weg. Der Schlüssel gehört ausschließlich in dieses geschützte Feld.</dd>
+      </dl>
+      <p>Klicke auf <strong>Save</strong>. Der Verbindungstest zeigt, ob Craft antwortet. Zum Ändern von Inhalten brauchst du zusätzlich Schreibrechte.</p>
+    </li>
+    <li><h2>Ersten Lesetest starten</h2>
+      {% if include.kind == 'documents' %}
+      <p>Stelle im Node unter <strong>Connection Scope</strong> denselben Bereich wie in Craft ein. Wähle unter <strong>Resource</strong> den Eintrag <strong>Document</strong> und unter <strong>Operation</strong> den Eintrag <strong>List</strong>.</p>
+      {% else %}
+      <p>Wähle unter <strong>Resource</strong> den Eintrag <strong>Task</strong>, unter <strong>Operation</strong> den Eintrag <strong>Get</strong> und unter <strong>Scope</strong> den Eintrag <strong>Inbox</strong>.</p>
+      {% endif %}
+      <p class="route">{{ first_test }} → Execute step</p>
+      <p>{% if include.kind == 'documents' %}In der Ausgabe siehst du die verfügbaren Dokumente. Bei einem leeren Space oder ohne freigegebene Dokumente darf die Liste leer sein.{% else %}Die Ausgabe zeigt deinen Aufgaben-Posteingang. Eine leere Inbox ist ein gültiges Ergebnis. Aufgaben in Dokumenten können außerhalb der Inbox liegen.{% endif %}</p>
+    </li>
+  {% else %}
+    <li><h2>Choose access in Craft</h2>
+      <p>Open <strong>Connections</strong> in the Craft sidebar. Some versions show connections under <strong>Imagine</strong>. Choose an existing API connection or click <strong>Add Your First API Connection</strong> and give it a name. Read access is enough for the first test.</p>
+      {% if include.kind == 'documents' %}
+      <p>For a single project, choose <strong>Selected Documents</strong> and use <strong>Add Document</strong> to pick your document. Use <strong>All Documents</strong> for an entire space, for example to browse folders or create documents.</p>
+      {% else %}
+      <p>Choose <strong>Daily Notes &amp; Tasks</strong>. This connection lets you find notes by date and read tasks.</p>
+      {% endif %}
+    </li>
+    <li><h2>Enter both values in n8n</h2>
+      <p>Open the <strong>{{ node_name }}</strong> node. Under <strong>Credential to connect with</strong>, create a new <strong>{{ node_name }} API</strong> credential.</p>
+      <dl>
+        <dt>API URL</dt><dd>Copy the entire connection URL from Craft. It usually ends in <code>/api/v1</code>. A public document link will not work here.</dd>
+        <dt>API Key</dt><dd>Paste the separate key from that same connection. Leave out the word <code>Bearer</code>. Keep the key in this protected field only.</dd>
+      </dl>
+      <p>Select <strong>Save</strong>. The connection test checks whether Craft responds. Editing content also requires write access.</p>
+    </li>
+    <li><h2>Run your first read</h2>
+      {% if include.kind == 'documents' %}
+      <p>Set <strong>Connection Scope</strong> to the same selection you made in Craft. Choose <strong>Document</strong> under <strong>Resource</strong> and <strong>List</strong> under <strong>Operation</strong>.</p>
+      {% else %}
+      <p>Choose <strong>Task</strong> under <strong>Resource</strong>, <strong>Get</strong> under <strong>Operation</strong> and <strong>Inbox</strong> under <strong>Scope</strong>.</p>
+      {% endif %}
+      <p class="route">{{ first_test }} → Execute step</p>
+      <p>{% if include.kind == 'documents' %}The output shows the available documents. An empty space or a connection without shared documents can return an empty list.{% else %}The output shows tasks in your inbox. An empty inbox is a valid result. Tasks inside documents can be outside the inbox.{% endif %}</p>
+    </li>
+  {% endif %}
+  </ol>
+  <nav class="next" aria-label="{% if lang == 'de' %}Weiterlesen{% else %}Read more{% endif %}">
+    <a href="{{ handbook | append: '06-troubleshooting.html' | relative_url }}">{% if lang == 'de' %}Der Test schlägt fehl{% else %}My test failed{% endif %}</a>
+    <a href="{{ handbook | append: '07-development.html' | relative_url }}">{% if lang == 'de' %}Ersten Workflow bauen{% else %}Build a workflow{% endif %}</a>
+    <a href="{{ handbook | relative_url }}">{% if lang == 'de' %}Zum Handbuch{% else %}Open handbook{% endif %}</a>
+  </nav>
+</section>

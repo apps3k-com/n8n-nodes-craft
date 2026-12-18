@@ -1,13 +1,23 @@
 # 08 · Versionen und Updates
 
-[Öffentliches Changelog öffnen](craftdocs://open?blockId=3E5464FC-C3C6-4387-ADFB-DE3D5CAFC8C7&spaceId=795ef48a-f554-14a8-afa5-a503c41068a6): veröffentlichte Versionshinweise und Änderungen in Entwicklung.
+Unter **Settings → Community nodes** siehst du die installierte Paketversion. Vergleiche sie mit [dem Paket auf npm](https://www.npmjs.com/package/n8n-nodes-craft-apps3k). Eine neue Anleitung bedeutet nicht automatisch, dass die zugehörigen Felder schon in deinem n8n verfügbar sind.
 
-Unreleased kennzeichnet Änderungen, deren Veröffentlichung als Paket noch nicht bestätigt ist. Prüfe die verfügbare Version in der npm-Registry und die installierte Version in n8n, bevor du eine neue Funktion voraussetzt.
+## In Vorbereitung
 
-Paket-Version und Node-Version sind unterschiedlich. Ein Paket-Update kann Node v2 ergänzen, während gespeicherte Workflows weiterhin Node v1 verwenden.
+- Dokumentauswahl im Space ohne Einträge aus dem Papierkorb und **All** für die Aufgabenauswahl.
+- Korrektes Ausschließen von Dokumenten in Suche und Collections. Die Suche kann vollständige Blöcke zurückgeben.
+- Eindeutige Ziele beim Einfügen und Verschieben. Abgebrochene Aufgaben in Daily Notes verwenden den passenden Status.
+- Dateinamen für Anhänge in Craft und zuverlässigere Übertragung von Textdateien.
+- Direkte Hilfelinks zur Einrichtung für [Craft Documents](https://apps3k-com.github.io/n8n-nodes-craft/setup/documents/?lang=de) und [Craft Daily Notes](https://apps3k-com.github.io/n8n-nodes-craft/setup/daily-notes/?lang=de).
 
-Sichere deine Workflows vor einem Paket-Update und lies die Versionshinweise. Prüfe bestehende Workflows und neue Funktionen in einer geeigneten Testumgebung.
+## 2.4.1 · 17. Dezember 2026
 
-Workflows mit Version 1 behalten Parameterdarstellung und String-IDs. Auswahlen in Version 2 unterstützen Namen und direkte IDs. Prüfe bei einem neu konfigurierten Node die gewählten Ressourcen.
+Beim Löschen und Verschieben funktionieren einzelne Kennungen, Ausdrücke und Listen. **Add Items** und **Update Items** senden die Option zum Erweitern von Auswahllisten nur bei Bedarf.
 
-Das deutsche und englische Handbuch behandeln dieselben Nutzungsthemen. Wechsle die Sprache über den Link auf der Startseite. Die Handbücher enthalten keine Installations- oder Betriebsanweisungen für eine bestimmte Organisation.
+## 2.4.0 · 11. September 2026
+
+Node-Version 2 bietet durchsuchbare Listen und den Zugriff auf einen ganzen Space. Gespeicherte Workflows können weiterhin Node-Version 1 mit den bisherigen Eingabefeldern verwenden.
+
+## Vor dem Update
+
+Sichere deine Workflows. Prüfe an einer Kopie zuerst einen Leseschritt und anschließend eine Änderung an Testdaten. Die Paketversion und die Version eines einzelnen Nodes sind zwei verschiedene Angaben.

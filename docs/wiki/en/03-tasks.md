@@ -1,17 +1,26 @@
 # 03 · Tasks
 
-Craft Daily Notes keeps its existing Get, Add, Update and Delete task operations. Craft Documents v2 exposes them under All Documents (Space) → Task.
+Start with **Craft Daily Notes** for a simple task list. To work with tasks in a specific document, use **Craft Documents → All Documents (Space)** and node version 2.
 
-**Unreleased.** In Craft Daily Notes, Task → Delete accepts a single ID, a comma-separated list or a JSON array of ID strings in Task IDs. An empty or invalid entry stops the node before it sends the deletion request.
+## Find tasks
 
-Get: choose Active, Upcoming, Inbox, Logbook or Document. Document scope in the Space node requires a document selected by name or ID. Update/Delete use a scoped task picker or direct task ID.
+1. Choose **Task → Get**.
+2. Under **Scope**, choose which tasks to see. Start with **Inbox** for the task inbox. **Active** shows active tasks, **Upcoming** shows future tasks and **Logbook** shows completed or canceled tasks.
+3. For an entire space, you can also choose **Document** and select a document. Select **Execute step** and inspect the list.
 
-Add: enter task content and choose Inbox, Daily Note with date, or Document as the location in the Space node. Each incoming n8n item creates one task.
+> **Unreleased** · **All** in a space also finds undated tasks in documents. You can use it when selecting a task for **Update** or **Delete**. The default stays **Active**.
 
-Update: select the task and supply changed content, state (To Do, Done, Canceled), schedule, deadline or location. Empty optional fields leave existing values unchanged; they are not a way to clear dates. The API value for Canceled is canceled, with one l.
+## Change a task in a space
 
-Delete removes the selected task. Use isolated, explicitly designated test content for write checks. Read the task back after changes and retain returned IDs for later updates.
+1. Use **Task → Add** to create “Review the quote” in a test document. Set **Location** to **Document** and select the test document. **Inbox** and **Daily Note** are also available.
+2. Keep the ID returned by Craft. The node creates one task per incoming item.
+3. Choose **Task → Update**. Use **Task Scope → Document** to find the task in your test document or pass its ID directly. Set **State** to **Done**.
+4. Read the task again in **Logbook** or the test document. **Delete** removes a task. Always check the ID first.
 
-Example: Manual Trigger → Craft Documents (Space, Task, Get, Inbox) reads the inbox. For a write test, create a uniquely named task in a dedicated test document, retain its ID, update it to Done and read that document scope back. Do not treat a fixture run as proof of live writes.
+You can also change the text, **Schedule Date**, **Deadline Date** or location. Empty optional fields keep their existing values.
 
-For a safe first test, read a scope you can access. Only create or change tasks in a document intended for testing. Empty results do not verify how populated task lists will behave.
+## Tasks in Daily Notes
+
+Under **Task → Update → Tasks to Update**, use the ID from **Get**. Under **Task → Delete**, **Task IDs** accepts one ID, comma-separated IDs or a list such as `["task-1", "task-2"]`.
+
+> **Unreleased** · **Canceled** sends the correct state to Craft, including for previously saved workflows. Check the result in **Logbook**.

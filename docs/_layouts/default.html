@@ -1,0 +1,79 @@
+{% assign locale = 'en' -%}
+{% if page.url contains '/de/' %}{% assign locale = 'de' %}{% endif -%}
+<!doctype html>
+<html lang="{{ locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if site.github.build_revision %}<meta name="revision" content="{{ site.github.build_revision }}">{% endif %}
+  <title>{{ page.title | default: 'Guide' | escape }} · {{ site.title }}</title>
+  {% if locale == 'de' %}
+  <meta name="description" content="Richte Craft Documents und Craft Daily Notes in n8n ein und prüfe deinen ersten Workflow.">
+  {% else %}
+  <meta name="description" content="{{ page.description | default: 'Set up Craft Documents and Craft Daily Notes, connect n8n and check your first workflow.' | escape }}">
+  {% endif %}
+  <link rel="stylesheet" href="{{ '/assets/guide.css' | relative_url }}">
+  {% if page.bilingual %}
+  <script>
+    // The full guide in each language remains readable with JavaScript disabled.
+    const language = new URLSearchParams(location.search).get('lang');
+    document.documentElement.lang = ['de', 'en'].includes(language)
+      ? language : (navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en');
+    document.documentElement.classList.add('localized');
+    document.addEventListener('DOMContentLoaded', () => {
+      const current = document.documentElement.lang;
+      document.querySelector('.languages [lang="' + current + '"]').setAttribute('aria-current', 'page');
+      document.querySelector('.brand').search = '?lang=' + current;
+    });
+  </script>
+  {% endif %}
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap row">
+      <a class="brand" href="{{ '/' | relative_url }}{% if page.bilingual != true %}?lang={{ locale }}{% endif %}">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="3" y="2" width="19" height="23" rx="5" stroke="currentColor" stroke-width="2.4"/>
+          <rect x="10" y="8" width="19" height="22" rx="5" fill="var(--green)"/>
+          <path d="M15 15h9m-9 5h6" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        Craft <span>for</span> n8n
+      </a>
+      <nav class="languages" aria-label="Sprache / Language">
+      {% if page.bilingual %}
+        <a lang="de" hreflang="de" href="?lang=de">Deutsch</a>
+        <a lang="en" hreflang="en" href="?lang=en">English</a>
+      {% else %}
+        {% assign clean_path = page.url | replace: '/index.html', '/' %}
+        <a lang="de" hreflang="de" href="{{ clean_path | replace: '/en/', '/de/' | relative_url }}"{% if locale == 'de' %} aria-current="page"{% endif %}>Deutsch</a>
+        <a lang="en" hreflang="en" href="{{ clean_path | replace: '/de/', '/en/' | relative_url }}"{% if locale == 'en' %} aria-current="page"{% endif %}>English</a>
+      {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {% if page.bilingual %}
+    {{ content }}
+    {% else %}
+    <div class="book">
+      <nav class="toc" aria-label="{% if locale == 'de' %}Handbuch{% else %}Handbook{% endif %}">
+        <a class="label" href="{{ '/wiki/' | append: locale | append: '/' | relative_url }}">{% if locale == 'de' %}Handbuch{% else %}Handbook{% endif %}</a>
+        {% assign chapter_prefix = 'wiki/' | append: locale | append: '/' %}
+        {% assign chapters = site.pages | sort: 'path' %}
+        {% for chapter in chapters %}
+          {% if chapter.path contains chapter_prefix and chapter.path contains '/0' %}
+          <a href="{{ chapter.url | relative_url }}"{% if chapter.url == page.url %} aria-current="page"{% endif %}>{{ chapter.title | escape }}</a>
+          {% endif %}
+        {% endfor %}
+      </nav>
+      <article class="chapter">{{ content }}</article>
+    </div>
+    {% endif %}
+  </main>
+  <footer class="wrap row">
+    <a href="https://www.npmjs.com/package/n8n-nodes-craft-apps3k">n8n-nodes-craft-apps3k</a>
+    <a href="https://github.com/apps3k-com/n8n-nodes-craft">GitHub</a>
+    <a href="https://github.com/apps3k-com/n8n-nodes-craft/blob/{{ site.github.build_revision | default: 'main' }}/CHANGELOG.md">Changelog</a>
+  </footer>
+</body>
+</html>

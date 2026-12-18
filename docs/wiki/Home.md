@@ -1,16 +1,13 @@
-# Public documentation / Öffentliche Dokumentation
+---
+bilingual: true
+---
 
-- [Deutsch — Benutzerhandbuch](de/README.md)
-- [English — User Documentation](en/README.md)
-- [Changelog](../../CHANGELOG.md)
+# Craft for n8n
 
-Both handbooks share eight chapters: quick start, connections and nodes, tasks,
-collections, blocks and files, troubleshooting, workflow examples, and updates.
-The repository Markdown corresponds to the public Craft handbooks. Public content
-covers product behavior and uses generic examples. It excludes organization-specific
-hosts, access procedures, operational logs, internal tickets and deployment details.
+## Deutsch
 
-Beide Handbücher haben acht gleiche Kapitel: Schnellstart, Verbindungen und Nodes,
-Tasks, Collections, Blöcke und Dateien, Fehlerbehebung, Workflow-Beispiele und Updates.
-Die Dokumentation enthält Produktwissen und allgemeine Beispiele, keine internen
-Adressen, Zugangsabläufe, Betriebsprotokolle, Tickets oder Deployment-Details.
+[Einrichtung](https://apps3k-com.github.io/n8n-nodes-craft/?lang=de) · [Benutzerhandbuch](https://apps3k-com.github.io/n8n-nodes-craft/wiki/de/) · [Änderungen](https://apps3k-com.github.io/n8n-nodes-craft/wiki/de/08-releases.html)
+
+## English
+
+[Setup](https://apps3k-com.github.io/n8n-nodes-craft/?lang=en) · [User handbook](https://apps3k-com.github.io/n8n-nodes-craft/wiki/en/) · [Release notes](https://apps3k-com.github.io/n8n-nodes-craft/wiki/en/08-releases.html)

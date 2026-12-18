@@ -13,7 +13,7 @@ export class CraftDailyNotesApi implements ICredentialType {
 
 	icon: Icon = { light: 'file:../icons/craft.svg', dark: 'file:../icons/craft.dark.svg' };
 
-	documentationUrl = 'https://craft-n8n.apps3k.com/';
+	documentationUrl = 'https://apps3k-com.github.io/n8n-nodes-craft/setup/daily-notes/';
 
 	properties: INodeProperties[] = [
 		{
@@ -24,7 +24,7 @@ export class CraftDailyNotesApi implements ICredentialType {
 			required: true,
 			placeholder: 'https://connect.craft.do/links/YOUR_ID/api/v1',
 			description:
-				'Your Connect API URL from Craft. Go to Settings → Connect → Daily Notes & Tasks to get this URL.',
+				'Copy the API URL from your Daily Notes & Tasks connection in Craft. Keep the API key in the separate field below.',
 		},
 		{
 			displayName: 'API Key',
@@ -34,7 +34,7 @@ export class CraftDailyNotesApi implements ICredentialType {
 			default: '',
 			required: true,
 			description:
-				'Your Craft Connect API key. Sent as a Bearer token in the Authorization header. In Craft: Settings → Connect → your connection → API Key.',
+				'Paste the API key from the same Craft connection. Enter the key alone, without the word Bearer.',
 		},
 	];
 

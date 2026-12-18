@@ -1,11 +1,21 @@
 # 01 · Schnellstart
 
-Installiere `n8n-nodes-craft-apps3k` in n8n unter Settings → Community Nodes → Install. Dieser unabhängige Fork stellt Craft Documents und Craft Daily Notes bereit.
+Dein erster Workflow liest Daten aus Craft. Dabei bleibt der Inhalt deiner Dokumente unverändert.
 
-Erstelle eine Verbindung in Craft Connect und kopiere API-URL und separaten API-Key. Lege in n8n die passenden Zugangsdaten Craft Documents API oder Craft Daily Notes API an. Speichere den Key ausschließlich in den Zugangsdaten, nie im Workflow-Text oder in der Dokumentation. Der Verbindungstest ruft GET /connection auf.
+## Nodes installieren
 
-Beginne mit einem Lesezugriff: Craft Documents → Document → List oder Craft Daily Notes → Task → Get mit Inbox. Führe den Node aus und prüfe die Ausgabe. Eine leere Liste kann eine erfolgreiche Antwort sein.
+1. Öffne in n8n **Settings → Community nodes → Install**.
+2. Gib `n8n-nodes-craft-apps3k` ein. Achte auf die Endung `-apps3k`, denn es gibt mehrere Craft-Pakete.
+3. Lies die Hinweise von n8n und bestätige die Installation.
 
-Verwende deine eigene n8n-Installation. Die Installation von Community-Nodes kann Administrationsrechte erfordern. Wende dich an deine n8n-Administration, wenn die Installationsoption fehlt.
+Fehlt der Menüpunkt, kann die Person, die deine n8n-Instanz verwaltet, die [Installation von Community Nodes](https://docs.n8n.io/integrations/community-nodes/installation/gui-install/) prüfen.
 
-Prüfe die installierte Paket- und Node-Version vor der Verwendung versionsabhängiger Funktionen. Einträge unter Unreleased sind keine Zusage, dass die Funktion bereits im veröffentlichten Paket verfügbar ist.
+## Den ersten Workflow starten
+
+1. Erstelle einen Workflow. Wähle **Manual Trigger**, damit du ihn selbst startest.
+2. Klicke auf das Plus und füge **Craft Documents** oder **Craft Daily Notes** hinzu.
+3. Richte den Zugang für [Dokumente](https://apps3k-com.github.io/n8n-nodes-craft/setup/documents/?lang=de) oder [Tagesnotizen](https://apps3k-com.github.io/n8n-nodes-craft/setup/daily-notes/?lang=de) ein.
+4. Wähle für Dokumente **Document → List**. Für Tagesnotizen nimm **Task → Get** und unter **Scope** die **Inbox**.
+5. Klicke auf **Execute step** und öffne **Output**. Unter `items` findest du die Dokumente oder Aufgaben, die Craft zurückgibt. Eine leere Liste ist bei einem leeren Bereich normal.
+
+[Weiter zu den Verbindungen](02-connections.md) · [Hilfe bei Fehlern](06-troubleshooting.md)

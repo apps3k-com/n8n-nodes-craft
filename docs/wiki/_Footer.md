@@ -1,1 +1,1 @@
-Maintained in the bilingual Craft wiki; versioned counterparts are in `docs/wiki/de/` and `docs/wiki/en/`. See [maintenance](Home.md). No GitHub Wiki sync.
+[Änderungen](https://apps3k-com.github.io/n8n-nodes-craft/wiki/de/08-releases.html) · [Release notes](https://apps3k-com.github.io/n8n-nodes-craft/wiki/en/08-releases.html)

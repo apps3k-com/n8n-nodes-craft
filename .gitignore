@@ -49,6 +49,13 @@ craft-api-changes/
 !CLAUDE.md
 !docs/wiki/
 !docs/wiki/**
+!docs/_config.yml
+!docs/_layouts/
+!docs/_includes/
+!docs/assets/
+!docs/setup/
+!docs/index.html
+!docs/404.html
 
 # Logs
 *.log

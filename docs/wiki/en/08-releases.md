@@ -1,13 +1,23 @@
 # 08 · Versions and updates
 
-[Open the public changelog](craftdocs://open?blockId=3E5464FC-C3C6-4387-ADFB-DE3D5CAFC8C7&spaceId=795ef48a-f554-14a8-afa5-a503c41068a6) for published release notes and changes under development.
+Check the installed package version under **Settings → Community nodes**. Compare it with [the package on npm](https://www.npmjs.com/package/n8n-nodes-craft-apps3k). This guide can describe features before your n8n installation has them.
 
-Unreleased identifies work that is not yet confirmed as a published package version. Check the version available in the npm registry and the version installed in n8n before relying on a new feature.
+## Unreleased
 
-Package versions and node versions are different. Updating the package can add node v2 while saved workflows continue to use node v1.
+- The space document picker hides items in Trash. **All** is available for space task selection.
+- Document exclusions work for search and collections. Searches can include full matching blocks.
+- Insert and move use one unambiguous destination. Daily Notes sends the correct state for canceled tasks.
+- Craft receives attachment names. Plain text uploads use binary transfer.
+- Direct setup help for [Craft Documents](https://apps3k-com.github.io/n8n-nodes-craft/setup/documents/?lang=en) and [Craft Daily Notes](https://apps3k-com.github.io/n8n-nodes-craft/setup/daily-notes/?lang=en).
 
-Before updating a package, back up your workflows and review the release notes. Test existing workflows and new functionality in an appropriate test environment.
+## 2.4.1 · December 17, 2026
 
-Version-1 workflows keep their existing parameter layout and string IDs. Version-2 selectors support named choices and direct IDs; verify the selected resources when configuring a new node.
+Deletion and moves accept single IDs, expressions and lists. **Add Items** and **Update Items** only send the option for new select choices when requested.
 
-The German and English handbooks cover the same user-facing topics. Use the language link on the handbook home page to switch editions. These handbooks do not contain deployment instructions for any particular organization.
+## 2.4.0 · September 11, 2026
+
+Node version 2 adds searchable lists and access to an entire space. Saved workflows can keep using node version 1 with the original input fields.
+
+## Before updating
+
+Back up your workflows. Use a copy to test a read, then a change to test content. The package version and the version of an individual node are separate settings.

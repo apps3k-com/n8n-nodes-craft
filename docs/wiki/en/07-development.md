@@ -1,13 +1,30 @@
 # 07 · Workflow examples
 
-Read a document list: connect Manual Trigger to Craft Documents, select Document → List, configure credentials and execute. Inspect the returned IDs before adding dependent operations.
+Start with **Manual Trigger** and one incoming item. For writes, use test content you can reopen in Craft.
 
-Read tasks: with a compatible Space connection and node v2, choose Task → Get and Inbox. To read tasks in a particular document, choose Document scope and select that document.
+## Check the task inbox
 
-Update a collection row: select the collection, use Item Selection → Select Item in v2 or map an existing row ID, then supply only the fields you want to change.
+Manual Trigger → Craft Daily Notes
 
-Upload a file: connect a node producing binary data to File → Upload. Match Input Binary Field to that binary property and choose the intended page/date or sibling block.
+1. Choose **Task → Get** and set **Scope** to **Inbox**.
+2. Select **Execute workflow**. Open the output of the Craft step.
+3. Look under `items` for tasks in the inbox. An empty inbox can produce an empty list.
 
-Update an existing task: retain the task ID returned by an earlier step and pass it to Update. Use Add only when a new task is intended. Repeating Add can create another task.
+## Append to a daily note
 
-Use a dedicated test document for write examples. Read changes back before extending the workflow to additional items. Start with a single input item, then expand the input once the result is correct.
+Manual Trigger → Craft Daily Notes → Craft Daily Notes
+
+1. Choose a date in Craft for your test.
+2. In the first Craft step choose **Block → Insert**, set **Insert Position → End of Document** and enter your chosen date under **Target Date**. Put “Test from n8n” in **Markdown Content**.
+3. In the second Craft step choose **Block → Get** and the same date. Run the workflow once.
+4. Check for the text in the second output and in Craft. Each additional run adds a new entry.
+
+## Correct a table row
+
+Manual Trigger → Craft Documents → Craft Documents
+
+1. Choose **Collection → Update Items**, select your test table and use **Item Selection → Select Item**. Select one row and change a text field.
+2. In the next step choose **Collection → Get Items** and the same table.
+3. Verify that the new text is in the intended row. For repeat runs, use **Map Item ID** to map a row ID.
+
+For more examples, see [Tasks](03-tasks.md), [Collections](04-collections.md) and [File uploads](05-blocks-files.md).

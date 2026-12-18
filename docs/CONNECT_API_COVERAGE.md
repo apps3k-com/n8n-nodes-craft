@@ -1,7 +1,26 @@
 # Craft Connect API coverage
 
-Status: read-only documentation audit, performed 2026-09-11. No live Craft API
-requests were made and no production data was changed.
+## Current behavior
+
+The [implementation notes](#implementation-outcome-in-this-branch) describe
+the node version 2 baseline. The changes below are unreleased.
+
+- In a space, document pickers subtract IDs returned by `GET /documents?location=trash`
+  before searching or paging. The explicit document list keeps its original scope.
+- Space tasks support `scope=all` in Get and in the Update and Delete pickers.
+  Daily Notes keeps its own scopes. Updates normalize the saved spelling
+  `cancelled` to Craft's `canceled`.
+- Both nodes can ask for `fetchBlocks` when searching. Including documents uses
+  `documentIds`. Selected Documents also supports `documentFilterMode=exclude`.
+  For Space exclusions the node removes both query fields and filters returned
+  items by `documentId` before passing them on. Search ranking and the result
+  limit apply before local filtering. The same exclusion applies to collection lists.
+- Inserts and moves use one of `pageId`, `date` or `siblingId`. For uploads,
+  `fileName` names file attachments. Plain text uses a binary transfer to
+  avoid request timeouts. Images and videos keep their media types.
+
+The original September 2026 audit below describes the starting point before
+Space support. Its coverage matrix is historical.
 
 ## Sources
 
@@ -16,7 +35,7 @@ document lifecycle operations. This audit does not infer that the latter should
 be exposed by the selected-documents node without an explicit connection-mode
 decision.
 
-## Coverage matrix
+## Original coverage matrix from September 2026
 
 | API area | Current documented contract | Repository coverage | Assessment |
 |---|---|---|---|
@@ -27,7 +46,7 @@ decision.
 | Upload | `POST /upload`, raw `application/octet-stream`; selected documents target `pageId`/`siblingId`, Daily Notes target `date`/`siblingId`; response contains `blockId` and `assetUrl`. Official docs label this experimental. | Shared upload hooks and routing in `nodes/shared/uploadUi.ts`; both nodes expose File and Block upload. | Covered; experimental status should be visible to users. |
 | Tasks | Daily Notes: `GET/POST/PUT/DELETE /tasks`; scopes active/upcoming/inbox/logbook. Space adds `scope=document` plus `documentId`, and Space task writes can target inbox, daily note, or document. | Daily Notes task resource is implemented in `nodes/CraftDailyNotes/resources/task/`. Documents node intentionally declares no Task resource (`nodes/CraftDocuments/CraftDocuments.node.ts:8-11`). | Covered for Daily Notes. Space/document task support is a product-scope gap only if a Space connection mode is intended. |
 | Selected documents | `GET /documents`, with optional `fetchMetadata`; response items contain document IDs/titles/deletion status. | `nodes/CraftDocuments/resources/document/index.ts:2-38`. | Covered |
-| Space document lifecycle | Space API additionally documents `POST /documents` with `documents` body, `DELETE /documents` with `documentIds` (soft-delete to trash), and `PUT /documents/move` with `documentIds` plus `{destination:"unsorted"|"templates"}` or `{folderId}`. | No corresponding operations in the selected-documents resource. | P1 candidate only for an explicit Space API connection/resource. |
+| Space document lifecycle | Space API additionally documents `POST /documents` with `documents` body, `DELETE /documents` with `documentIds` (soft-delete to trash), and `PUT /documents/move` with `documentIds` plus `{destination:"unsorted"}`, `{destination:"templates"}` or `{folderId}`. | No corresponding operations in the selected-documents resource. | P1 candidate only for an explicit Space API connection/resource. |
 | Space folders | Space API documents `GET/POST/DELETE /folders` and `PUT /folders/move`. The page says deletion moves contained documents/subfolders to the parent (or Unsorted for a top-level folder), but its request-field description also says folders must be empty. Built-in locations cannot be deleted. | No folder resource found under `nodes/CraftDocuments/` or `nodes/CraftDailyNotes/`. | P1 candidate only for an explicit Space API connection/resource; resolve the published deletion-contract conflict before implementing destructive UI. |
 | Comments | Experimental `POST /comments`, body `comments: array<object>`, response `commentId`. | No comments resource found. | P2 optional feature. |
 | Connection metadata | Experimental `GET /connection`, returning `space`, `utc`, and `urlTemplates`. | Credential tests already call `/connection`; no user-facing connection resource exists. | P2 optional diagnostics/deep-link feature. |
@@ -80,7 +99,8 @@ This is a material compatibility boundary:
 - The Space API page describes `blockId` for its single-document search. That
   does not establish that `blockId` is valid for the selected-documents URL.
 
-No code change is recommended from this audit alone.
+With a Space connection, the node now changes the single-document search
+parameter to `blockId`. Selected Documents continues to use `documentId`.
 
 ## Implementation outcome in this branch
 

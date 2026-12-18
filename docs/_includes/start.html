@@ -1,0 +1,27 @@
+{% assign lang = include.lang %}
+{% assign handbook = '/wiki/' | append: lang | append: '/' %}
+<section class="edition" lang="{{ lang }}">
+  <p class="label">{% if lang == 'de' %}Erste Schritte{% else %}Getting started{% endif %} · 2.4.1</p>
+  <h1>{% if lang == 'de' %}Was möchtest du verbinden?{% else %}What would you like to connect?{% endif %}</h1>
+  <p class="lead">{% if lang == 'de' %}Wähle deinen Node. Die Anleitung führt dich vom ersten Klick in Craft bis zum ersten Lesetest in n8n.{% else %}Choose your node. Follow the steps from creating a connection in Craft to reading your first results in n8n.{% endif %}</p>
+  <div class="cards">
+    <a class="choice" href="{{ '/setup/documents/' | relative_url }}?lang={{ lang }}">
+      <span class="label">{% if lang == 'de' %}Dokumente &amp; Ordner{% else %}Documents &amp; folders{% endif %}</span>
+      <h2>Craft Documents</h2>
+      <p>{% if lang == 'de' %}Arbeite mit ausgewählten Dokumenten oder dem ganzen Space. Lies Tabellen, ergänze Texte oder organisiere Aufgaben.{% else %}Work with selected documents or an entire space. Read collections, add content or organize tasks.{% endif %}</p>
+      <span class="action">{% if lang == 'de' %}Dokumente verbinden{% else %}Connect documents{% endif %} →</span>
+    </a>
+    <a class="choice" href="{{ '/setup/daily-notes/' | relative_url }}?lang={{ lang }}">
+      <span class="label">{% if lang == 'de' %}Tagesnotizen &amp; Aufgaben{% else %}Daily notes &amp; tasks{% endif %}</span>
+      <h2>Craft Daily Notes</h2>
+      <p>{% if lang == 'de' %}Öffne eine Notiz über ihr Datum, ergänze den heutigen Eintrag oder lies die Aufgaben in deinem Posteingang.{% else %}Open a note by date, add to today’s entry or read the tasks in your inbox.{% endif %}</p>
+      <span class="action">{% if lang == 'de' %}Tagesnotizen verbinden{% else %}Connect daily notes{% endif %} →</span>
+    </a>
+  </div>
+  <nav class="next" aria-label="{% if lang == 'de' %}Weiterlesen{% else %}Read more{% endif %}">
+    <a href="{{ handbook | append: '01-start.html' | relative_url }}">{% if lang == 'de' %}Nodes installieren{% else %}Install the nodes{% endif %}</a>
+    <a href="{{ handbook | relative_url }}">{% if lang == 'de' %}Handbuch{% else %}Handbook{% endif %}</a>
+    <a href="{{ handbook | append: '07-development.html' | relative_url }}">{% if lang == 'de' %}Beispiele{% else %}Examples{% endif %}</a>
+    <a href="{{ handbook | append: '06-troubleshooting.html' | relative_url }}">{% if lang == 'de' %}Fehler beheben{% else %}Troubleshooting{% endif %}</a>
+  </nav>
+</section>

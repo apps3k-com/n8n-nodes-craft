@@ -1,13 +1,30 @@
 # Changelog
 
-All notable user-facing changes to this project are documented here and in the [public Craft changelog](craftdocs://open?blockId=3E5464FC-C3C6-4387-ADFB-DE3D5CAFC8C7&spaceId=795ef48a-f554-14a8-afa5-a503c41068a6).
+See [Versions and updates](https://apps3k-com.github.io/n8n-nodes-craft/wiki/en/08-releases.html) or [Versionen und Updates](https://apps3k-com.github.io/n8n-nodes-craft/wiki/de/08-releases.html) for a summary of changes.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-## [2.4.1] - Pending publication
+### Fixed
+
+- The Space document picker removes trashed documents even if Craft omits the deletion flag. Explicit document listing still supports Trash.
+- Search and collection listing apply document exclusions to Space results locally. Craft's search limit applies before this filter. Selected Documents keeps the server-side filter.
+- Block insertion and moves send one destination. Choosing Before or After uses only the reference block.
+- Daily Notes sends `canceled` to Craft for both new and saved cancellation choices.
+- Uploads send the requested or original attachment name to Craft. Plain text files use binary transfer to avoid timeouts. Images and videos retain their original media types.
+
+### Added
+
+- Choose **All** when reading or selecting tasks in a space, including tasks without a date.
+- Choose **Include Matching Blocks** to receive full blocks in searches.
+
+### Changed
+
+- The package homepage, node help and credential setup links use [GitHub Pages](https://apps3k-com.github.io/n8n-nodes-craft/) with dedicated German and English guides for each connection.
+
+## [2.4.1] - 2026-12-17
 
 ### Fixed
 
@@ -38,7 +55,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **Node & credential help links** now resolve. The codex `node` field still referenced the upstream package name (`n8n-nodes-craft.*`), so n8n never bound the documentation metadata to these nodes and the in-editor help links pointed nowhere. Corrected to `n8n-nodes-craft-apps3k.*`, and pointed `primaryDocumentation`, `credentialDocumentation`, and both credentials' `documentationUrl` at the user guide ([craft-n8n.apps3k.com](https://craft-n8n.apps3k.com/)).
+- **Node & credential help links** now resolve. The codex `node` field still referenced the upstream package name (`n8n-nodes-craft.*`), so n8n never bound the documentation metadata to these nodes and the in-editor help links pointed nowhere. Corrected to `n8n-nodes-craft-apps3k.*`, and pointed `primaryDocumentation`, `credentialDocumentation`, and both credentials' `documentationUrl` at the user guide available at that time.
 
 ## [2.3.0] - 2026-05-30
 
@@ -294,11 +311,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Root cause: `splitByParagraphs()` was splitting code blocks at blank lines, creating invalid fragments.
   - Fix: Extract code blocks BEFORE paragraph splitting using regex `/```[\s\S]*?```/g`
   - Code blocks are now preserved as single units and sent without textStyle (API auto-detects)
-  - This fixes issues with markdown like:
-    ````
+  - This preserves blank lines inside Markdown code blocks.
+
+    ````markdown
     ```other
     line 1
-    
+
     line 2
     ```
     ````

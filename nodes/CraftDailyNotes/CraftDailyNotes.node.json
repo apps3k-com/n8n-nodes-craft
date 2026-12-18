@@ -6,12 +6,12 @@
 	"resources": {
 		"credentialDocumentation": [
 			{
-				"url": "https://craft-n8n.apps3k.com/"
+				"url": "https://apps3k-com.github.io/n8n-nodes-craft/setup/daily-notes/"
 			}
 		],
 		"primaryDocumentation": [
 			{
-				"url": "https://craft-n8n.apps3k.com/"
+				"url": "https://apps3k-com.github.io/n8n-nodes-craft/"
 			}
 		]
 	},
