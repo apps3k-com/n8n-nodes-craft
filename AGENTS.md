@@ -12,7 +12,7 @@ tasks, file upload; usable as AI agent tools). Published to npm. Repo:
 ## Core rules (apps3k common workflow)
 
 - **Language:** chat with the user = German. Code, comments, commits, PRs = English.
-  The Craft wiki and its repository counterparts are maintained in German and English.
+  Maintain the public guides in German and English.
 - **Memory:** only **apps3k-memory** (`https://mcp-auth.apps3k.com/mcp/apps3k-memory`).
   Search it before any work; if a memory references a work item, read it. Store
   after each step. If the MCP is down, tell the user, cache memories and add them
@@ -51,9 +51,41 @@ tasks, file upload; usable as AI agent tools). Published to npm. Repo:
   `npm run lint` / `npm run lint:fix` · `npm test` (`vitest run`) ·
   `npm run release` (`n8n-node release` — owner only)
 
-## Documentation workflow and audience boundary
+## Required changelog and documentation updates
 
-- The wiki lives in the existing Craft pages: [Deutsch](craftdocs://open?blockId=7BB4EA02-A628-45A2-BC16-539C59724748&spaceId=795ef48a-f554-14a8-afa5-a503c41068a6) and [English](craftdocs://open?blockId=F04E0ABB-8657-47F4-8350-A20206E0A6FB&spaceId=795ef48a-f554-14a8-afa5-a503c41068a6).
+The versioned Markdown in this repository is the source for the public
+[GitHub Pages guide](https://apps3k-com.github.io/n8n-nodes-craft/).
+Keep it in step with the code. A user-facing change is complete only when
+its documentation and tests are included in the same change.
+
+1. For a new operation, parameter, default, bug fix, compatibility change
+   or significant guide correction, add a short user-facing entry under
+   `## [Unreleased]` in `CHANGELOG.md`. Group entries by Added, Changed,
+   Fixed or Removed. Explain the effect on existing workflows and any action
+   the user must take. Keep published versions and dates intact.
+2. Update the affected chapters under both `docs/wiki/de/` and
+   `docs/wiki/en/`, including both `08-releases.md` files. Mark pending
+   work as unreleased in both languages. Revise `README.md`, `docs/setup/`,
+   node and credential help links, examples and the coverage and validation
+   notes wherever their instructions or claims change.
+3. Use the actual labels from n8n. Give a beginner a concrete first step,
+   an example, an expected result and a way to correct mistakes. State the
+   required connection type and any restrictions on writes. Never put
+   real credentials, internal links or production test data in public files.
+4. Before committing, compare both languages with the implementation and
+   the changelog. Check examples, internal links and anchors, the rendered
+   Pages site and the affected tests. Report any checks you could not run.
+   For a change with no user impact, explain briefly why the public guides
+   and release notes are unchanged.
+5. At release, move only shipped entries into the dated package version,
+   leave a fresh Unreleased section and update the version references in
+   both guides and the README. Verify the published Pages URLs, npm version
+   and installed n8n version independently before claiming availability.
+   Keep unpublished work off the live Pages branch.
+
+## Documentation destinations and audience boundary
+
+- The existing Craft copies are [Deutsch](craftdocs://open?blockId=7BB4EA02-A628-45A2-BC16-539C59724748&spaceId=795ef48a-f554-14a8-afa5-a503c41068a6) and [English](craftdocs://open?blockId=F04E0ABB-8657-47F4-8350-A20206E0A6FB&spaceId=795ef48a-f554-14a8-afa5-a503c41068a6).
   Space: `795ef48a-f554-14a8-afa5-a503c41068a6`. Preserve these page IDs and their language assignment.
 - These German/English handbooks, README, CHANGELOG and `docs/` are public.
   Include product usage and generic examples only. Never publish internal hosts,
@@ -71,15 +103,11 @@ tasks, file upload; usable as AI agent tools). Published to npm. Repo:
 - Use the **Craft apps3k shared** MCP. Resolve the link and read the target before
   edits; use the existing chapters instead of creating duplicate roots. Updates
   to the user-designated documentation are authorized within the requested scope.
-- Keep the same numbered chapter structure in both languages. Update the Craft
-  text and `docs/wiki/de/` / `docs/wiki/en/` counterparts together, then verify
-  content by reading it back. If access fails, finish the repo draft and clearly
-  report which Craft updates remain pending; never claim they were published.
-- Craft is the maintained wiki; repository Markdown is its versioned counterpart.
-  Read both before changes and reconcile differences without overwriting edits.
-  `docs/wiki/craft-pages.json` maps chapters to stable Craft block IDs.
-- Update README entry links and CHANGELOG for meaningful documentation changes.
-  Keep unreleased implementation separate from verified npm/host availability.
+- Keep the same numbered chapters in both languages. To mirror released
+  changes in Craft, read the mapped pages first and reconcile independent
+  edits. Verify updates by reading them back. If the connector cannot reach
+  the target space, finish the repository work and report which Craft copies
+  remain pending. The mapping is in `docs/wiki/craft-pages.json`.
 - GitHub Wiki is retired. Do not initialize it or restore the old wiki-sync job.
   There is no automatic Craft publishing workflow. Plane remains the task tracker.
 
@@ -87,11 +115,11 @@ tasks, file upload; usable as AI agent tools). Published to npm. Repo:
 
 | Topic | Where |
 |---|---|
-| Wiki and navigation | Craft roots above; `docs/wiki/Home.md` |
+| Guide and navigation | `docs/index.html`, `docs/wiki/Home.md` |
 | User guide: setup, tasks, collections, uploads | `docs/wiki/de/` / `docs/wiki/en/`, chapters 1–5 |
 | Troubleshooting and validation | Chapter 6; `docs/VALIDATION.md` |
 | User workflow examples | Public chapter 7 |
 | Internal architecture, operations and development | Internal Documentation above |
 | User versions and updates | Public chapter 8 |
 | Internal release and contribution workflow | Internal Documentation above |
-| Supplemental screenshot guide | https://craft-n8n.apps3k.com |
+| Credential setup | [Documents](https://apps3k-com.github.io/n8n-nodes-craft/setup/documents/) and [Daily Notes](https://apps3k-com.github.io/n8n-nodes-craft/setup/daily-notes/) |
