@@ -28,3 +28,12 @@ Manual Trigger → Craft Documents → Craft Documents
 3. Verify that the new text is in the intended row. For repeat runs, use **Map Item ID** to map a row ID.
 
 For more examples, see [Tasks](03-tasks.md), [Collections](04-collections.md) and [File uploads](05-blocks-files.md).
+
+## Sync stock levels · Unreleased
+
+1. Make a test collection with the title field **Product**, a text column **Product code** and a number column **Stock**. Add one row with **Lantern**, **L-007** and **3**.
+2. Connect **Manual Trigger** to **Craft Documents → Collection → Add or Update Item**. Select the table and match on **Product code**. Enter the same values under **Fields** and change **Stock** to **5**.
+3. Leave **Write Changes** off. Only stock should change from 3 to 5 under `changes`. If you see `create`, check the table and product code before saving.
+4. Turn **Write Changes** on and run the workflow twice. The first run updates the row. The second reports `unchanged`.
+
+For multiple products, put **Loop Over Items** with **Batch Size** `1` before the Craft node. Connect its **loop** output to the Craft node and return the result to the input of **Loop Over Items**. Continue from the **done** output after the last product.

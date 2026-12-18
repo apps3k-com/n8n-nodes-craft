@@ -160,6 +160,7 @@ export class CraftDocuments implements INodeType {
 			getDocuments,
 			getCollections,
 			getBlocks,
+			getMatchColumns: collectionMethods.getMatchColumns,
 			getRelationFields: collectionMethods.getRelationFields,
 			getRelationTargetItems: collectionMethods.getRelationTargetItems,
 		},

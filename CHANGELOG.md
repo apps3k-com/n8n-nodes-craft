@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Find a document by pasting a Craft app or web editor link into a document picker or **Document → Find by Link**. The result uses the connected document's actual ID.
 - Narrow a Space document list by creation, modification or daily note dates. Turn on **Hide Trash** to omit deleted documents.
 - Set fixed or completion-based task schedules and optional reminder times in both nodes. **Clear Dates** removes individual dates and **Stop Repeating** ends a schedule without deleting the task.
+- **Collection → Add or Update Item** previews a row by title, text or number in both nodes. Enable **Write Changes** to create or update one row. Matching multiple rows stops the operation and repeated values skip the write.
 
 ### Changed
 

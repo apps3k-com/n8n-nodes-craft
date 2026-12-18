@@ -20,6 +20,19 @@ Eine Collection ist eine Tabelle in einem Craft-Dokument. Jede Zeile ist ein Ein
 
 Unter **Relations** wählst du eine Verknüpfungsspalte und anschließend die Zielzeilen. Dazu braucht die Verbindung Zugriff auf die andere Tabelle.
 
+## Erst vergleichen, dann speichern · Noch nicht veröffentlicht
+
+Mit **Collection → Add or Update Item** in Node-Version 2 kannst du eine Zeile anlegen oder wiederfinden, ohne ihre interne Kennung zu kennen. Beide Nodes unterstützen die Aktion. Die gewählte Verbindung braucht Lesezugriff auf die Tabelle und zum Speichern zusätzlich Schreibzugriff.
+
+1. Wähle eine Collection. Wähle unter **Match Column Name or ID** den Titel oder eine Text- oder Zahlenspalte mit eindeutigen Werten. Bei Produkten eignet sich die Artikelnummer.
+2. Fülle unter **Fields** immer den Titel und die gewählte Spalte aus. Für eine neue Zeile braucht Craft beides. Gib weitere Werte nur für Spalten an, die du ändern möchtest.
+3. Lass **Write Changes** aus und führe den Schritt aus. Im Ergebnis bedeutet `create` eine neue Zeile, `update` eine Änderung und `unchanged` gleiche Werte. Unter `changes` siehst du die betroffenen Spalten mit altem und neuem Wert.
+4. Prüfe die Vorschau. Schalte **Write Changes** ein und führe den Schritt erneut aus. Der Node liest die Tabelle noch einmal. Nur bei `written: true` wurde etwas gespeichert. Mit `itemId` kannst du die Zeile später wiederverwenden.
+
+Text wird ohne Leerzeichen am Anfang und Ende verglichen. Groß- und Kleinschreibung zählt. Für Artikelnummern wie `007` eignet sich eine Textspalte. Leere Felder lassen bestehende Werte stehen. Bei mehreren Treffern stoppt der Node. Bereinige die doppelten Werte oder wähle eine andere Spalte. Für Verknüpfungen verwende **Add Items** oder **Update Items**.
+
+Verarbeite beim Schreiben genau eine Eingabe pro Durchlauf. Nutze dafür [Loop Over Items](07-development.md) mit **Batch Size** `1`. Der Vergleich liest alle Zeilen ohne Unterinhalte. Gleichzeitige Läufe für denselben Schlüssel können zwischen Lesen und Speichern doppelte Zeilen erzeugen. Prüfe nach einem Verbindungsabbruch zuerst den Tabelleninhalt.
+
 ## Zeilen löschen
 
 **Delete Items** erwartet in **Item IDs** die Kennungen der Zeilen. Du findest sie unter **Get Items**. Nutze eine einzelne Kennung, mehrere mit Kommas oder eine Liste wie `["item-1", "item-2"]`. Prüfe vor dem Löschen sowohl die Tabelle als auch die Zeilen.

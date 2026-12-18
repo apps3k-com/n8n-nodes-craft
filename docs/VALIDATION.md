@@ -26,3 +26,5 @@ are maintained separately in internal documentation.
 ## Unreleased checks
 
 Isolated n8n checks cover link resolution and a downstream read using the returned ID, document date boundaries, optional Trash filtering, repeat rules and explicit date removal. Tests against a separate Craft space confirmed that the document link token can differ from the API ID. Completing overdue fixed and flexible tasks produced different next dates. The tests read the disabled reminder back, checked text-only edits and removed the temporary tasks. Reminder delivery was not tested.
+
+For **Add or Update Item**, isolated n8n routing tests used both credential types with a dedicated Craft test connection. Preview, creation, numeric zero, a one-column update and a repeated input behaved as expected. With two identical matches, both the title and text-key checks rejected the write. A final read after deleting the fixtures matched the original collection. Parallel writers were outside this test.

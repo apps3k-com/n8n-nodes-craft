@@ -20,6 +20,19 @@ A collection is a table in a Craft document. Each row is an item and each column
 
 In **Relations**, choose a relation field, then select the target rows. The connection must have access to the related table.
 
+## Compare before saving · Unreleased
+
+Use **Collection → Add or Update Item** in node version 2 to find or create a row without knowing its internal ID. Both nodes support this operation. The selected connection needs read access to the collection and write access to save changes.
+
+1. Choose a collection. Under **Match Column Name or ID**, select the title or a text or number column with unique values. A product code works well.
+2. Under **Fields**, fill in the title and the matching column. Craft needs both for new rows. Supply other values only for columns you want to change.
+3. Leave **Write Changes** off and run the step. The result shows `create` for a new row, `update` for a change and `unchanged` for identical values. Check `changes` for the previous and proposed values in each affected column.
+4. Check the preview. Switch **Write Changes** on and run the step again. The node reads the table again. Only `written: true` confirms a write. Use `itemId` to reference the row in another step.
+
+Matching ignores leading and trailing spaces and respects letter case. Use a text column for codes like `007`. Empty fields keep existing values. Multiple matches stop the operation. Remove the duplicates or select a unique column. Use **Add Items** or **Update Items** for relations.
+
+Send one input at a time when saving. Use [Loop Over Items](07-development.md) with **Batch Size** `1`. Each comparison reads every row without nested content. Concurrent runs for the same key can create duplicates between reading and saving. After a connection failure, check the collection before trying again.
+
 ## Delete rows
 
 **Delete Items** takes row IDs under **Item IDs**. Get them from **Get Items**. Enter a single ID, comma-separated IDs or a list such as `["item-1", "item-2"]`. Check the table and the rows before deleting.

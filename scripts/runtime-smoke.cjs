@@ -47,10 +47,16 @@ const assert = require('node:assert/strict');
 				JSON.stringify({
 					name: 'Fixture',
 					contentPropDetails: { key: 'title', name: 'Title' },
-					properties: [],
+					properties: url.pathname.startsWith('/collections/match-')
+						? [{ name: 'Count', key: 'count', type: 'number' }]
+						: [],
 				}),
 			);
-		else if (url.pathname === '/connection') res.end(JSON.stringify({ space: { id: 'fixture' } }));
+		else if (url.pathname.startsWith('/collections/match-')) {
+			const id = url.pathname.includes('create') ? 'created-item' : 'matched-item';
+			res.end(JSON.stringify({ items: [{ id, title: 'Fixture', properties: { count: 0 } }] }));
+		} else if (url.pathname === '/connection')
+			res.end(JSON.stringify({ space: { id: 'fixture' } }));
 		else if (url.pathname === '/documents' && req.method === 'GET') {
 			const items =
 				query.location === 'trash'
@@ -488,6 +494,26 @@ const assert = require('node:assert/strict');
 			'craftDailyNotes',
 		],
 	];
+	for (const [name, title, matchColumn, writeChanges, node] of [
+		['preview', 'Brand new', 'title', false, 'craftDocuments'],
+		['create', 'Brand new', 'title', true, 'craftDailyNotes'],
+		['update', 'Renamed', 'field:count', true, 'craftDocuments'],
+		['unchanged', 'Fixture', 'field:count', true, 'craftDailyNotes'],
+	]) {
+		scenarios.push([
+			'Match ' + name,
+			2,
+			{
+				resource: 'collection',
+				operation: 'upsertItem',
+				collectionId: locator('match-' + name),
+				matchColumn,
+				writeChanges,
+				columns: { mappingMode: 'defineBelow', value: { title, count: 0 } },
+			},
+			node,
+		]);
+	}
 	const nodes = [
 		{
 			id: 'start',
@@ -544,6 +570,22 @@ const assert = require('node:assert/strict');
 			throw new Error(`Execution failed; see ${directory}`);
 		const find = (method, endpoint) =>
 			requests.find((r) => r.method === method && r.path === endpoint);
+		for (const name of ['preview', 'create', 'update', 'unchanged']) {
+			const endpoint = '/collections/match-' + name + '/items';
+			assert.deepEqual(find('GET', endpoint).query, { maxDepth: '0' });
+			const writes = requests.filter((r) => r.path === endpoint && r.method !== 'GET');
+			if (name === 'create') {
+				assert.deepEqual(
+					writes.map((r) => [r.method, r.body]),
+					[['POST', { items: [{ title: 'Brand new', properties: { count: 0 } }] }]],
+				);
+			} else if (name === 'update') {
+				assert.deepEqual(
+					writes.map((r) => [r.method, r.body]),
+					[['PUT', { itemsToUpdate: [{ id: 'matched-item', title: 'Renamed', properties: {} }] }]],
+				);
+			} else assert.equal(writes.length, 0);
+		}
 		assert.ok(find('GET', '/folders'), 'Folder default route');
 		assert.deepEqual(find('POST', '/documents').body, {
 			documents: [{ title: 'Fixture title' }],

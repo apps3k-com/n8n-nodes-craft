@@ -5,6 +5,7 @@
 - **Find by Link** and picker searches compare the space and document tokens of Craft app and web editor links with `clickableLink` from `GET /documents?fetchMetadata=true`. No request goes to the pasted URL. Space lookups subtract Trash. The result contains the API document ID.
 - Space document lists support the six inclusive date filters for creation, modification and daily notes. **Hide Trash** adds a second read. Existing lists keep their default response.
 - Both task-capable connections support fixed and completion-based `repeat` on add and update, an optional same-day reminder, and explicit removal of a rule or individual task dates. A new rule sends the reminder setting explicitly. The date fields accept ISO dates and Craft's three relative day names.
+- **Add or Update Item** reads `GET /collections/{collectionId}/items?maxDepth=0` and the schema. It compares title, text or numeric values locally. Saving is opt-in. A single input can create one row with POST or change only mapped differences with PUT. Duplicate matches stop the operation. Separate requests cannot guarantee uniqueness across concurrent runs.
 
 ## Current behavior
 

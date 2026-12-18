@@ -18,19 +18,18 @@ import {
 } from './collectionMapping';
 import { resolveResourceId } from './resourceLocator';
 
-/** Executes an authenticated Craft GET request for shared collection UI methods. */
-async function apiGet(
+/** Runs one collection request against the configured Craft connection. */
+export async function collectionRequest(
 	ctx: ILoadOptionsFunctions | IExecuteSingleFunctions,
 	credentialName: string,
 	url: string,
-	qs: IDataObject = {},
+	request: Pick<IHttpRequestOptions, 'method' | 'body' | 'qs'>,
 ): Promise<IDataObject> {
 	const credentials = await ctx.getCredentials(credentialName);
 	const baseUrl = (credentials.apiUrl as string).replace(/\/$/, '');
 	const options: IHttpRequestOptions = {
-		method: 'GET',
+		...request,
 		url: `${baseUrl}${url}`,
-		qs,
 		json: true,
 		headers: { Accept: 'application/json' },
 	};
@@ -41,8 +40,18 @@ async function apiGet(
 	)) as IDataObject;
 }
 
+/** Reads a collection or its schema using the selected connection. */
+function apiGet(
+	ctx: ILoadOptionsFunctions | IExecuteSingleFunctions,
+	credentialName: string,
+	url: string,
+	qs: IDataObject = {},
+): Promise<IDataObject> {
+	return collectionRequest(ctx, credentialName, url, { method: 'GET', qs });
+}
+
 /** Fetches Craft's direct collection schema response used by the mapper and relations. */
-async function fetchSchema(
+export async function fetchSchema(
 	ctx: ILoadOptionsFunctions | IExecuteSingleFunctions,
 	credentialName: string,
 	collectionId: string,
@@ -60,7 +69,8 @@ async function fetchSchema(
 	}
 	if (
 		schema.contentPropDetails !== undefined &&
-		(typeof schema.contentPropDetails !== 'object' ||
+		(schema.contentPropDetails === null ||
+			typeof schema.contentPropDetails !== 'object' ||
 			typeof (schema.contentPropDetails as { key?: unknown }).key !== 'string')
 	) {
 		throw new Error('Craft returned an invalid collection schema: content property is malformed');
@@ -81,7 +91,7 @@ async function fetchSchema(
 }
 
 /** Reads a collection parameter from either supported node-version representation. */
-function getCollectionId(ctx: ILoadOptionsFunctions | IExecuteSingleFunctions): string {
+export function getCollectionId(ctx: ILoadOptionsFunctions | IExecuteSingleFunctions): string {
 	return resolveResourceId(ctx.getNodeParameter('collectionId', '') as unknown);
 }
 
@@ -105,6 +115,20 @@ export function createCollectionFieldMethods(credentialName: string) {
 				if (idField) idField.required = false;
 			}
 			return { fields };
+		},
+
+		/** Offers unambiguous scalar keys for the preview and write actions. */
+		async getMatchColumns(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
+			const id = getCollectionId(this);
+			if (!id) return [];
+			const { contentPropDetails, properties } = await fetchSchema(this, credentialName, id);
+			if (!contentPropDetails?.key) return [];
+			return [
+				{ name: (contentPropDetails.name || 'Name') + ' (Title)', value: 'title' },
+				...(properties ?? [])
+					.filter((p) => p.type === 'text' || p.type === 'number')
+					.map((p) => ({ name: p.name, value: 'field:' + p.key })),
+			];
 		},
 
 		/** Lists relation properties from the currently selected collection schema. */
@@ -199,12 +223,10 @@ export function createCollectionFieldMethods(credentialName: string) {
 			if (offset > filtered.length) throw new Error('Invalid collection item search page token');
 			const nextOffset = offset + 250;
 			return {
-				results: filtered
-					.slice(offset, nextOffset)
-					.map((item) => ({
-						name: contentKey && item[contentKey] ? String(item[contentKey]) : String(item.id),
-						value: String(item.id),
-					})),
+				results: filtered.slice(offset, nextOffset).map((item) => ({
+					name: contentKey && item[contentKey] ? String(item[contentKey]) : String(item.id),
+					value: String(item.id),
+				})),
 				...(nextOffset < filtered.length
 					? {
 							paginationToken: encodeURIComponent(

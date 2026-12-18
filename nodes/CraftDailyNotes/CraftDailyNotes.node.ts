@@ -113,6 +113,7 @@ export class CraftDailyNotes implements INodeType {
 		},
 		loadOptions: {
 			getCollections,
+			getMatchColumns: collectionMethods.getMatchColumns,
 			getRelationFields: collectionMethods.getRelationFields,
 			getRelationTargetItems: collectionMethods.getRelationTargetItems,
 		},

@@ -6,6 +6,7 @@ Unter **Settings → Community nodes** siehst du die installierte Paketversion. 
 
 - [Dokumente per Link finden](02-connections.md) und im Space nach Erstellungsdatum, letzter Änderung oder Tag der Notiz filtern. **Hide Trash** blendet gelöschte Dokumente aus.
 - [Aufgaben wiederholen](03-tasks.md), Erinnerungen einstellen und einzelne Termine entfernen. Node-Version 2 prüft Datumsangaben vor dem Senden.
+- [Tabellenzeilen abgleichen](04-collections.md) und vor dem Speichern die Änderungen prüfen. Bei mehreren Treffern stoppt der Node. [Beispiel mit Lagerbestand](07-development.md).
 
 ## 2.4.2 · 18. Dezember 2026
 

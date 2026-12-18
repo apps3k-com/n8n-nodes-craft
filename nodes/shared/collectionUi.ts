@@ -73,7 +73,12 @@ export function collectionMapperProperties(mode: ResourceMapperMode): INodePrope
 						supportAutoMap: true,
 					},
 				},
-				displayOptions: { show: versionedShow },
+				displayOptions: {
+					show:
+						version === 2 && mode === 'add'
+							? { ...versionedShow, operation: ['addItems', 'upsertItem'] }
+							: versionedShow,
+				},
 			},
 			{
 				displayName: 'Relations',
