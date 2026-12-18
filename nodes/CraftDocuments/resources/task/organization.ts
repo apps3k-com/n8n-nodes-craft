@@ -1,5 +1,19 @@
 import type { IDataObject, IExecuteSingleFunctions, IHttpRequestOptions } from 'n8n-workflow';
 
+/** Shared scopes for fetching tasks and choosing targets to edit or delete. */
+export const spaceTaskScopes = [
+	{ name: 'Active', value: 'active' },
+	{
+		name: 'All',
+		value: 'all',
+		description: 'Every task in the Space, including undated tasks in documents',
+	},
+	{ name: 'Document', value: 'document' },
+	{ name: 'Inbox', value: 'inbox' },
+	{ name: 'Logbook', value: 'logbook' },
+	{ name: 'Upcoming', value: 'upcoming' },
+];
+
 interface Locator {
 	value?: unknown;
 }

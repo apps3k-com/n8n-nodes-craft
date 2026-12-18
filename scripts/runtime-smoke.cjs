@@ -20,10 +20,20 @@ const assert = require('node:assert/strict');
 		for await (const chunk of req) raw += chunk;
 		const url = new URL(req.url, 'http://localhost');
 		const body = raw ? JSON.parse(raw) : undefined;
+		// Different n8n HTTP clients can use repeated keys or indexed array notation.
+		const query = Object.fromEntries(url.searchParams);
+		const ids = [];
+		for (const [name, value] of url.searchParams) {
+			if (/^documentIds(?:\[\d*\])?$/.test(name)) {
+				ids.push(value);
+				delete query[name];
+			}
+		}
+		if (ids.length) query.documentIds = ids;
 		requests.push({
 			method: req.method,
 			path: url.pathname,
-			query: Object.fromEntries(url.searchParams),
+			query,
 			body,
 		});
 		res.setHeader('Content-Type', 'application/json');
@@ -41,7 +51,13 @@ const assert = require('node:assert/strict');
 				}),
 			);
 		else if (url.pathname === '/connection') res.end(JSON.stringify({ space: { id: 'fixture' } }));
-		else
+		else if (url.pathname === '/documents/search' || url.pathname === '/collections') {
+			res.end(
+				JSON.stringify({
+					items: [{ documentId: 'drop' }, { documentId: 'keep' }, { documentId: 'drop' }],
+				}),
+			);
+		} else
 			res.end(
 				JSON.stringify({
 					items: [{ id: 'fixture-id', title: 'Fixture', markdown: 'Fixture task' }],
@@ -207,6 +223,122 @@ const assert = require('node:assert/strict');
 			2,
 			{ connectionScope: 'space', resource: 'task', operation: 'delete', taskId: locator('task') },
 		],
+		[
+			'All tasks',
+			2,
+			{ connectionScope: 'space', resource: 'task', operation: 'get', taskScope: 'all' },
+		],
+		[
+			'Cancel saved task',
+			2,
+			{
+				resource: 'task',
+				operation: 'update',
+				tasksToUpdate: { taskValues: [{ id: 'saved', state: 'cancelled' }] },
+			},
+			'craftDailyNotes',
+		],
+		[
+			'Search with exclusions',
+			2,
+			{
+				connectionScope: 'space',
+				resource: 'search',
+				operation: 'searchAcrossDocuments',
+				include: 'text',
+				searchAdditionalOptions: { fetchBlocks: true },
+				filterByDocuments: true,
+				documentIds: 'drop',
+				documentFilterMode: 'exclude',
+			},
+		],
+		[
+			'Insert after result',
+			2,
+			{
+				resource: 'block',
+				operation: 'insert',
+				markdownContent: '={{ $json.items.map(i => i.documentId).join(",") }}',
+				positionType: 'after',
+				referenceBlockId: 'existing',
+				targetDate: 'today',
+			},
+			'craftDailyNotes',
+		],
+		[
+			'Collections with exclusions',
+			2,
+			{
+				connectionScope: 'space',
+				resource: 'collection',
+				operation: 'list',
+				filterByDocuments: true,
+				documentIds: 'drop',
+				documentFilterMode: 'exclude',
+			},
+		],
+		[
+			'Move before result',
+			2,
+			{
+				connectionScope: 'space',
+				resource: 'block',
+				operation: 'move',
+				blockIds: '={{ $json.items.map(i => i.documentId).join(",") }}',
+				position: {
+					positionValues: { position: 'before', referenceBlockId: 'existing', pageId: 'stale' },
+				},
+			},
+		],
+		[
+			'Space inclusion search',
+			2,
+			{
+				connectionScope: 'space',
+				resource: 'search',
+				operation: 'searchAcrossDocuments',
+				include: 'text',
+				filterByDocuments: true,
+				documentIds: 'a,b',
+				documentFilterMode: 'include',
+			},
+		],
+		[
+			'Space inclusion collection',
+			2,
+			{
+				connectionScope: 'space',
+				resource: 'collection',
+				operation: 'list',
+				filterByDocuments: true,
+				documentIds: 'a',
+				documentFilterMode: 'include',
+			},
+		],
+		[
+			'Selected exclusion collection',
+			2,
+			{
+				connectionScope: 'selected',
+				resource: 'collection',
+				operation: 'list',
+				filterByDocuments: true,
+				documentIds: 'a,b',
+				documentFilterMode: 'exclude',
+			},
+		],
+		[
+			'Selected inclusion search',
+			1,
+			{
+				resource: 'search',
+				operation: 'searchAcrossDocuments',
+				include: 'text',
+				filterByDocuments: true,
+				documentIds: 'a',
+				documentFilterMode: 'include',
+			},
+		],
 	];
 	const nodes = [
 		{
@@ -297,6 +429,43 @@ const assert = require('node:assert/strict');
 		});
 		assert.deepEqual(find('DELETE', '/documents').body, { documentIds: ['doc'] });
 		assert.deepEqual(find('DELETE', '/tasks').body, { idsToDelete: ['task'] });
+		assert.ok(requests.some((r) => r.path === '/tasks' && r.query.scope === 'all'));
+		assert.deepEqual(
+			requests.filter((r) => r.path === '/tasks' && r.method === 'PUT').at(-1).body,
+			{
+				tasksToUpdate: [{ id: 'saved', taskInfo: { state: 'canceled' } }],
+			},
+		);
+		assert.deepEqual(find('GET', '/documents/search').query, {
+			include: 'text',
+			fetchBlocks: 'true',
+		});
+		assert.deepEqual(find('GET', '/collections').query, {});
+		assert.deepEqual(
+			requests
+				.filter((r) => r.path === '/documents/search')
+				.slice(1)
+				.map((r) => r.query),
+			[
+				{ include: 'text', documentIds: ['a', 'b'] },
+				{ include: 'text', documentIds: ['a'], documentFilterMode: 'include' },
+			],
+		);
+		assert.deepEqual(
+			requests
+				.filter((r) => r.path === '/collections')
+				.slice(1)
+				.map((r) => r.query),
+			[{ documentIds: ['a'] }, { documentIds: ['a', 'b'], documentFilterMode: 'exclude' }],
+		);
+		assert.deepEqual(find('POST', '/blocks').body, {
+			blocks: [{ type: 'text', markdown: 'keep' }],
+			position: { position: 'after', siblingId: 'existing' },
+		});
+		assert.deepEqual(find('PUT', '/blocks/move').body, {
+			blockIds: ['keep'],
+			position: { position: 'before', siblingId: 'existing' },
+		});
 		await writeFile(path.join(directory, 'requests.json'), JSON.stringify(requests, null, 2));
 		console.log(`PASS: ${scenarios.length} n8n runtime scenarios; fixture evidence: ${directory}`);
 	} finally {

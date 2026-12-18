@@ -82,7 +82,7 @@ export function uploadFileProperties(target: 'page' | 'date'): INodeProperties[]
 			default: '',
 			placeholder: "Defaults to the uploaded file's original name",
 			description:
-				"Optional file name returned in this node's output. Leave empty to use the uploaded file's original name. Craft's API does not show file names on uploaded blocks, so this only affects the node output.",
+				'Title for file attachments, including the extension. Leave empty to use the original file name. Craft ignores this title for images and videos.',
 			displayOptions: { show },
 		},
 	];
@@ -101,11 +101,20 @@ export async function uploadPreSend(
 	// item-scoped: they take (propertyName), not (itemIndex, propertyName).
 	const binary = this.helpers.assertBinaryData(binaryPropertyName);
 	const buffer = await this.helpers.getBinaryDataBuffer(binaryPropertyName);
+	const custom = this.getNodeParameter('fileName', '') as string;
+	const fileName = resolveUploadFileName(custom, binary.fileName);
+	if (fileName && !/^(?:image|video)\//i.test(binary.mimeType || '')) {
+		requestOptions.qs = { ...requestOptions.qs, fileName };
+	}
 
 	requestOptions.body = buffer;
+	// Craft times out on text/plain bodies. Its binary upload preserves the bytes and title.
+	const mimeType = binary.mimeType || 'application/octet-stream';
 	requestOptions.headers = {
 		...requestOptions.headers,
-		'Content-Type': binary.mimeType || 'application/octet-stream',
+		'Content-Type': /^text\/plain(?:\s*;|$)/i.test(mimeType)
+			? 'application/octet-stream'
+			: mimeType,
 	};
 	requestOptions.json = false;
 	return requestOptions;
@@ -122,8 +131,7 @@ export function resolveUploadFileName(customName: string, originalName?: string)
 }
 
 /**
- * postReceive that adds the resolved file name to the upload response. Craft does not store
- * file names on uploaded blocks, so the name is surfaced in this node's output only.
+ * Include the chosen file name in the output, including for image and video blocks.
  */
 export async function uploadPostReceive(
 	this: IExecuteSingleFunctions,

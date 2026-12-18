@@ -1,5 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
-import { taskDeletePreSend } from './organization';
+import { taskDeletePreSend, spaceTaskScopes } from './organization';
 
 const show = {
 	resource: ['task'],
@@ -16,13 +16,7 @@ export const taskDeleteDescription: INodeProperties[] = [
 		noDataExpression: true,
 		default: 'active',
 		displayOptions: { show },
-		options: [
-			{ name: 'Active', value: 'active' },
-			{ name: 'Document', value: 'document' },
-			{ name: 'Inbox', value: 'inbox' },
-			{ name: 'Logbook', value: 'logbook' },
-			{ name: 'Upcoming', value: 'upcoming' },
-		],
+		options: spaceTaskScopes,
 	},
 	{
 		displayName: 'Task Document',

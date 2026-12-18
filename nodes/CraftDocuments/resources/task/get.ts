@@ -1,5 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
-import { taskGetPreSend } from './organization';
+import { taskGetPreSend, spaceTaskScopes } from './organization';
 
 const show = {
 	resource: ['task'],
@@ -17,13 +17,7 @@ export const taskGetDescription: INodeProperties[] = [
 		required: true,
 		default: 'active',
 		displayOptions: { show },
-		options: [
-			{ name: 'Active', value: 'active' },
-			{ name: 'Document', value: 'document' },
-			{ name: 'Inbox', value: 'inbox' },
-			{ name: 'Logbook', value: 'logbook' },
-			{ name: 'Upcoming', value: 'upcoming' },
-		],
+		options: spaceTaskScopes,
 		routing: { send: { type: 'query', property: 'scope' } },
 	},
 	{

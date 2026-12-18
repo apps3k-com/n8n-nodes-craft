@@ -1,11 +1,13 @@
 /**
  * SEARCH RESOURCE INDEX
  * Operations: Search Across Documents
- * 
+ *
  * KEY DIFFERENCE: Uses GET /documents/search with documentIds filter
  * instead of GET /daily-notes/search with date range
  */
 import type { INodeProperties } from 'n8n-workflow';
+import { fetchBlocksOption } from '../../../shared/searchOptions';
+import { documentFilterMode } from '../../shared/documentFilter';
 import { createIdListPreSend } from '../../../shared/idList';
 
 const showOnlyForSearch = { resource: ['search'] };
@@ -23,8 +25,7 @@ export const searchDescription: INodeProperties[] = [
 				name: 'Search Across Documents',
 				value: 'searchAcrossDocuments',
 				action: 'Search across multiple documents',
-				description:
-					'Search content across multiple documents using relevance-based ranking',
+				description: 'Search content across multiple documents using relevance-based ranking',
 				routing: {
 					request: {
 						method: 'GET',
@@ -43,7 +44,11 @@ export const searchDescription: INodeProperties[] = [
 		type: 'options',
 		options: [
 			{ name: 'Plain Text', value: 'plain', description: 'Search using plain text terms' },
-			{ name: 'Regular Expression', value: 'regex', description: 'Search using RE2-compatible regex patterns' },
+			{
+				name: 'Regular Expression',
+				value: 'regex',
+				description: 'Search using RE2-compatible regex patterns',
+			},
 		],
 		default: 'plain',
 		displayOptions: {
@@ -132,31 +137,7 @@ export const searchDescription: INodeProperties[] = [
 		},
 		routing: { send: { preSend: [createIdListPreSend('documentIds')] } },
 	},
-	{
-		displayName: 'Filter Mode',
-		name: 'documentFilterMode',
-		type: 'options',
-		options: [
-			{ name: 'Include', value: 'include', description: 'Only search in specified documents' },
-			{ name: 'Exclude', value: 'exclude', description: 'Exclude specified documents from search' },
-		],
-		default: 'include',
-		description: 'Whether to include or exclude the specified documents',
-		displayOptions: {
-			show: {
-				...showOnlyForSearch,
-				operation: ['searchAcrossDocuments'],
-				filterByDocuments: [true],
-			},
-		},
-		routing: {
-			send: {
-				type: 'query',
-				property: 'documentFilterMode',
-				value: '={{ $value || undefined }}',
-			},
-		},
-	},
+	documentFilterMode({ ...showOnlyForSearch, operation: ['searchAcrossDocuments'] }),
 
 	// Additional Options
 	{
@@ -171,20 +152,6 @@ export const searchDescription: INodeProperties[] = [
 				operation: ['searchAcrossDocuments'],
 			},
 		},
-		options: [
-			{
-				displayName: 'Fetch Metadata',
-				name: 'fetchMetadata',
-				type: 'boolean',
-				default: false,
-				description: 'Whether to include lastModifiedAt and createdAt in search results',
-				routing: {
-					send: {
-						type: 'query',
-						property: 'fetchMetadata',
-					},
-				},
-			},
-		],
+		options: [fetchBlocksOption],
 	},
 ];

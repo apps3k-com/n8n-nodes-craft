@@ -1,7 +1,7 @@
 /**
  * BLOCK MOVE OPERATION
  * PUT /blocks/move - Move blocks to reorder or move between documents
- * 
+ *
  * KEY DIFFERENCE: Uses 'pageId' in position instead of 'date'
  */
 import type { INodeProperties } from 'n8n-workflow';
@@ -27,6 +27,7 @@ export const blockMoveDescription: INodeProperties[] = [
 	{
 		displayName: 'Position',
 		name: 'position',
+		required: true,
 		type: 'fixedCollection',
 		default: {},
 		placeholder: 'Add Position',
@@ -51,17 +52,20 @@ export const blockMoveDescription: INodeProperties[] = [
 					{
 						displayName: 'Target Document Name or ID',
 						name: 'pageId',
+						displayOptions: { show: { position: ['start', 'end'] } },
 						type: 'options',
 						typeOptions: {
 							loadOptionsMethod: 'getDocuments',
 						},
 						default: '',
 						required: true,
-						description: 'Select a document to move the blocks to. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+						description:
+							'Select a document to move the blocks to. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
 					},
 					{
 						displayName: 'Reference Block ID',
 						name: 'referenceBlockId',
+						required: true,
 						type: 'string',
 						default: '',
 						placeholder: 'Block ID (UUID)',
@@ -75,14 +79,5 @@ export const blockMoveDescription: INodeProperties[] = [
 				],
 			},
 		],
-		routing: {
-			send: {
-				type: 'body',
-				property: 'position',
-				// KEY DIFFERENCE: Uses pageId instead of date
-				value:
-					'={{ $value.positionValues ? { position: $value.positionValues.position, pageId: $value.positionValues.pageId, ...(["before", "after"].includes($value.positionValues.position) && $value.positionValues.referenceBlockId ? { siblingId: $value.positionValues.referenceBlockId } : {}) } : { position: "end", pageId: "" } }}',
-			},
-		},
 	},
 ];

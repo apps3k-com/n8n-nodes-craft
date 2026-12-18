@@ -8,6 +8,7 @@ import { blockInsertPreSend } from '../CraftDocuments/resources/block/insert';
 
 function context(items: unknown) {
 	return {
+		getNodeParameter: (_key: string, fallback: unknown) => fallback,
 		getCredentials: vi.fn().mockResolvedValue({ apiUrl: 'https://example.invalid/api/' }),
 		helpers: { httpRequestWithAuthentication: vi.fn().mockResolvedValue(items) },
 	} as unknown as ILoadOptionsFunctions;

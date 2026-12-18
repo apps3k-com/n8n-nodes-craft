@@ -2,9 +2,44 @@
  * TASK UPDATE OPERATION
  * PUT /tasks - Update existing tasks
  */
-import type { INodeProperties } from 'n8n-workflow';
+import type {
+	IDataObject,
+	IExecuteSingleFunctions,
+	IHttpRequestOptions,
+	INodeProperties,
+} from 'n8n-workflow';
 
 const showOnlyForTaskUpdate = { operation: ['update'], resource: ['task'] };
+
+interface TaskChange {
+	id: string;
+	markdown?: string;
+	state?: string;
+	scheduleDate?: string;
+	deadlineDate?: string;
+}
+
+/** Preserve saved 'cancelled' choices while sending the canonical Craft task state. */
+async function updateTasks(
+	this: IExecuteSingleFunctions,
+	request: IHttpRequestOptions,
+): Promise<IHttpRequestOptions> {
+	const { taskValues = [] } = this.getNodeParameter('tasksToUpdate', {}) as {
+		taskValues?: TaskChange[];
+	};
+	const tasksToUpdate = taskValues.map(({ id, markdown, state, scheduleDate, deadlineDate }) => {
+		const task: IDataObject = { id };
+		if (markdown) task.markdown = markdown;
+		const taskInfo: IDataObject = {};
+		if (state) taskInfo.state = state === 'cancelled' ? 'canceled' : state;
+		if (scheduleDate) taskInfo.scheduleDate = scheduleDate;
+		if (deadlineDate) taskInfo.deadlineDate = deadlineDate;
+		if (Object.keys(taskInfo).length) task.taskInfo = taskInfo;
+		return task;
+	});
+	request.body = { tasksToUpdate };
+	return request;
+}
 
 export const taskUpdateDescription: INodeProperties[] = [
 	// Tasks to Update
@@ -66,12 +101,13 @@ export const taskUpdateDescription: INodeProperties[] = [
 								value: 'done',
 							},
 							{
-								name: 'Cancelled',
-								value: 'cancelled',
+								name: 'Canceled',
+								value: 'canceled',
 							},
 						],
 						default: '',
-						description: 'The task state (leave empty to keep current state, marking as done/cancelled moves to logbook)',
+						description:
+							'The task state (leave empty to keep current state, marking as done/canceled moves to logbook)',
 					},
 					{
 						displayName: 'Task ID',
@@ -85,13 +121,6 @@ export const taskUpdateDescription: INodeProperties[] = [
 				],
 			},
 		],
-		routing: {
-			send: {
-				type: 'body',
-				property: 'tasksToUpdate',
-				value:
-					'={{ $value.taskValues ? $value.taskValues.map(t => { const task = { id: t.id }; if (t.markdown) task.markdown = t.markdown; const taskInfo = {}; if (t.state && t.state !== "") taskInfo.state = t.state; if (t.scheduleDate) taskInfo.scheduleDate = t.scheduleDate; if (t.deadlineDate) taskInfo.deadlineDate = t.deadlineDate; if (Object.keys(taskInfo).length > 0) task.taskInfo = taskInfo; return task; }) : [] }}',
-			},
-		},
+		routing: { send: { preSend: [updateTasks] } },
 	},
 ];

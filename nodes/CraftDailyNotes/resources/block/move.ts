@@ -49,6 +49,8 @@ export const blockMoveDescription: INodeProperties[] = [
 					{
 						displayName: 'Target Date',
 						name: 'date',
+						required: true,
+						displayOptions: { show: { position: ['start', 'end'] } },
 						type: 'string',
 						default: 'today',
 						placeholder: 'today, tomorrow, yesterday, or YYYY-MM-DD',
@@ -57,6 +59,7 @@ export const blockMoveDescription: INodeProperties[] = [
 					{
 						displayName: 'Reference Block ID',
 						name: 'referenceBlockId',
+						required: true,
 						type: 'string',
 						default: '',
 						placeholder: 'Block ID (UUID)',
@@ -70,13 +73,5 @@ export const blockMoveDescription: INodeProperties[] = [
 				],
 			},
 		],
-		routing: {
-			send: {
-				type: 'body',
-				property: 'position',
-				value:
-					'={{ $value.positionValues ? { position: $value.positionValues.position, date: $value.positionValues.date, ...(["before", "after"].includes($value.positionValues.position) && $value.positionValues.referenceBlockId ? { siblingId: $value.positionValues.referenceBlockId } : {}) } : { position: "end", date: "today" } }}',
-			},
-		},
 	},
 ];

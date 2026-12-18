@@ -14,7 +14,7 @@ function isId(id: string): boolean {
 }
 
 /** Never treat malformed JSON or a partial list as a set of write targets. */
-function parseIds(value: unknown): string[] {
+export function parseIds(value: unknown): string[] {
 	let entries = value;
 	if (typeof value === 'string') {
 		const text = value.trim();

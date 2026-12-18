@@ -16,10 +16,9 @@ export function withDocumentLocators(properties: INodeProperties[]): INodeProper
 			},
 			{
 				...property,
-				required: property.name === 'targetPageId' ? false : property.required,
 				displayName: property.name === 'blockId' ? 'Document or Block' : 'Document',
 				type: 'resourceLocator' as const,
-				typeOptions: undefined,
+				typeOptions: { loadOptionsDependsOn: ['connectionScope'] },
 				default: { mode: 'list', value: '' },
 				description: 'Choose a document by title, or enter a document or block ID',
 				modes: [

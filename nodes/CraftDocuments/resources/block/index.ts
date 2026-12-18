@@ -2,6 +2,7 @@
  * BLOCK RESOURCE INDEX
  * Operations: Get, Insert, Update, Delete, Move, Search
  */
+import { createBlockMove } from '../../../shared/blockPosition';
 import type { INodeProperties } from 'n8n-workflow';
 
 import { blockGetDescription } from './get';
@@ -72,6 +73,7 @@ export const blockDescription: INodeProperties[] = [
 						method: 'PUT',
 						url: '/blocks/move',
 					},
+					send: { preSend: [createBlockMove('pageId')] },
 				},
 			},
 			{

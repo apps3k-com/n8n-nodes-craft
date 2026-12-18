@@ -3,6 +3,7 @@
  * Operations: Search Across Daily Notes
  */
 import type { INodeProperties } from 'n8n-workflow';
+import { fetchBlocksOption } from '../../../shared/searchOptions';
 
 const showOnlyForSearch = { resource: ['search'] };
 
@@ -19,8 +20,7 @@ export const searchDescription: INodeProperties[] = [
 				name: 'Search Across Daily Notes',
 				value: 'searchAcrossNotes',
 				action: 'Search across multiple daily notes',
-				description:
-					'Search content across multiple daily notes using relevance-based ranking',
+				description: 'Search content across multiple daily notes using relevance-based ranking',
 				routing: {
 					request: {
 						method: 'GET',
@@ -39,7 +39,11 @@ export const searchDescription: INodeProperties[] = [
 		type: 'options',
 		options: [
 			{ name: 'Plain Text', value: 'plain', description: 'Search using plain text terms' },
-			{ name: 'Regular Expression', value: 'regex', description: 'Search using RE2-compatible regex patterns' },
+			{
+				name: 'Regular Expression',
+				value: 'regex',
+				description: 'Search using RE2-compatible regex patterns',
+			},
 		],
 		default: 'plain',
 		displayOptions: {
@@ -170,20 +174,6 @@ export const searchDescription: INodeProperties[] = [
 				operation: ['searchAcrossNotes'],
 			},
 		},
-		options: [
-			{
-				displayName: 'Fetch Metadata',
-				name: 'fetchMetadata',
-				type: 'boolean',
-				default: false,
-				description: 'Whether to include lastModifiedAt and createdAt in search results',
-				routing: {
-					send: {
-						type: 'query',
-						property: 'fetchMetadata',
-					},
-				},
-			},
-		],
+		options: [fetchBlocksOption],
 	},
 ];

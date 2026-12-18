@@ -3,6 +3,7 @@
  * GET /blocks/search - Search content within a specific daily note
  */
 import type { INodeProperties } from 'n8n-workflow';
+import { fetchBlocksOption } from '../../../shared/searchOptions';
 
 const showOnlyForBlockSearch = { operation: ['searchInDocument'], resource: ['block'] };
 
@@ -52,6 +53,7 @@ export const blockSearchDescription: INodeProperties[] = [
 		default: {},
 		displayOptions: { show: showOnlyForBlockSearch },
 		options: [
+			fetchBlocksOption,
 			{
 				displayName: 'Case Sensitive',
 				name: 'caseSensitive',

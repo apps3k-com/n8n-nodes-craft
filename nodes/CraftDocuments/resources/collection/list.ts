@@ -1,10 +1,11 @@
 /**
  * COLLECTION LIST OPERATION
  * GET /collections - List all collections across documents
- * 
+ *
  * KEY DIFFERENCE: Uses documentIds filter instead of date range
  */
 import type { INodeProperties } from 'n8n-workflow';
+import { documentFilterMode } from '../../shared/documentFilter';
 import { createIdListPreSend } from '../../../shared/idList';
 
 const showOnlyForCollectionList = { operation: ['list'], resource: ['collection'] };
@@ -25,7 +26,8 @@ export const collectionListDescription: INodeProperties[] = [
 		type: 'string',
 		default: '',
 		placeholder: 'doc-123, doc-456 or ["doc-123", "doc-456"]',
-		description: 'Document IDs to filter collections. Provide as comma-separated values or JSON array.',
+		description:
+			'Document IDs to filter collections. Provide as comma-separated values or JSON array.',
 		displayOptions: {
 			show: {
 				...showOnlyForCollectionList,
@@ -34,28 +36,5 @@ export const collectionListDescription: INodeProperties[] = [
 		},
 		routing: { send: { preSend: [createIdListPreSend('documentIds')] } },
 	},
-	{
-		displayName: 'Filter Mode',
-		name: 'documentFilterMode',
-		type: 'options',
-		options: [
-			{ name: 'Include', value: 'include', description: 'Only include collections from specified documents' },
-			{ name: 'Exclude', value: 'exclude', description: 'Exclude collections from specified documents' },
-		],
-		default: 'include',
-		description: 'Whether to include or exclude the specified documents',
-		displayOptions: {
-			show: {
-				...showOnlyForCollectionList,
-				filterByDocuments: [true],
-			},
-		},
-		routing: {
-			send: {
-				type: 'query',
-				property: 'documentFilterMode',
-				value: '={{ $value || undefined }}',
-			},
-		},
-	},
+	documentFilterMode(showOnlyForCollectionList),
 ];

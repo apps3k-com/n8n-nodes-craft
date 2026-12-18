@@ -1,92 +1,9 @@
-/**
- * BLOCK INSERT OPERATION
- * POST /blocks - Insert content into a document
- *
- * KEY DIFFERENCE: Uses 'pageId' in position instead of 'date'
- *
- * SIMPLE APPROACH: Send markdown as single text block, Craft API parses it automatically!
- * The API splits markdown into proper blocks (headers, code, paragraphs) server-side.
- */
-import type {
-	INodeProperties,
-	IExecuteSingleFunctions,
-	IHttpRequestOptions,
-	IDataObject,
-} from 'n8n-workflow';
+import type { INodeProperties } from 'n8n-workflow';
+import { createBlockInsert } from '../../../shared/blockPosition';
 
 const showOnlyForBlockInsert = { operation: ['insert'], resource: ['block'] };
 
-/**
- * Build position object from node parameters
- * Uses pageId instead of date for multi-document API
- */
-function buildPositionObject(context: IExecuteSingleFunctions): IDataObject {
-	const positionType = (context.getNodeParameter('positionType', 'end') as string) || 'end';
-	const rawTarget = context.getNodeParameter('targetPageId', '') as string | { value: string };
-	const targetPageId = typeof rawTarget === 'string' ? rawTarget : rawTarget.value;
-	const referenceBlockId = (context.getNodeParameter('referenceBlockId', '') as string) || '';
-
-	const position: IDataObject = {
-		position: positionType,
-		pageId: targetPageId,
-	};
-
-	// Add siblingId only for before/after positioning (API uses siblingId, not referenceBlockId)
-	if (['before', 'after'].includes(positionType) && referenceBlockId) {
-		position.siblingId = referenceBlockId;
-	}
-
-	return position;
-}
-
-/**
- * PreSend hook for block insert operation
- *
- * Builds the request body for inserting markdown content.
- * Craft API parses markdown into proper blocks server-side.
- * Uses pageId instead of date for multi-document API.
- */
-export async function blockInsertPreSend(
-	this: IExecuteSingleFunctions,
-	requestOptions: IHttpRequestOptions,
-): Promise<IHttpRequestOptions> {
-	const position = buildPositionObject(this);
-
-	// Get markdown content with proper type coercion
-	const rawValue = this.getNodeParameter('markdownContent', '') as string | unknown;
-	const markdownContent = typeof rawValue === 'string' ? rawValue : String(rawValue ?? '');
-
-	// Build request body - n8n handles JSON serialization automatically
-	const requestBody: IDataObject = {
-		blocks: [
-			{
-				type: 'text',
-				markdown: markdownContent,
-			},
-		],
-		position: {
-			position: String(position.position || 'end'),
-			pageId: String(position.pageId || ''),
-		},
-	};
-
-	// Add siblingId only for before/after positioning
-	if (position.siblingId) {
-		(requestBody.position as IDataObject).siblingId = String(position.siblingId);
-	}
-
-	// v2 uses the documented mutually exclusive page/sibling position forms.
-	if (this.getNode().typeVersion >= 2) {
-		if (['before', 'after'].includes(String(position.position))) {
-			if (!position.siblingId) throw new Error('Choose a reference block for Before or After.');
-			requestBody.position = { position: position.position, siblingId: position.siblingId };
-		} else if (!position.pageId) {
-			throw new Error('Choose a target document before inserting content.');
-		}
-	}
-	requestOptions.body = requestBody;
-	return requestOptions;
-}
+export const blockInsertPreSend = createBlockInsert('pageId');
 
 export const blockInsertDescription: INodeProperties[] = [
 	// Target Document/Page ID - REQUIRED
@@ -101,7 +18,7 @@ export const blockInsertDescription: INodeProperties[] = [
 		required: true,
 		description:
 			'Select a document to insert into. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
-		displayOptions: { show: showOnlyForBlockInsert },
+		displayOptions: { show: { ...showOnlyForBlockInsert, positionType: ['start', 'end'] } },
 	},
 
 	// Markdown Content - main input field
@@ -142,6 +59,7 @@ export const blockInsertDescription: INodeProperties[] = [
 	{
 		displayName: 'Reference Block ID',
 		name: 'referenceBlockId',
+		required: true,
 		type: 'string',
 		default: '',
 		placeholder: 'Block UUID',

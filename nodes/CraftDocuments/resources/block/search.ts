@@ -5,6 +5,7 @@
  * KEY DIFFERENCE: Uses 'documentId' parameter instead of 'date'
  */
 import type { INodeProperties, IExecuteSingleFunctions, IHttpRequestOptions } from 'n8n-workflow';
+import { fetchBlocksOption } from '../../../shared/searchOptions';
 
 const showOnlyForBlockSearch = { operation: ['searchInDocument'], resource: ['block'] };
 
@@ -57,6 +58,7 @@ export const blockSearchDescription: INodeProperties[] = [
 		default: {},
 		displayOptions: { show: showOnlyForBlockSearch },
 		options: [
+			fetchBlocksOption,
 			{
 				displayName: 'Case Sensitive',
 				name: 'caseSensitive',
