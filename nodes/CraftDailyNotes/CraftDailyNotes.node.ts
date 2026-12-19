@@ -8,6 +8,8 @@ import { NodeConnectionTypes } from 'n8n-workflow';
 
 // Resource descriptions
 import { blockDescription } from './resources/block';
+import { paragraphSearch } from '../shared/paragraph';
+import { withParagraphEditor } from '../shared/paragraphUi';
 import { taskDescription } from './resources/task';
 import { collectionDescription } from './resources/collection';
 import { searchDescription } from './resources/search';
@@ -99,7 +101,7 @@ export class CraftDailyNotes implements INodeType {
 			},
 
 			// Spread all resource descriptions
-			...blockDescription,
+			...withParagraphEditor(blockDescription, 'craftDailyNotesApi'),
 			...taskDescription,
 			...collectionDescription,
 			...searchDescription,
@@ -110,6 +112,7 @@ export class CraftDailyNotes implements INodeType {
 	// Methods for dynamic dropdowns
 	methods = {
 		listSearch: {
+			searchParagraphs: paragraphSearch('craftDailyNotesApi'),
 			searchCollectionItems: collectionMethods.searchCollectionItems,
 			searchCollectionViews: viewMethods.searchCollectionViews,
 			searchCollections,

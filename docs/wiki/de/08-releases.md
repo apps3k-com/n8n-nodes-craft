@@ -4,11 +4,12 @@ Unter **Settings → Community nodes** siehst du die installierte Paketversion. 
 
 ## Noch nicht veröffentlicht
 
-Die folgenden Aktionen für Node-Version 2 sind in Paket 2.5.0 noch nicht enthalten. Bestehende Workflows kannst du weiterverwenden. Alle [drei neuen Vorlagen](07-development.md) starten mit **Write Changes** aus.
+Die folgenden Aktionen für Node-Version 2 sind in Paket 2.5.0 noch nicht enthalten. Bestehende Workflows kannst du weiterverwenden. Alle [vier neuen Vorlagen](07-development.md) starten mit **Write Changes** aus.
 
 - [Ein Projekt anlegen](02-connections.md) mit Text und bis zu 20 Aufgaben. Prüfe Titel, Ziel und Termine vor dem Speichern.
 - [Ein Dokument aus dem Papierkorb holen](02-connections.md) und das Ziel selbst wählen. Die Ordnerauswahl lässt den reservierten Bereich für Tagesnotizen aus.
 - [Mehrere Tabellenzeilen abgleichen](04-collections.md) mit Dezimalkomma oder Dezimalpunkt. Die Vorschau zeigt für jede Zeile, was sich ändert. Standardmäßig kannst du bis zu zehn Änderungen pro Lauf speichern.
+- [Einen Absatz bearbeiten](05-blocks-files.md). Wähle in einem Dokument oder einer Tagesnotiz den Absatz nach Text und Position aus. Die Vorschau zeigt beide Textfassungen.
 
 ## 2.5.0 · 18. Dezember 2026
 

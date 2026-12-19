@@ -2,6 +2,20 @@
 
 Ein Block ist zum Beispiel ein Absatz, eine Überschrift oder ein Anhang. Mit **Block → Get** liest du den Inhalt eines Dokuments oder einer Tagesnotiz und findest die Kennungen der einzelnen Blöcke.
 
+## Einen Absatz anhand des Textes ändern · Noch nicht veröffentlicht
+
+Mit **Block → Edit Paragraph** in Node-Version 2 wählst du einen Absatz direkt aus dem Text aus. Du brauchst keine Kennung. Nutze zuerst ein eigenes Testdokument oder eine vorhandene Tagesnotiz und füge dort eine einzelne Zeile wie „Treffen am Freitag.“ als normalen Text ein.
+
+1. Verbinde **Manual Trigger** mit dem Craft-Schritt und wähle **Block → Edit Paragraph**.
+2. Wähle in **Craft Documents** unter **Document** das freigegebene Dokument. Du kannst nach dem Titel suchen oder einen Craft-Dokumentlink einfügen. Bei **Craft Daily Notes** gibst du unter **Daily Note Date** den Tag ein, zum Beispiel `today` oder ein Datum im Format `YYYY-MM-DD`.
+3. Suche unter **Paragraph** nach „Freitag“. Vor dem Text steht die Position im Dokument. Dabei zählen auch Überschriften und andere Blöcke mit. Prüfe bei gleichem Wortlaut, an welcher Stelle der gewünschte Absatz steht.
+4. Trage unter **New Text** die ganze neue Zeile „Treffen am Samstag.“ ein. Lass **Write Changes** aus und klicke **Execute step**. Vergleiche `original`, `replacement` und `position`. In Craft steht weiterhin Freitag.
+5. Schalte **Write Changes** ein und starte erneut. Öffne das Dokument und prüfe die Zeile. Nach der Kontrolle in Craft meldet die Node `written` als `true`. Steht der neue Text bereits dort, bleibt `written` auf `false`.
+
+Die Liste zeigt einfache Textabsätze auf der obersten Ebene mit bekanntem Änderungszeitpunkt. Aufgaben, Listen, Überschriften, formatierte Zeilen und Inhalte von Unterseiten bleiben außen vor. Nutze eine einzelne Zeile ohne Markdown und ohne Leerzeichen am Rand.
+
+Wenn du den Absatz oder den Tag wechselst, wähle **Paragraph** erneut aus. Das gilt auch, wenn jemand den Text inzwischen bearbeitet hat. Vermeide gleichzeitige Änderungen während des Speicherns. [Zur Vorlage](07-development.md) · [Hilfe bei fehlender Auswahl](06-troubleshooting.md)
+
 ## Text einfügen
 
 1. Wähle **Block → Insert** und gib unter **Markdown Content** etwa „Nächster Termin am Freitag“ ein. Einfacher Text reicht.

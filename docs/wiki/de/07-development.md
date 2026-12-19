@@ -17,7 +17,7 @@ Die Vorlagen starten von Hand. Sie enthalten keine Zugangsdaten und schreiben mi
 3. Wähle die Datei. Öffne jeden Craft-Schritt und wähle deine Verbindung. Ergänze die Angaben aus der Tabelle.
 4. Klicke auf **Execute workflow** und prüfe die Ausgabe des letzten Schritts. Fehlt eine Aktion, prüfe [Paket und Version](08-releases.md).
 
-## Drei neue Vorschauen · Noch nicht veröffentlicht
+## Vier neue Vorschauen · Noch nicht veröffentlicht
 
 Die folgenden Dateien brauchen eine Entwicklungsversion mit den neuen Aktionen. In 2.5.0 fehlen sie noch. Importiere die Datei wie oben beschrieben und wähle eine **Craft Documents**-Verbindung für **All Documents (Space)**. Lass **Write Changes** beim ersten Lauf aus.
 
@@ -26,8 +26,9 @@ Die folgenden Dateien brauchen eine Entwicklungsversion mit den neuen Aktionen. 
 | <a href="../../examples/craft-project-preview.json" download>Ein Gartenprojekt planen</a> | Gib dem Projekt einen freien Titel. Passe den Einführungstext und die beiden Aufgaben an. | `taskCount` ist 2. Die Aufgaben sind für heute und morgen geplant. |
 | <a href="../../examples/craft-restore-preview.json" download>Wiederherstellung prüfen</a> | Verschiebe ein eigenes leeres Testdokument in Craft in den Papierkorb. Wähle es unter **Document in Trash** aus. | Du siehst den Titel und das Ziel **Unsorted**. Das Dokument liegt weiterhin im Papierkorb. |
 | <a href="../../examples/craft-sync-preview.json" download>Zwei Tabellenzeilen vergleichen</a> | Wähle eine leere Testtabelle mit Titelspalte **Plant** und Zahlenspalte **Count**. Bei anderen Spaltennamen passe die erste Zeile unter **Rows** an. | Für **Mint** und **Sage** siehst du zwei Vorschläge. Der Wert `written` ist `false`. |
+| <a href="../../examples/craft-paragraph-preview.json" download>Absatz bearbeiten</a> | Schreibe „Meet on Friday.“ als normalen Absatz in ein Testdokument. Wähle das Dokument und den Absatz aus. | Du siehst „Meet on Friday.“ und den Vorschlag „Meet on Saturday.“ in der Ausgabe. |
 
-Vor dem Speichern findest du die einzelnen Schritte unter [Projekte und Papierkorb](02-connections.md) und [Tabellen abgleichen](04-collections.md).
+Vor dem Speichern findest du die einzelnen Schritte unter [Projekte und Papierkorb](02-connections.md), [Tabellen abgleichen](04-collections.md) und [Absätze bearbeiten](05-blocks-files.md).
 
 ## Den Aufgaben-Posteingang prüfen
 

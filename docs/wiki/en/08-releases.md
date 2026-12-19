@@ -4,11 +4,12 @@ Check the installed package version under **Settings → Community nodes**. Comp
 
 ## Unreleased
 
-These actions for node version 2 are pending and unavailable in package 2.5.0. Existing workflows need no changes. All [three new examples](07-development.md) start with **Write Changes** off.
+These actions for node version 2 are pending and unavailable in package 2.5.0. Existing workflows need no changes. All [four new examples](07-development.md) start with **Write Changes** off.
 
 - [Start a project](02-connections.md) with text and up to 20 tasks. Check the title, destination and dates before saving.
 - [Bring back a document from Trash](02-connections.md) and choose where to put it. The folder picker skips the reserved Daily Notes location.
 - [Compare multiple rows](04-collections.md) with a decimal point or comma. Preview the changes for each row. The default limit lets you save up to ten changes per run.
+- [Edit a paragraph](05-blocks-files.md). Pick a paragraph by text and position in a document or daily note. The preview shows both versions of the text.
 
 ## 2.5.0 · December 18, 2026
 

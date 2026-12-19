@@ -17,7 +17,7 @@ These workflows start manually. They contain no credentials and make no changes 
 3. Select the file. Open each Craft step and select your connection. Fill in the remaining settings from the table.
 4. Click **Execute workflow** and review the last step's output. If an action is missing, [check the installed package and version](08-releases.md).
 
-## Three new previews · Unreleased
+## Four new previews · Unreleased
 
 These files require a development build with the new actions. They are unavailable in 2.5.0. Import the file as described above and select a **Craft Documents** connection for **All Documents (Space)**. Leave **Write Changes** off for your first run.
 
@@ -26,8 +26,9 @@ These files require a development build with the new actions. They are unavailab
 | <a href="../../examples/craft-project-preview.json" download>Plan a kitchen garden</a> | Choose an unused title. Edit the introduction and two tasks. | `taskCount` is 2. The tasks are scheduled for today and tomorrow. |
 | <a href="../../examples/craft-restore-preview.json" download>Preview a restore</a> | Move your own blank test document to Trash in Craft. Choose it under **Document in Trash**. | You see its title and **Unsorted** as the destination. The document is still in Trash. |
 | <a href="../../examples/craft-sync-preview.json" download>Compare two spreadsheet rows</a> | Choose an empty test collection with a title column **Plant** and a number column **Count**. Adjust the first line of **Rows** if your columns have different names. | You see two proposed additions for **Mint** and **Sage**. The `written` value is `false`. |
+| <a href="../../examples/craft-paragraph-preview.json" download>Edit a paragraph</a> | Write “Meet on Friday.” as a plain line in a test document. Choose the document and paragraph. | The output includes “Meet on Friday.” and the proposed “Meet on Saturday.” |
 
-Before saving, follow the steps for [projects and Trash](02-connections.md) and [comparing rows](04-collections.md).
+Before saving, follow the steps for [projects and Trash](02-connections.md), [comparing rows](04-collections.md) and [editing paragraphs](05-blocks-files.md).
 
 ## Check the task inbox
 

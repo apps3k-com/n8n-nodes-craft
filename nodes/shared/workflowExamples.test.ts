@@ -13,6 +13,7 @@ const examples = [
 	['craft-project-preview', ['document.createProject']],
 	['craft-restore-preview', ['document.restore']],
 	['craft-sync-preview', ['collection.syncItems']],
+	['craft-paragraph-preview', ['block.editParagraph']],
 ] as const;
 const nodes = {
 	'n8n-nodes-craft-apps3k.craftDocuments': new CraftDocuments(),
@@ -86,6 +87,15 @@ describe('importable workflow examples', () => {
 						writeSync: false,
 					});
 					expect(p.pastedRows).toBe('Plant\tCount\nMint\t2\nSage\t4');
+				}
+				if (step === 'block.editParagraph') {
+					expect(p).toMatchObject({
+						connectionScope: 'space',
+						paragraphDocument: { mode: 'list', value: '' },
+						paragraph: { mode: 'list', value: '' },
+						newText: 'Meet on Saturday.',
+						writeParagraph: false,
+					});
 				}
 				if (step === 'block.get') {
 					expect(p.blockId).toMatchObject({ mode: 'id', value: '={{ $json.id }}' });

@@ -2,6 +2,20 @@
 
 A paragraph, heading or attachment is a block. Use **Block → Get** to read the content of a document or daily note and find the individual block IDs.
 
+## Edit a paragraph by its text · Unreleased
+
+In node version 2, **Block → Edit Paragraph** lets you find a paragraph by its words without entering an ID. Use a test document or an existing daily note. Add a plain line such as “Meet on Friday.” in Craft.
+
+1. Connect **Manual Trigger** to the Craft node and choose **Block → Edit Paragraph**.
+2. In **Craft Documents**, pick a shared **Document** by title or paste a Craft document link in the search box. In **Craft Daily Notes**, enter **Daily Note Date**, for example `today` or a date in `YYYY-MM-DD` format.
+3. Search for “Friday” under **Paragraph**. The number before each line is its position on the page, counting headings and other blocks too. Check the position if two lines have the same text.
+4. Enter the complete new line “Meet on Saturday.” under **New Text**. Keep **Write Changes** off and click **Execute step**. Compare `original`, `replacement` and `position`. Craft still says Friday.
+5. Enable **Write Changes** and run the step again. Open the document and check the line. The node reports `written` as `true` after reading the change back. If the new text already matches, `written` stays `false`.
+
+The picker shows top-level plain paragraphs with a known last change time. Tasks, lists, headings, formatted lines and content inside subpages are excluded. Use a single line without Markdown or spaces at the start and end.
+
+Choose **Paragraph** again if you change documents or dates, or if someone has edited the text since you picked it. Avoid concurrent edits while saving. [Try the example](07-development.md) · [Help with missing choices](06-troubleshooting.md)
+
 ## Insert text
 
 1. Choose **Block → Insert** and enter “Next meeting on Friday” under **Markdown Content**. Plain text works.

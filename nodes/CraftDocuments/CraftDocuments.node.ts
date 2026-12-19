@@ -19,6 +19,8 @@ import { getTasks, searchTasks } from './loadOptions/getTasks';
 import { folderDescription } from './resources/folder';
 import { getFolders, searchFolders } from './loadOptions/getFolders';
 import { blockDescription } from './resources/block';
+import { paragraphSearch } from '../shared/paragraph';
+import { withParagraphEditor } from '../shared/paragraphUi';
 import { collectionDescription } from './resources/collection';
 import { searchDescription } from './resources/search';
 import { fileDescription } from './resources/file';
@@ -141,7 +143,7 @@ export class CraftDocuments implements INodeType {
 			...documentDescription,
 			...folderDescription,
 			...taskDescription,
-			...withDocumentLocators(blockDescription),
+			...withDocumentLocators(withParagraphEditor(blockDescription, 'craftDocumentsApi')),
 			...collectionDescription,
 			...searchDescription,
 			...withDocumentLocators(fileDescription),
@@ -151,6 +153,7 @@ export class CraftDocuments implements INodeType {
 	// Methods for dynamic dropdowns
 	methods = {
 		listSearch: {
+			searchParagraphs: paragraphSearch('craftDocumentsApi'),
 			searchCollectionItems: collectionMethods.searchCollectionItems,
 			searchCollectionViews: viewMethods.searchCollectionViews,
 			searchCollections,

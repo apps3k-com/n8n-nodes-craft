@@ -48,6 +48,7 @@ These actions are in development. Package 2.5.0 does not include them. Start wit
 | Start a project with an introduction or up to 20 tasks | **Craft Documents → Document → Create Project** with **All Documents (Space)** | Choose an unused title and check the destination and dates. |
 | Bring back a deleted document | **Craft Documents → Document → Restore From Trash** with **All Documents (Space)** | Search by title and check the last change and destination. |
 | Compare spreadsheet rows with Craft | **Collection → Sync Items** in either node | Use **Show Column Names**, then paste headings and rows. Review the counts and each changed cell. |
+| Correct a plain paragraph by its words | **Block → Edit Paragraph** in either node | Pick a document or existing daily note. Compare the original with the new line and check the position. |
 
 The initial write limit for **Sync Items** is 10 changes per run. You can compare up to 50 rows at once. Empty cells preserve existing values. A second run with identical data skips the write. Writes can complete in stages. After an interruption check Craft before running the step again. Saved workflows keep their existing controls.
 

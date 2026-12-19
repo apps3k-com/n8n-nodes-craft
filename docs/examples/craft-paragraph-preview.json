@@ -1,0 +1,56 @@
+{
+	"name": "Craft · Preview a paragraph edit",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "cca11db9-67da-4c97-9d46-dd529f6064bb",
+			"name": "Start",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"connectionScope": "space",
+				"resource": "block",
+				"operation": "editParagraph",
+				"paragraphDocument": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"paragraph": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"newText": "Meet on Saturday.",
+				"writeParagraph": false
+			},
+			"id": "a5827562-3756-4b2f-8188-dbcbf5782b8e",
+			"name": "Edit Paragraph",
+			"type": "n8n-nodes-craft-apps3k.craftDocuments",
+			"typeVersion": 2,
+			"position": [330, 0],
+			"notes": "Choose a test document, then find the plain line Meet on Friday.\nWähle ein Testdokument und dann den einfachen Absatz Meet on Friday.",
+			"notesInFlow": true
+		}
+	],
+	"connections": {
+		"Start": {
+			"main": [
+				[
+					{
+						"node": "Edit Paragraph",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"active": false,
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

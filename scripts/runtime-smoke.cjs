@@ -17,6 +17,21 @@ const assert = require('node:assert/strict');
 	const requests = [];
 	let restored = false;
 	const syncRows = [{ id: 'mint', title: 'Mint', properties: { count: 1 } }];
+	const revision = '2026-03-01T10:12:34.500Z';
+	const paragraphs = {
+		'resolved-id': {
+			id: 'text-a',
+			type: 'text',
+			markdown: 'First line',
+			metadata: { lastModifiedAt: revision },
+		},
+		'note-id': {
+			id: 'text-b',
+			type: 'text',
+			markdown: 'Second line',
+			metadata: { lastModifiedAt: revision },
+		},
+	};
 	const server = createServer(async (req, res) => {
 		let raw = '';
 		for await (const chunk of req) raw += chunk;
@@ -45,6 +60,30 @@ const assert = require('node:assert/strict');
 			return;
 		}
 		if (
+			url.pathname === '/blocks' &&
+			req.method === 'GET' &&
+			query.fetchMetadata === 'true' &&
+			query.maxDepth === '1' &&
+			(query.id === 'resolved-id' || query.date === 'tomorrow')
+		) {
+			const id = query.id || 'note-id';
+			res.end(JSON.stringify({ id, type: 'page', content: [paragraphs[id]] }));
+		} else if (
+			url.pathname === '/blocks' &&
+			req.method === 'PUT' &&
+			body.blocks?.[0]?.id?.startsWith('text-')
+		) {
+			const update = body.blocks[0];
+			const row = Object.values(paragraphs).find((p) => p.id === update.id);
+			if (!row) {
+				res.statusCode = 404;
+				res.end('{}');
+				return;
+			}
+			row.markdown = update.markdown;
+			row.metadata.lastModifiedAt = '2026-03-01T11:00:00.000Z';
+			res.end(JSON.stringify({ items: [row] }));
+		} else if (
 			url.pathname === '/documents' &&
 			req.method === 'POST' &&
 			body.documents[0].title === 'Project'
@@ -618,6 +657,27 @@ const assert = require('node:assert/strict');
 			},
 		],
 	);
+	for (const [id, p] of Object.entries(paragraphs)) {
+		const note = id === 'note-id';
+		const node = note ? 'craftDailyNotes' : 'craftDocuments';
+		const target = {
+			operation: 'editParagraph',
+			resource: 'block',
+			...(note
+				? { paragraphDate: 'tomorrow' }
+				: { connectionScope: 'space', paragraphDocument: { ...locator(id), mode: 'list' } }),
+			paragraph: { ...locator(JSON.stringify([id, p.id, revision])), mode: 'list' },
+			newText: note ? 'New note line' : 'New document line',
+		};
+		for (const action of ['preview', 'save', 'repeat']) {
+			scenarios.push([
+				`Paragraph ${node} ${action}`,
+				2,
+				{ ...target, writeParagraph: action !== 'preview' },
+				node,
+			]);
+		}
+	}
 	const nodes = [
 		{
 			id: 'start',
@@ -831,12 +891,35 @@ const assert = require('node:assert/strict');
 			{ location: 'trash', fetchMetadata: 'true' },
 			{ location: 'trash' },
 			{ location: 'unsorted' },
+			{},
+			{ location: 'trash' },
+			{},
+			{ location: 'trash' },
+			{},
+			{ location: 'trash' },
 		]);
 		assert.deepEqual(
 			gets('/blocks')
+				.slice(0, -8)
 				.slice(-2)
 				.map((q) => q.id),
 			['resolved-id', 'resolved-id'],
+		);
+		assert.deepEqual(gets('/blocks').slice(-8), [
+			...Array(4).fill({ id: 'resolved-id', maxDepth: '1', fetchMetadata: 'true' }),
+			...Array(4).fill({ date: 'tomorrow', maxDepth: '1', fetchMetadata: 'true' }),
+		]);
+		assert.deepEqual(
+			requests
+				.filter(
+					(r) =>
+						r.path === '/blocks' && r.method === 'PUT' && r.body.blocks[0].id.startsWith('text-'),
+				)
+				.map((r) => r.body),
+			[
+				{ blocks: [{ id: 'text-a', markdown: 'New document line' }] },
+				{ blocks: [{ id: 'text-b', markdown: 'New note line' }] },
+			],
 		);
 		const repeat = {
 			type: 'fixed',

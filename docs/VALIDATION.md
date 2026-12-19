@@ -29,7 +29,9 @@ Tests cover Space-only project creation and restoration, duplicate titles, stale
 
 Both nodes use the same collection comparison logic. Tests cover tab-separated cells, decimal commas and points, supported columns, an incoming list, duplicate keys, change limits and partial responses. The isolated router exercised both node types using the same Space test connection. It verified mixed creates and updates, an unchanged row, a repeat run and removal of the test rows. An isolated CLI workflow used Edit Fields, Split Out and Aggregate to pass a single list with a decimal comma and a numeric zero. A dedicated Daily Notes connection and simultaneous writers were outside the live check.
 
-All six manual examples were imported, exported and run using the packaged nodes in an isolated n8n 3.6.4 instance. Test selections were supplied after import. Only read requests were forwarded to the Craft test space. These checks do not change the installed package in any existing n8n instance.
+Paragraph tests cover both node types, connection-specific queries, unsupported formatting, stale selections, pagination and post-write checks. An isolated n8n router created two identical lines in a test document and in an existing daily note through the same Craft Space connection. Only the chosen line changed, a second run skipped the write and a different replacement using the previous selection was blocked. The tests removed the temporary lines and verified the original content and order. The introduction of a new project appeared before both tasks in the order entered.
+
+All seven manual examples were imported, exported and run using the packaged nodes in an isolated n8n 3.6.4 instance. Test selections were supplied after import. Only read requests were forwarded to the Craft test space. These checks do not change the installed package in any existing n8n instance.
 
 ## Version 2.5.0 checks
 
