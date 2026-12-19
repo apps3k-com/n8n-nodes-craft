@@ -2,10 +2,9 @@
 import { describe, it, expect } from 'vitest';
 import { NodeHelpers } from 'n8n-workflow';
 import type {
-	IDataObject,
 	IExecuteSingleFunctions,
 	IHttpRequestOptions,
-	INode,
+	INodeParameters,
 	INodePropertyOptions,
 } from 'n8n-workflow';
 import { CraftDocuments } from '../CraftDocuments/CraftDocuments.node';
@@ -37,11 +36,11 @@ for (const [kind, node] of [
 ] as const) {
 	function setup(
 		operation: string,
-		values: IDataObject = {},
+		values: INodeParameters = {},
 		data: unknown = listing,
 		version = 2,
 	) {
-		const parameters: IDataObject = {
+		const parameters: INodeParameters = {
 			connectionScope: 'space',
 			resource: 'collection',
 			operation,
@@ -51,12 +50,7 @@ for (const [kind, node] of [
 			...values,
 		};
 		const props = node.description.properties.filter((p) =>
-			NodeHelpers.displayParameter(
-				parameters,
-				p,
-				{ parameters, typeVersion: version } as INode,
-				node.description,
-			),
+			NodeHelpers.displayParameter(parameters, p, { typeVersion: version }, node.description),
 		);
 		const options = props.find((p) => p.name === 'operation')?.options as INodePropertyOptions[];
 		const action = options?.find((o) => o.value === operation);

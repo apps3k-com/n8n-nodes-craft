@@ -84,13 +84,27 @@ describe('createCollectionPreSend', () => {
 		});
 		const missing = preSendContext('collection-1');
 		missing.getNode.mockReturnValue({ typeVersion: 2 });
-		missing.getNodeParameter.mockImplementation((name: string) => name === 'itemSelectionMode' ? 'selectItem' : name === 'collectionId' ? 'collection-1' : name === 'relations' ? {} : name === 'columns' ? { value: {} } : '');
-		await expect(preSend.call(missing as never, {} as never)).rejects.toThrow(/Select a collection item/);
+		missing.getNodeParameter.mockImplementation((name: string) =>
+			name === 'itemSelectionMode'
+				? 'selectItem'
+				: name === 'collectionId'
+					? 'collection-1'
+					: name === 'relations'
+						? {}
+						: name === 'columns'
+							? { value: {} }
+							: '',
+		);
+		await expect(preSend.call(missing as never, {} as never)).rejects.toThrow(
+			/Select a collection item/,
+		);
 	});
 
 	it('encodes relation target IDs and labels items from the target schema content field', async () => {
-		const ctx = preSendContext('source');
-		ctx.getCurrentNodeParameter = vi.fn().mockReturnValue('related');
+		const ctx = {
+			...preSendContext('source'),
+			getCurrentNodeParameter: vi.fn().mockReturnValue('related'),
+		};
 		ctx.request
 			.mockResolvedValueOnce({
 				name: 'Source',

@@ -6,7 +6,7 @@ import type {
 	IExecuteSingleFunctions,
 	IHttpRequestOptions,
 	ILoadOptionsFunctions,
-	INode,
+	INodeParameters,
 	INodePropertyOptions,
 } from 'n8n-workflow';
 import { CraftDocuments } from '../../CraftDocuments.node';
@@ -19,12 +19,12 @@ const folder = { id: 'work', name: 'Work', folders: [{ id: 'home', name: 'Home' 
 const list = (...items: IDataObject[]) => ({ items });
 function setup(
 	operation: string,
-	overrides: IDataObject = {},
+	overrides: INodeParameters = {},
 	responses: unknown[] = [],
 	batch = 1,
 	version = 2,
 ) {
-	const params: IDataObject = {
+	const params: INodeParameters = {
 		resource: 'document',
 		connectionScope: 'space',
 		operation,
@@ -32,12 +32,7 @@ function setup(
 		...overrides,
 	};
 	const fields = node.description.properties.filter((p) =>
-		NodeHelpers.displayParameter(
-			params,
-			p,
-			{ parameters: params, typeVersion: version } as INode,
-			node.description,
-		),
+		NodeHelpers.displayParameter(params, p, { typeVersion: version }, node.description),
 	);
 	const op = (fields.find((p) => p.name === 'operation')?.options as INodePropertyOptions[])?.find(
 		(o) => o.value === operation,
@@ -116,7 +111,7 @@ describe('Restore from Trash', () => {
 		const { search } = setup('restore', {}, [list(...rows), list(...rows), list(...rows)]);
 		const first = await search();
 		expect(first.results).toHaveLength(100);
-		expect((await search('', first.paginationToken)).results).toHaveLength(2);
+		expect((await search('', String(first.paginationToken))).results).toHaveLength(2);
 		expect((await search('gone-100')).results).toHaveLength(1);
 		await expect(search('', '-1')).rejects.toThrow(/page|search/i);
 	});
@@ -380,11 +375,14 @@ describe('Create Project', () => {
 		[{ projectTasks: { task: new Array(21).fill({ text: 'Test' }) } }, /20/],
 		[{ destinationType: 'templates' }, /folder|unsorted/i],
 		[{ projectTasks: { task: 'x' } }, /task/i],
-	] as const)('rejects invalid input before writing (%#)', async (fields, reason) => {
-		const { run, calls } = setup('createProject', { ...project, writeProject: true, ...fields });
-		await expect(run(list())).rejects.toThrow(reason);
-		expect(calls).toEqual([]);
-	});
+	] satisfies Array<[INodeParameters, RegExp]>)(
+		'rejects invalid input before writing (%#)',
+		async (fields, reason) => {
+			const { run, calls } = setup('createProject', { ...project, writeProject: true, ...fields });
+			await expect(run(list())).rejects.toThrow(reason);
+			expect(calls).toEqual([]);
+		},
+	);
 	it('blocks multiple inputs before any writes', async () => {
 		const { run, calls } = setup('createProject', { ...project, writeProject: true }, [], 2);
 		await expect(run(list())).rejects.toThrow(/one document/i);

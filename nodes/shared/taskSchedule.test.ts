@@ -1,7 +1,7 @@
 /* eslint-disable @n8n/community-nodes/no-restricted-imports -- tests only */
 import { describe, expect, it } from 'vitest';
 import { NodeHelpers } from 'n8n-workflow';
-import type { IDataObject, IExecuteSingleFunctions, INode, INodeProperties } from 'n8n-workflow';
+import type { IDataObject, IExecuteSingleFunctions, INodeProperties } from 'n8n-workflow';
 import { taskAddPreSend, taskUpdatePreSend } from '../CraftDocuments/resources/task/organization';
 import { CraftDocuments } from '../CraftDocuments/CraftDocuments.node';
 import { CraftDailyNotes } from '../CraftDailyNotes/CraftDailyNotes.node';
@@ -207,14 +207,7 @@ describe('n8n schedule controls', () => {
 							...values,
 						};
 						return fields
-							.filter((p) =>
-								NodeHelpers.displayParameter(
-									parameters,
-									p,
-									{ typeVersion: v, parameters } as INode,
-									desc,
-								),
-							)
+							.filter((p) => NodeHelpers.displayParameter(parameters, p, { typeVersion: v }, desc))
 							.map((p) => p.name);
 					};
 					expect(controls({})).toContain('repeatMode');

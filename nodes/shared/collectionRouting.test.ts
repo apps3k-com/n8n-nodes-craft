@@ -10,7 +10,7 @@ describe.each([
 	it('encodes both legacy string and v2 locator collection IDs in every item operation URL', () => {
 		const operation = properties.find((property) => property.name === 'operation');
 		const urls = operation?.options?.flatMap((option) => {
-			const request = option.routing?.request;
+			const request = 'routing' in option ? option.routing?.request : undefined;
 			return request?.url?.includes('/collections/') ? [request.url] : [];
 		});
 		expect(urls).toHaveLength(5);

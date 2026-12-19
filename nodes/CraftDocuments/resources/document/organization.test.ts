@@ -24,7 +24,10 @@ describe('Craft Space document organization', () => {
 				property.displayOptions?.show?.connectionScope?.[0] === 'space',
 		);
 		const routes = Object.fromEntries(
-			(v2?.options ?? []).map((option) => [option.value, option.routing?.request]),
+			(v2?.options ?? []).map((option) => {
+				if (!('value' in option)) throw new Error('Expected a document operation');
+				return [option.value, option.routing?.request];
+			}),
 		);
 		expect(routes).toEqual({
 			create: { method: 'POST', url: '/documents' },
@@ -45,7 +48,11 @@ describe('Craft Space document organization', () => {
 		const v1 = documentDescription.find(
 			(property) => property.name === 'operation' && property.options?.length === 1,
 		);
-		expect(v1?.options?.[0].routing?.request).toEqual({ method: 'GET', url: '/documents' });
+		const list = v1?.options?.[0];
+		expect(list && 'routing' in list && list.routing?.request).toEqual({
+			method: 'GET',
+			url: '/documents',
+		});
 	});
 
 	it('builds a create body from a title and locator folder ID', async () => {

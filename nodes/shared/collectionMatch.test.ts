@@ -5,7 +5,6 @@ import type {
 	IDataObject,
 	IExecuteSingleFunctions,
 	IHttpRequestOptions,
-	INode,
 	INodePropertyOptions,
 } from 'n8n-workflow';
 import { CraftDocuments } from '../CraftDocuments/CraftDocuments.node';
@@ -27,7 +26,7 @@ const row = {
 };
 const data = { label: 'Lantern', code: 'AB', quantity: 2 };
 function setup(
-	node = new CraftDocuments(),
+	node: CraftDocuments | CraftDailyNotes = new CraftDocuments(),
 	params: IDataObject = {},
 	batch = 1,
 	itemSchema: unknown = schema,
@@ -40,12 +39,7 @@ function setup(
 		...params,
 	};
 	const props = node.description.properties.filter((p) =>
-		NodeHelpers.displayParameter(
-			input,
-			p,
-			{ parameters: input, typeVersion: 2 } as INode,
-			node.description,
-		),
+		NodeHelpers.displayParameter(input, p, { typeVersion: 2 }, node.description),
 	);
 	const action = (
 		props.find((p) => p.name === 'operation')?.options as INodePropertyOptions[]
@@ -76,7 +70,7 @@ function setup(
 		props,
 		calls,
 		ctx,
-		async run(rows: unknown, extra: IDataObject = {}) {
+		async run(rows: IDataObject['items'], extra: IDataObject = {}) {
 			const receive = action?.routing?.output?.postReceive?.[0];
 			if (typeof receive !== 'function') throw new Error('Missing upsert action');
 			return (
@@ -106,12 +100,7 @@ for (const [kind, node] of [
 			const old = node.description.properties.find(
 				(f) =>
 					f.name === 'operation' &&
-					NodeHelpers.displayParameter(
-						p,
-						f,
-						{ parameters: p, typeVersion: 1 } as INode,
-						node.description,
-					),
+					NodeHelpers.displayParameter(p, f, { typeVersion: 1 }, node.description),
 			);
 			expect(old?.options?.some((x) => 'value' in x && x.value === 'upsertItem')).toBe(false);
 		});

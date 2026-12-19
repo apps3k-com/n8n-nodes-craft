@@ -1,7 +1,7 @@
 /* eslint-disable @n8n/community-nodes/no-restricted-imports -- vitest is a dev-only test dependency */
 import { describe, expect, it } from 'vitest';
 import { NodeHelpers, Workflow } from 'n8n-workflow';
-import type { INode } from 'n8n-workflow';
+import type { INode, INodeParameters } from 'n8n-workflow';
 import { CraftDocuments } from '../CraftDocuments/CraftDocuments.node';
 import { CraftDailyNotes } from '../CraftDailyNotes/CraftDailyNotes.node';
 
@@ -10,9 +10,9 @@ const daily = new CraftDailyNotes();
 function visible(
 	nodeType: typeof documents | typeof daily,
 	version: number,
-	parameters: Record<string, unknown>,
+	parameters: INodeParameters,
 ) {
-	const node = { typeVersion: version, parameters } as INode;
+	const node = { typeVersion: version };
 	return nodeType.description.properties.filter((p) =>
 		NodeHelpers.displayParameter(parameters, p, node, nodeType.description),
 	);
@@ -62,7 +62,7 @@ describe('n8n actual parameter display engine', () => {
 	);
 	it('retains saved string IDs and v1 defaults with n8n parameter normalization', () => {
 		const parameters = { resource: 'block', operation: 'get', blockId: 'legacy-id' };
-		const node = { typeVersion: 1, parameters } as INode;
+		const node = { typeVersion: 1 };
 		const resolved = NodeHelpers.getNodeParameters(
 			documents.description.properties,
 			parameters,
@@ -93,7 +93,11 @@ describe('collection routing compatibility', () => {
 			nodes: [node],
 			connections: {},
 			active: false,
-			nodeTypes: { getByNameAndVersion: () => documents, getKnownTypes: () => ({}) },
+			nodeTypes: {
+				getByName: () => documents,
+				getByNameAndVersion: () => documents,
+				getKnownTypes: () => ({}),
+			},
 		});
 		const selector = documents.description.properties.find(
 			(p) => p.name === 'operation' && p.displayOptions?.show?.resource?.includes('collection'),

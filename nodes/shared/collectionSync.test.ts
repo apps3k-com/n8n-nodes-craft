@@ -5,7 +5,7 @@ import type {
 	IDataObject,
 	IExecuteSingleFunctions,
 	IHttpRequestOptions,
-	INode,
+	INodeParameters,
 	INodePropertyOptions,
 } from 'n8n-workflow';
 import { CraftDocuments } from '../CraftDocuments/CraftDocuments.node';
@@ -32,12 +32,12 @@ const source =
 	'Plant\tCount\tCode\tState\nMint\t2\t001\t\nRosemary\t0\t002\t\nSage\t4\t003\tPlanned';
 function testSync(
 	node = new CraftDocuments() as CraftDocuments | CraftDailyNotes,
-	options: IDataObject = {},
+	options: INodeParameters = {},
 	responses: unknown[] = [before],
 	input: IDataObject[] = [{}],
 	version = 2,
 ) {
-	const values: IDataObject = {
+	const values: INodeParameters = {
 		connectionScope: 'space',
 		resource: 'collection',
 		operation: 'syncItems',
@@ -47,12 +47,7 @@ function testSync(
 		...options,
 	};
 	const props = node.description.properties.filter((p) =>
-		NodeHelpers.displayParameter(
-			values,
-			p,
-			{ parameters: values, typeVersion: version } as INode,
-			node.description,
-		),
+		NodeHelpers.displayParameter(values, p, { typeVersion: version }, node.description),
 	);
 	const op = (props.find((p) => p.name === 'operation')?.options as INodePropertyOptions[])?.find(
 		(o) => o.value === 'syncItems',
