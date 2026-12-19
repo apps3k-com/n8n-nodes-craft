@@ -32,7 +32,7 @@ function requireLocatorId(context: IExecuteSingleFunctions, name: string, label:
 /**
  * Converts the selected document destination into Craft's documented destination object.
  */
-function getDestination(context: IExecuteSingleFunctions): IDataObject {
+export function getDestination(context: IExecuteSingleFunctions): IDataObject {
 	const destinationType = context.getNodeParameter('destinationType', 'unsorted') as string;
 	if (destinationType === 'folder') {
 		return { folderId: requireLocatorId(context, 'folderId', 'Destination folder') };

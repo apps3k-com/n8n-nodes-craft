@@ -39,6 +39,18 @@ In n8n, open **Settings → Community nodes → Install** and enter `n8n-nodes-c
 
 Use document or page IDs for documents. For daily notes, enter `today`, `tomorrow`, `yesterday` or a date in `YYYY-MM-DD` format.
 
+## Unreleased previews for node version 2
+
+These actions are in development. Package 2.5.0 does not include them. Start with **Manual Trigger**, select one connection and leave **Write Changes** off. Run **Execute step** to inspect the result. Enable the switch only when you want to save.
+
+| What you want to do | Choose | First check |
+| --- | --- | --- |
+| Start a project with an introduction or up to 20 tasks | **Craft Documents → Document → Create Project** with **All Documents (Space)** | Choose an unused title and check the destination and dates. |
+| Bring back a deleted document | **Craft Documents → Document → Restore From Trash** with **All Documents (Space)** | Search by title and check the last change and destination. |
+| Compare spreadsheet rows with Craft | **Collection → Sync Items** in either node | Use **Show Column Names**, then paste headings and rows. Review the counts and each changed cell. |
+
+The initial write limit for **Sync Items** is 10 changes per run. You can compare up to 50 rows at once. Empty cells preserve existing values. A second run with identical data skips the write. Writes can complete in stages. After an interruption check Craft before running the step again. Saved workflows keep their existing controls.
+
 ## New in 2.5.0 for node version 2
 
 - Paste a Craft app or editor link into a document picker, or use **Document → Find by Link** to pass the returned ID to another step. Public share links and links to individual blocks are unsupported.

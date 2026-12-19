@@ -2,6 +2,14 @@
 
 Unter **Settings → Community nodes** siehst du die installierte Paketversion. Vergleiche sie mit [dem Paket auf npm](https://www.npmjs.com/package/n8n-nodes-craft-apps3k). Eine neue Anleitung bedeutet nicht automatisch, dass die zugehörigen Felder schon in deinem n8n verfügbar sind.
 
+## Noch nicht veröffentlicht
+
+Die folgenden Aktionen für Node-Version 2 sind in Paket 2.5.0 noch nicht enthalten. Bestehende Workflows kannst du weiterverwenden. Alle [drei neuen Vorlagen](07-development.md) starten mit **Write Changes** aus.
+
+- [Ein Projekt anlegen](02-connections.md) mit Text und bis zu 20 Aufgaben. Prüfe Titel, Ziel und Termine vor dem Speichern.
+- [Ein Dokument aus dem Papierkorb holen](02-connections.md) und das Ziel selbst wählen. Die Ordnerauswahl lässt den reservierten Bereich für Tagesnotizen aus.
+- [Mehrere Tabellenzeilen abgleichen](04-collections.md) mit Dezimalkomma oder Dezimalpunkt. Die Vorschau zeigt für jede Zeile, was sich ändert. Standardmäßig kannst du bis zu zehn Änderungen pro Lauf speichern.
+
 ## 2.5.0 · 18. Dezember 2026
 
 Aktualisiere das Paket unter **Settings → Community nodes**. Füge zum Ausprobieren einen neuen Craft-Node hinzu. Bestehende Nodes der Version 1 behalten ihre bisherigen Felder.

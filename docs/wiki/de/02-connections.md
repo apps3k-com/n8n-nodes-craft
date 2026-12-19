@@ -43,3 +43,24 @@ Der Text am Ende der Adresse kann sich von der benötigten Kennung unterscheiden
 Wähle **Document → List** und schalte **Hide Trash** ein, wenn du nur vorhandene Dokumente weitergeben möchtest. Unter **Date Filters → Add Date Filter** schränkt **Created From** das Erstellungsdatum und **Last Modified From** die letzte Änderung ein. Die Felder mit **Through** setzen jeweils das Enddatum. Beide Grenztage zählen mit.
 
 Für die heutige Tagesnotiz wähle **Location → Daily Notes** und trage in **Daily Note From** und **Daily Note Through** jeweils `today` ein. Wenn es noch keine Notiz gibt, bleibt die Liste leer. Zum Prüfen des Papierkorbs wählst du weiterhin **Location → Trash**.
+
+## Ein Projekt mit Aufgaben anlegen · Noch nicht veröffentlicht
+
+Du brauchst Node-Version 2 und **Craft Documents → All Documents (Space)**. Schließe für den ersten Versuch nur einen **Manual Trigger** an. So erhält der Schritt genau eine Eingabe.
+
+1. Wähle **Document → Create Project**. Gib unter **Title** einen noch freien Titel ein, zum Beispiel „Mein Küchengarten“. Wähle **Unsorted** oder unter **Folder** einen Ordner.
+2. Schreibe unter **Introduction** ein Ziel. Mit **Add Task** ergänzt du bis zu 20 Aufgaben. Ein Einführungstext allein reicht ebenfalls.
+3. Trage für „Samen bestellen“ unter **Schedule Date** `tomorrow` ein. Mit **Deadline Date** kannst du zusätzlich ein Fälligkeitsdatum setzen. Verwende ein Datum wie `2027-05-01` oder `today`, `tomorrow`, `yesterday`. Lasse beide Felder für eine undatierte Aufgabe leer.
+4. Lass **Write Changes** aus und klicke **Execute step**. Prüfe Titel, Ziel, Text und Aufgaben in der Ausgabe. Bei einer Aufgabe siehst du `taskCount` mit dem Wert `1`. Bis hierhin wurde nichts angelegt.
+5. Schalte **Write Changes** ein und führe den Schritt einmal aus. Öffne das Projekt in Craft. Die Ausgabe enthält die Kennung des Dokuments, der Textblöcke und der Aufgaben.
+
+Ein aktives Dokument mit demselben Titel stoppt den Lauf im ganzen Space, auch in einem anderen Ordner. Groß- und Kleinschreibung spielen beim Titelvergleich keine Rolle. Führe für denselben Titel keine parallelen Läufe aus. Craft legt das Dokument an, fügt die Aufgaben hinzu und setzt die Einleitung darüber. [Was tun, wenn nur ein Teil angekommen ist?](06-troubleshooting.md)
+
+## Aus dem Papierkorb wiederherstellen · Noch nicht veröffentlicht
+
+1. Wähle mit derselben Space-Verbindung **Document → Restore From Trash**. Suche unter **Document in Trash** nach dem Titel. Vergleiche bei gleichen Namen den Zeitpunkt der letzten Änderung und die Kennung.
+2. Wähle **Unsorted**, **Templates** oder **Folder** als neues Ziel. Der ursprüngliche Ordner wird nicht automatisch ermittelt.
+3. Lass **Write Changes** aus und prüfe mit **Execute step** den Titel und den Zielpfad. Erst nach dem Einschalten und einem weiteren Lauf verschiebt Craft das Dokument.
+4. Prüfe das Dokument am Ziel. Die Node kontrolliert, ob die Kennung dort auftaucht und aus dem Papierkorb verschwunden ist.
+
+Die Auswahl enthält keine Tagesnotizen. Fehlt ein Eintrag, lade die Liste neu und prüfe den Papierkorb in Craft. [Vorlagen zum Ausprobieren](07-development.md)

@@ -10,6 +10,9 @@ const examples = [
 	['craft-inbox', ['task.get']],
 	['craft-document-by-link', ['document.resolveLink', 'block.get']],
 	['craft-row-preview', ['collection.upsertItem']],
+	['craft-project-preview', ['document.createProject']],
+	['craft-restore-preview', ['document.restore']],
+	['craft-sync-preview', ['collection.syncItems']],
 ] as const;
 const nodes = {
 	'n8n-nodes-craft-apps3k.craftDocuments': new CraftDocuments(),
@@ -57,6 +60,33 @@ describe('importable workflow examples', () => {
 				expect(action?.routing?.request?.method).toBe('GET');
 				if (step === 'task.get') expect(p.scope).toBe('inbox');
 				if (step === 'document.resolveLink') expect(p.documentLink).toBe('');
+				if (step === 'document.createProject') {
+					expect(p).toMatchObject({
+						connectionScope: 'space',
+						destinationType: 'unsorted',
+						writeProject: false,
+					});
+					expect(p.projectTasks).toMatchObject({
+						task: [{ scheduleDate: 'today' }, { scheduleDate: 'tomorrow' }],
+					});
+				}
+				if (step === 'document.restore') {
+					expect(p).toMatchObject({
+						connectionScope: 'space',
+						trashDocumentId: { mode: 'list', value: '' },
+						destinationType: 'unsorted',
+						writeRestore: false,
+					});
+				}
+				if (step === 'collection.syncItems') {
+					expect(p).toMatchObject({
+						collectionId: { mode: 'list', value: '' },
+						writeLimit: 2,
+						rowSource: 'paste',
+						writeSync: false,
+					});
+					expect(p.pastedRows).toBe('Plant\tCount\nMint\t2\nSage\t4');
+				}
 				if (step === 'block.get') {
 					expect(p.blockId).toMatchObject({ mode: 'id', value: '={{ $json.id }}' });
 					expect(p.maxDepth).toBe(1);

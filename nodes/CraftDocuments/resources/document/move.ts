@@ -3,7 +3,7 @@ import type { INodeProperties } from 'n8n-workflow';
 
 const show = {
 	resource: ['document'],
-	operation: ['move'],
+	operation: ['move', 'restore'],
 	connectionScope: ['space'],
 	'@version': [2],
 };
@@ -17,7 +17,7 @@ export const documentMoveDescription: INodeProperties[] = [
 		default: { mode: 'list', value: '' },
 		required: true,
 		description: 'Choose the document to move or enter its ID',
-		displayOptions: { show },
+		displayOptions: { show: { ...show, operation: ['move'] } },
 		modes: [
 			{
 				displayName: 'From List',

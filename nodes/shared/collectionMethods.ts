@@ -16,29 +16,8 @@ import {
 	type RelationEntry,
 	type ResourceMapperMode,
 } from './collectionMapping';
+import { craftRequest } from './craftRequest';
 import { resolveResourceId } from './resourceLocator';
-
-/** Runs one collection request against the configured Craft connection. */
-export async function collectionRequest(
-	ctx: ILoadOptionsFunctions | IExecuteSingleFunctions,
-	credentialName: string,
-	url: string,
-	request: Pick<IHttpRequestOptions, 'method' | 'body' | 'qs'>,
-): Promise<IDataObject> {
-	const credentials = await ctx.getCredentials(credentialName);
-	const baseUrl = (credentials.apiUrl as string).replace(/\/$/, '');
-	const options: IHttpRequestOptions = {
-		...request,
-		url: `${baseUrl}${url}`,
-		json: true,
-		headers: { Accept: 'application/json' },
-	};
-	return (await ctx.helpers.httpRequestWithAuthentication.call(
-		ctx,
-		credentialName,
-		options,
-	)) as IDataObject;
-}
 
 /** Reads a collection or its schema using the selected connection. */
 function apiGet(
@@ -47,7 +26,7 @@ function apiGet(
 	url: string,
 	qs: IDataObject = {},
 ): Promise<IDataObject> {
-	return collectionRequest(ctx, credentialName, url, { method: 'GET', qs });
+	return craftRequest(ctx, credentialName, url, { method: 'GET', qs });
 }
 
 /** Fetches Craft's direct collection schema response used by the mapper and relations. */
@@ -64,7 +43,12 @@ export async function fetchSchema(
 			format: 'schema',
 		},
 	);
-	if (!Array.isArray(schema.properties)) {
+	return readSchema(schema);
+}
+
+/** Apply the same structural checks to direct schema routes and helper responses. */
+export function readSchema(schema: IDataObject): CraftCollectionSchema {
+	if (!Array.isArray(schema?.properties)) {
 		throw new Error('Craft returned an invalid collection schema: properties must be an array');
 	}
 	if (

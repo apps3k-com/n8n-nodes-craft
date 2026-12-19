@@ -34,7 +34,7 @@ describe('n8n actual parameter display engine', () => {
 					version === 1
 						? ['list']
 						: connectionScope === 'space'
-							? ['create', 'delete', 'resolveLink', 'list', 'move']
+							? ['create', 'createProject', 'delete', 'resolveLink', 'list', 'move', 'restore']
 							: ['list', 'resolveLink'];
 				expect(
 					ops[0].options?.map((option) => ('value' in option ? option.value : undefined)),

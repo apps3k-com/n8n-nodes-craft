@@ -9,7 +9,7 @@ import type {
 	INodeExecutionData,
 	INodeProperties,
 } from 'n8n-workflow';
-import { craftDate } from '../../../shared/craftDate';
+import { craftDate, dateOrderReversed } from '../../../shared/craftDate';
 import { visibleDocuments } from '../../shared/documentLink';
 
 const showOnlyForDocumentList = { operation: ['list'], resource: ['document'] };
@@ -25,16 +25,6 @@ const dates = {
 	dailyNoteDate: 'Daily Note',
 };
 const boundaries = { Gte: 'From', Lte: 'Through' };
-
-/** Leave mixed relative and absolute comparisons to the space's own calendar. */
-function reversed(from: string, through: string): boolean {
-	const days = ['yesterday', 'today', 'tomorrow'];
-	if (days.includes(from) || days.includes(through))
-		return (
-			days.includes(from) && days.includes(through) && days.indexOf(from) > days.indexOf(through)
-		);
-	return from > through;
-}
 
 /** Send only documented date fields. The lower and upper bounds are inclusive. */
 export async function listDateFilters(
@@ -54,7 +44,7 @@ export async function listDateFilters(
 		}
 		const from = query[prefix + 'Gte'],
 			through = query[prefix + 'Lte'];
-		if (typeof from === 'string' && typeof through === 'string' && reversed(from, through))
+		if (typeof from === 'string' && typeof through === 'string' && dateOrderReversed(from, through))
 			throw new Error(label + ' Through cannot be earlier than ' + label + ' From.');
 	}
 	if (Object.keys(query).length) request.qs = { ...request.qs, ...query };

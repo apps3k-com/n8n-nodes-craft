@@ -1,5 +1,13 @@
 # 06 · Fehlerbehebung
 
+## Der Schreibvorgang wurde unterbrochen · Noch nicht veröffentlicht
+
+Schalte **Write Changes** aus. Prüfe zuerst in Craft, welche Schritte bereits angekommen sind. Warte bei **429** bis zum Ende der angezeigten Pause.
+
+- **Create Project** legt zuerst das Dokument an, dann die Aufgaben und zum Schluss die Einleitung darüber. Suche nach dem Titel und ergänze nur das, was noch fehlt. Ein erneuter Lauf mit demselben Titel stoppt, sobald das Dokument gefunden wird.
+- **Restore From Trash** verschiebt das Dokument an das ausgewählte Ziel. Prüfe dort und im Papierkorb, bevor du es erneut auswählst.
+- **Sync Items** aktualisiert bestehende Zeilen vor dem Anlegen neuer Zeilen. Führe die Vorschau erneut aus. Stimmen die bereits gespeicherten Werte, erscheinen die Zeilen als `unchanged`. Bei einem Fehler in Zeile 2 zählt die Kopfzeile nicht mit. Prüfe den zweiten Datensatz und die genannte Spalte.
+
 ## Der Verbindungstest schlägt fehl
 
 - Kopiere **API URL** und **API Key** erneut aus derselben Verbindung. Eine geteilte Dokumentadresse eignet sich nicht als API URL.

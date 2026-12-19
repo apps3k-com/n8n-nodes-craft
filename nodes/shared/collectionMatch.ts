@@ -2,10 +2,11 @@ import type { IDataObject, IExecuteSingleFunctions, INodeExecutionData } from 'n
 import { NodeOperationError } from 'n8n-workflow';
 
 import { buildCollectionItemBody, type CraftCollectionSchema } from './collectionMapping';
-import { collectionRequest, fetchSchema, getCollectionId } from './collectionMethods';
+import { craftRequest } from './craftRequest';
+import { fetchSchema, getCollectionId } from './collectionMethods';
 
 /** Only plain object shapes can represent Craft rows, properties and mapper values. */
-function isRecord(value: unknown): value is IDataObject {
+export function isRecord(value: unknown): value is IDataObject {
 	return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
@@ -20,22 +21,20 @@ function matchKey(value: unknown, type: string): string | number | undefined {
 }
 
 /** Rejects partial error responses even when Craft also returns items. */
-function hasErrors(result: IDataObject): boolean {
+export function hasErrors(result: IDataObject): boolean {
 	return Boolean(
 		result.error || (Array.isArray(result.errors) ? result.errors.length : result.errors),
 	);
 }
 
 /** Requires a complete list before deciding a value is absent or unique. */
-function readRows(items: INodeExecutionData[]): unknown[] {
-	const result = items[0]?.json;
+export function readRows(result: IDataObject): unknown[] {
 	if (
-		items.length !== 1 ||
 		!Array.isArray(result?.items) ||
 		hasErrors(result) ||
 		result.hasMore ||
 		result.nextCursor ||
-		(typeof result.total === 'number' && result.total !== result.items.length)
+		(result.total != null && result.total !== result.items.length)
 	) {
 		throw new Error(
 			'Craft did not return a complete list of items. Check the collection and try again.',
@@ -44,21 +43,15 @@ function readRows(items: INodeExecutionData[]): unknown[] {
 	return result.items;
 }
 
-/** Derives the single target and the exact set of changes without making a write request. */
-function planChanges(
-	schema: CraftCollectionSchema,
-	rows: unknown[],
-	selected: unknown,
-	values: unknown,
-) {
+/** Resolve keys once and reject ambiguous or unsafe field definitions before mapping any input. */
+export function collectionFields(schema: CraftCollectionSchema) {
 	const title = schema.contentPropDetails;
-	if (!title?.key || !isRecord(values))
-		throw new Error('Choose a collection and fill in its title under Fields.');
+	if (!title?.key) throw new Error('Choose a collection and fill in its title under Fields.');
 	const fields = [
 		{ ...title, name: title.name || 'Title', type: 'text' },
 		...(schema.properties ?? []),
 	];
-	const keys = new Map<string, { name: string; type: string }>();
+	const keys = new Map<string, (typeof fields)[number]>();
 	for (const field of fields) {
 		const key = field.key;
 		if (
@@ -72,18 +65,22 @@ function planChanges(
 		}
 		keys.set(key, field);
 	}
+	return { title, fields, keys };
+}
+
+/** Index the collection once for all input rows. A null value marks a duplicate key. */
+export function createItemPlanner(
+	schema: CraftCollectionSchema,
+	rows: unknown[],
+	selected: unknown,
+) {
+	const { title, fields, keys } = collectionFields(schema);
 	const column =
 		selected === 'title' ? fields[0] : fields.slice(1).find((p) => 'field:' + p.key === selected);
 	if (!column || !['text', 'number'].includes(column.type))
 		throw new Error('Select the title or a text or number column in Match Column.');
-	if (typeof values[title.key] !== 'string' || !(values[title.key] as string).trim()) {
-		throw new Error('Enter a non-empty title under Fields. Craft needs it when creating an item.');
-	}
-	const target = matchKey(values[column.key], column.type);
-	if (target === undefined)
-		throw new Error('Fill in the match column under Fields using a unique value.');
 	const ids = new Set<string>();
-	let match: { id: string; fields: IDataObject } | undefined;
+	const index = new Map<string | number, { id: string; fields: IDataObject } | null>();
 	for (const row of rows) {
 		if (
 			!isRecord(row) ||
@@ -102,38 +99,58 @@ function planChanges(
 				'A collection item is missing its title field. Refresh the collection fields.',
 			);
 		const current: IDataObject = { ...row.properties, [title.key]: row[title.key] };
-		if (matchKey(current[column.key], column.type) !== target) continue;
-		if (match)
+		const key = matchKey(current[column.key], column.type);
+		if (key !== undefined) index.set(key, index.has(key) ? null : { id: row.id, fields: current });
+	}
+	return function planChanges(values: unknown) {
+		if (!isRecord(values))
+			throw new Error('Choose a collection and fill in its title under Fields.');
+		if (typeof values[title.key] !== 'string' || !(values[title.key] as string).trim()) {
+			throw new Error(
+				'Enter a non-empty title under Fields. Craft needs it when creating an item.',
+			);
+		}
+		const target = matchKey(values[column.key], column.type);
+		if (target === undefined)
+			throw new Error('Fill in the match column under Fields using a unique value.');
+		const match = index.get(target);
+		if (match === null)
 			throw new Error(
 				'More than one item matches. Select a unique column or resolve duplicate values in Craft.',
 			);
-		match = { id: row.id, fields: current };
-	}
-	const mapped: IDataObject = {};
-	const changes: IDataObject[] = [];
-	for (const [key, input] of Object.entries(values)) {
-		if (input == null || (typeof input === 'string' && !input.trim())) continue;
-		const field = keys.get(key);
-		if (!field || field.type === 'relation') {
-			throw new Error(
-				'A mapped field is missing or unsupported. Refresh Fields and check the mapping.',
-			);
+		const mapped: IDataObject = {};
+		const changes: IDataObject[] = [];
+		for (const [key, input] of Object.entries(values)) {
+			if (input == null || (typeof input === 'string' && !input.trim())) continue;
+			const field = keys.get(key);
+			if (!field || field.type === 'relation') {
+				throw new Error(
+					'A mapped field is missing or unsupported. Refresh Fields and check the mapping.',
+				);
+			}
+			const value = key === column.key ? target : input;
+			const previous = match?.fields[key];
+			if (match && (key === column.key || JSON.stringify(previous) === JSON.stringify(value)))
+				continue;
+			mapped[key] = value;
+			changes.push({ column: field.name, previous: previous ?? null, value });
 		}
-		const value = key === column.key ? target : input;
-		const previous = match?.fields[key];
-		if (match && (key === column.key || JSON.stringify(previous) === JSON.stringify(value)))
-			continue;
-		mapped[key] = value;
-		changes.push({ column: field.name, previous: previous ?? null, value });
-	}
-	const action = !match ? 'create' : changes.length ? 'update' : 'unchanged';
-	const body = buildCollectionItemBody({
-		schema,
-		mode: match ? 'update' : 'add',
-		mapperValue: match ? { id: match.id, ...mapped } : mapped,
-		relations: [],
-	});
-	return { action, itemId: match?.id, matchColumn: column.name, matchValue: target, changes, body };
+		const action = !match ? 'create' : changes.length ? 'update' : 'unchanged';
+		const body = buildCollectionItemBody({
+			schema,
+			mode: match ? 'update' : 'add',
+			mapperValue: match ? { id: match.id, ...mapped } : mapped,
+			relations: [],
+		});
+		return {
+			action,
+			itemId: match?.id,
+			matchColumn: column.name,
+			matchValue: target,
+			changes,
+			body,
+		};
+	};
 }
 
 /** Uses the selected credential for a single optional write after the read-only comparison. */
@@ -154,21 +171,22 @@ export function createMatchHandler(credentialName: string) {
 			throw new NodeOperationError(this.getNode(), 'Select a collection before comparing items.');
 		const schema = await fetchSchema(this, credentialName, id);
 		const fields = this.getNodeParameter('columns', {}) as { value?: IDataObject };
-		let plan: ReturnType<typeof planChanges>;
+		let plan: ReturnType<ReturnType<typeof createItemPlanner>>;
 		try {
-			plan = planChanges(
+			if (items.length !== 1) throw new Error('Expected one complete list of items from Craft.');
+			const compare = createItemPlanner(
 				schema,
-				readRows(items),
+				readRows(items[0].json),
 				this.getNodeParameter('matchColumn', 'title'),
-				fields.value,
 			);
+			plan = compare(fields.value);
 		} catch (error) {
 			throw new NodeOperationError(this.getNode(), (error as Error).message);
 		}
 		const { body, ...result } = plan;
 		const written = write && result.action !== 'unchanged';
 		if (written) {
-			const response = await collectionRequest(
+			const response = await craftRequest(
 				this,
 				credentialName,
 				'/collections/' + encodeURIComponent(id) + '/items',

@@ -33,6 +33,36 @@ Text wird ohne Leerzeichen am Anfang und Ende verglichen. Groß- und Kleinschrei
 
 Verarbeite beim Schreiben genau eine Eingabe pro Durchlauf. Nutze dafür [Loop Over Items](07-development.md) mit **Batch Size** `1`. Der Vergleich liest alle Zeilen ohne Unterinhalte. Gleichzeitige Läufe für denselben Schlüssel können zwischen Lesen und Speichern doppelte Zeilen erzeugen. Prüfe nach einem Verbindungsabbruch zuerst den Tabelleninhalt.
 
+## Mehrere Zeilen abgleichen · Noch nicht veröffentlicht
+
+Mit **Collection → Sync Items** kannst du neue Zeilen anlegen und vorhandene Werte aktualisieren. Die Funktion gibt es in Node-Version 2 bei **Craft Documents** und **Craft Daily Notes** für Tabellen, die deine Verbindung erreicht.
+
+### Zellen aus einer Tabelle kopieren
+
+| Pflanze | Anzahl |
+| --- | --- |
+| Minze | 2 |
+| Salbei | 4 |
+
+1. Erstelle in Craft eine Testtabelle mit der Titelspalte **Pflanze** und einer Zahlenspalte **Anzahl**. Trage „Minze“ mit der Anzahl 1 ein.
+2. Schließe **Manual Trigger** an, wähle **Sync Items** und die Testtabelle. Wähle **Row Source → Show Column Names** und klicke auf **Execute step**. Unter `header` findest du die passenden Überschriften. `columns` enthält auch erlaubte Auswahlwerte.
+3. Lege in deiner Tabellenkalkulation den oben gezeigten Bereich an. Markiere alle sechs Zellen, kopiere sie und füge sie unter **Row Source → Paste Rows → Rows** ein. Beim Kopieren werden die Spalten durch Tabulatoren getrennt.
+
+4. Wähle die Titelspalte unter **Match Column Name or ID**. Lass **Write Changes** aus und klicke **Execute step**. Unter `summary` sollten je eine Zeile bei `update` und `create` stehen. Unter `rows` siehst du die einzelnen Unterschiede. Für Minze ändert sich nur die Anzahl von 1 auf 2.
+5. Prüfe das Ergebnis. Schalte **Write Changes** ein und starte erneut. Beide Zeilen sollten jetzt in Craft stehen. Ein weiterer Lauf mit denselben Werten ergibt zweimal `unchanged` und `written` bleibt `false`.
+
+### Eine Liste aus einem vorherigen Schritt übernehmen
+
+Liefert ein Schritt viele Einträge, füge zwischen diesem Schritt und **Sync Items** den n8n-Schritt **Aggregate** ein. Wähle **All Item Data (Into a Single List)** und trage unter **Put Output in Field** den Namen `data` ein. Bei **Sync Items** wählst du **List From Previous Step** und gibst unter **List Field** `data` ein. Die Feldnamen jedes Eintrags müssen den sichtbaren Spaltennamen entsprechen. Passe sie bei Bedarf mit **Edit Fields** an. Sende genau einen Eintrag mit dieser Liste.
+
+### Was beim Speichern gilt
+
+- Jede Zeile braucht einen Titel. Vergleiche Titel, Text oder Zahlen. Achte auf Groß- und Kleinschreibung bei Werten. „007“ bleibt in einer Textspalte erhalten. Doppelte Vergleichswerte in der Eingabe oder mehrere Treffer für eine Zeile stoppen den gesamten Abgleich.
+- Titel, Text, Zahlen und bestehende Einfachauswahlwerte werden unterstützt. Lass andere Spalten weg. Leere Zellen behalten bisherige Werte. Die Node löscht keine Zeilen.
+- Wähle unter **Decimal Separator** für `1,25` die Option **Comma (1,25)** und für `1.25` die Option **Point (1.25)**. Lass Tausendertrennzeichen weg. Bereits als Zahlen übergebene Werte bleiben unverändert.
+- Bis zu 50 Datenzeilen und 100.000 Zeichen pro Liste. **Write Limit** zählt nur neue und geänderte Zeilen. Standard ist 10. Bei `withinLimit: false` wird nichts gespeichert. Teile die Liste auf oder erhöhe nach der Prüfung das Limit.
+- Die Node vergleicht beim Speichern erneut und liest das Ergebnis zurück. Währenddessen sollte niemand dieselben Zeilen ändern. [Hilfe bei einem abgebrochenen Lauf](06-troubleshooting.md) · [Vorlage](07-development.md)
+
 ## Ansichten für dieselben Zeilen · Ab 2.5.0
 
 Eine Ansicht legt fest, wie Craft die Tabelle darstellt. **List Views** zeigt die gespeicherten Ansichten. Die aktive erkennst du an `isActive`. Für die Tabellenzeilen selbst nutze **Get Items**. Die Sortierung und Filter einer Ansicht gelten für die Anzeige in Craft. Der Abruf in n8n liefert weiterhin die Zeilen der gesamten Tabelle.

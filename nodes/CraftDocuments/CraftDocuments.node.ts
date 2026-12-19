@@ -26,6 +26,7 @@ import { uploadPreSend, uploadPostReceive } from '../shared/uploadUi';
 
 // Load options methods
 import { getDocuments, searchDocuments } from './loadOptions/getDocuments';
+import { searchTrashDocuments } from './resources/document/restore';
 import { getCollections, searchCollections } from './loadOptions/getCollections';
 import { withDocumentLocators } from '../shared/documentUi';
 import { getBlocks } from './loadOptions/getBlocks';
@@ -154,6 +155,7 @@ export class CraftDocuments implements INodeType {
 			searchCollectionViews: viewMethods.searchCollectionViews,
 			searchCollections,
 			searchDocuments,
+			searchTrashDocuments,
 			searchFolders,
 			searchTasks,
 		},

@@ -9,3 +9,13 @@ export function craftDate(value: unknown, label: string): string {
 	}
 	throw new Error(`${label} must be a valid date. Enter YYYY-MM-DD, today, tomorrow or yesterday.`);
 }
+
+/** Leave mixed relative and absolute comparisons to the space's own calendar. */
+export function dateOrderReversed(from: string, through: string): boolean {
+	const days = ['yesterday', 'today', 'tomorrow'];
+	if (days.includes(from) || days.includes(through))
+		return (
+			days.includes(from) && days.includes(through) && days.indexOf(from) > days.indexOf(through)
+		);
+	return from > through;
+}

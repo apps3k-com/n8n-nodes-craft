@@ -1,5 +1,13 @@
 # 06 · Troubleshooting
 
+## Saving was interrupted · Unreleased
+
+Turn **Write Changes** off. Check Craft to see which steps already finished. For **429**, wait until the rate limit resets.
+
+- **Create Project** creates the document first, then adds the tasks and finally places the introduction above them. Search for the title and add only what is missing. A repeat run stops if the document is found.
+- **Restore From Trash** moves the document to the chosen destination. Check both the destination and Trash before choosing it again.
+- **Sync Items** updates existing rows before adding new ones. Run the preview again. Rows that already match are marked `unchanged`. If an error mentions row 2, count from the first data row after the headings. Check the second data row and the named column.
+
 ## The connection test fails
 
 - Copy **API URL** and **API Key** from the same connection again. A public document link cannot serve as the API URL.

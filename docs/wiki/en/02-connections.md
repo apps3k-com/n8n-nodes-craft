@@ -43,3 +43,24 @@ The last part of the address can differ from the ID you need. The node matches t
 Choose **Document → List**. Turn on **Hide Trash** to skip deleted documents. Under **Date Filters → Add Date Filter**, use **Created From** for the creation date or **Last Modified From** for changes. Choose the corresponding **Through** field for the end date. Both boundary dates are included.
 
 For today's note choose **Location → Daily Notes** and enter `today` in both **Daily Note From** and **Daily Note Through**. If the note does not exist, the list is empty. Choose **Location → Trash** when you need deleted documents.
+
+## Start a project with tasks · Unreleased
+
+Use node version 2 and **Craft Documents → All Documents (Space)**. Start with a **Manual Trigger** as the only previous step to send one input item.
+
+1. Choose **Document → Create Project**. Enter an unused **Title** such as “Kitchen garden”. Choose **Unsorted** or pick a **Folder**.
+2. Write a goal under **Introduction**. Use **Add Task** to add up to 20 tasks. An introduction on its own also works.
+3. For “Order seeds”, enter `tomorrow` under **Schedule Date**. You can also set a **Deadline Date**. Use a date such as `2027-05-01` or `today`, `tomorrow`, `yesterday`. Leave both fields empty for an undated task.
+4. Keep **Write Changes** off and click **Execute step**. Check the title, destination, introduction and tasks. With one task, `taskCount` will be `1`. Nothing has been created yet.
+5. Turn on **Write Changes** and run the step once. Open your project in Craft. The result includes the document ID, block IDs and task IDs.
+
+An active document with the same title anywhere in the space stops the run, even in another folder. The title check ignores case. Avoid parallel runs for the same title. Craft creates the document, adds the tasks and places the introduction above them. [What if only part of the project appears?](06-troubleshooting.md)
+
+## Restore a document from Trash · Unreleased
+
+1. With the same Space connection, choose **Document → Restore From Trash**. Search by title in **Document in Trash**. Compare the last change time and ID if titles match.
+2. Select **Unsorted**, **Templates** or **Folder** as the destination. Pick the folder yourself if you want to restore the previous location.
+3. Keep **Write Changes** off and use **Execute step** to check the title and destination path. Turn on the switch and run the step again to move the document.
+4. Find your document at the destination. The node checks that its ID appears there and has left Trash.
+
+Daily notes are excluded. If an entry is missing, refresh the list and check Trash in Craft. [Try the templates](07-development.md)

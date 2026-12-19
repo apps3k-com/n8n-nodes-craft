@@ -8,6 +8,11 @@ Implemented features include named document, collection, folder and task
 selectors, direct IDs, local picker pagination, space document management,
 task operations, collection schema compatibility and clear selection errors.
 
+Unreleased node version 2 work adds a project starter, document restoration
+and multi-row collection previews. The three new manual examples use separate
+write switches. They show beginners how to check the destination, planned
+tasks or cell differences before changing Craft.
+
 Version 2.5.0 adds link lookup, date filters, repeating tasks, row previews
 and saved collection views. The guide includes three manual workflow
 examples that start with writes disabled.

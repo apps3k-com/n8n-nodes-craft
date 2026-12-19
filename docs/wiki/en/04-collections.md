@@ -33,6 +33,36 @@ Matching ignores leading and trailing spaces and respects letter case. Use a tex
 
 Send one input at a time when saving. Use [Loop Over Items](07-development.md) with **Batch Size** `1`. Each comparison reads every row without nested content. Concurrent runs for the same key can create duplicates between reading and saving. After a connection failure, check the collection before trying again.
 
+## Compare multiple rows · Unreleased
+
+Use **Collection → Sync Items** to add rows and update existing values. Both **Craft Documents** and **Craft Daily Notes** support this in node version 2 for collections your connection can access.
+
+### Copy cells from a spreadsheet
+
+| Plant | Count |
+| --- | --- |
+| Mint | 2 |
+| Sage | 4 |
+
+1. Create a test collection in Craft with a title column **Plant** and a number column **Count**. Add “Mint” with a count of 1.
+2. Connect a **Manual Trigger**, then choose **Sync Items** and the collection. Select **Row Source → Show Column Names** and click **Execute step**. Copy the headings from `header`. The `columns` list also shows available choices.
+3. Make the range shown above in your spreadsheet. Copy all six cells and paste them into **Row Source → Paste Rows → Rows**. Copying the cells keeps tabs between the columns.
+
+4. Select the title under **Match Column Name or ID**. Leave **Write Changes** off and click **Execute step**. In `summary`, look for one `update` and one `create`. Check the details under `rows`. Only the count changes for Mint, from 1 to 2.
+5. Once you have checked the preview, enable **Write Changes** and run again. Both rows should appear in Craft. Running again with the same values reports two `unchanged` rows and `written` stays `false`.
+
+### Use a list from a previous step
+
+If a step returns multiple items, add an n8n **Aggregate** step before **Sync Items**. Choose **All Item Data (Into a Single List)** and set **Put Output in Field** to `data`. In **Sync Items**, choose **List From Previous Step** and set **List Field** to `data`. The field names in each item must match the visible column names. Rename them with **Edit Fields** if needed. Send one item containing this list.
+
+### What gets saved
+
+- Every row needs a title. Match on a title, text or number. Values are case-sensitive. A text column preserves “007”. Duplicate input keys or multiple matches for any row stop the whole batch.
+- Include titles, text, numbers and existing single-select choices. Leave out other columns. Blank cells preserve saved values. The node never deletes rows.
+- In **Decimal Separator** choose **Point (1.25)** for `1.25` or **Comma (1,25)** for `1,25`. Omit thousands separators. Numeric values from a previous step keep their value.
+- Each list can contain up to 50 data rows and 100,000 characters. **Write Limit** counts only new and changed rows. It defaults to 10. If `withinLimit` is `false`, the node saves nothing. Split the rows or raise the limit after checking the preview.
+- The node compares again before saving and reads the result back. Avoid concurrent changes to the same rows. [Recover from an interrupted run](06-troubleshooting.md) · [Try the template](07-development.md)
+
 ## Views for the same rows · Since 2.5.0
 
 A view controls how Craft displays a collection. **List Views** shows the stored layouts. Look for `isActive` to identify the active one. Use **Get Items** for rows. Filters and sorting apply to the display in Craft. Reading items in n8n still returns the rows of the whole collection.

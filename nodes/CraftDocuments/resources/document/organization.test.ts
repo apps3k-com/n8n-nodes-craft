@@ -28,10 +28,16 @@ describe('Craft Space document organization', () => {
 		);
 		expect(routes).toEqual({
 			create: { method: 'POST', url: '/documents' },
+			createProject: { method: 'GET', url: '/documents' },
 			delete: { method: 'DELETE', url: '/documents' },
 			resolveLink: { method: 'GET', url: '/documents' },
 			list: { method: 'GET', url: '/documents' },
 			move: { method: 'PUT', url: '/documents/move' },
+			restore: {
+				method: 'GET',
+				url: '/documents',
+				qs: { location: 'trash', fetchMetadata: true },
+			},
 		});
 	});
 

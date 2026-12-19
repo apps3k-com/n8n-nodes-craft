@@ -1,0 +1,51 @@
+{
+	"name": "Craft · Preview a document restore",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "9df820ff-cc6b-4ab8-b6bf-db4cd0f6a43f",
+			"name": "Start",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"connectionScope": "space",
+				"resource": "document",
+				"operation": "restore",
+				"trashDocumentId": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"destinationType": "unsorted",
+				"writeRestore": false
+			},
+			"id": "2bb02049-563d-40a0-95f4-af663a2aaf17",
+			"name": "Preview Restore",
+			"type": "n8n-nodes-craft-apps3k.craftDocuments",
+			"typeVersion": 2,
+			"position": [330, 0],
+			"notes": "Select your own test document in Trash. Check the destination.\nWähle dein Testdokument im Papierkorb und prüfe das Ziel.",
+			"notesInFlow": true
+		}
+	],
+	"connections": {
+		"Start": {
+			"main": [
+				[
+					{
+						"node": "Preview Restore",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"active": false,
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

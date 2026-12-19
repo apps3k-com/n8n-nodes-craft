@@ -23,6 +23,14 @@ after publishing.
 Connection details, inventory counts, access procedures and operational evidence
 are maintained separately in internal documentation.
 
+## Unreleased checks
+
+Tests cover Space-only project creation and restoration, duplicate titles, stale selections, partial results and separate opt-in switches. The isolated n8n router created a project in a Craft test space, checked the introduction and task dates, removed the test tasks and moved the document to Trash. Restores to Unsorted, Templates and a folder were verified. Each move checked the precise destination in the receipt and membership in the destination list. Test documents were returned to Trash. These checks do not empty Trash.
+
+Both nodes use the same collection comparison logic. Tests cover tab-separated cells, decimal commas and points, supported columns, an incoming list, duplicate keys, change limits and partial responses. The isolated router exercised both node types using the same Space test connection. It verified mixed creates and updates, an unchanged row, a repeat run and removal of the test rows. An isolated CLI workflow used Edit Fields, Split Out and Aggregate to pass a single list with a decimal comma and a numeric zero. A dedicated Daily Notes connection and simultaneous writers were outside the live check.
+
+All six manual examples were imported, exported and run using the packaged nodes in an isolated n8n 3.6.4 instance. Test selections were supplied after import. Only read requests were forwarded to the Craft test space. These checks do not change the installed package in any existing n8n instance.
+
 ## Version 2.5.0 checks
 
 The npm archive excludes the incremental TypeScript build cache because its contents depend on the local checkout path. For a release, compare archives from the working tree and a clean source export, then run the packaged nodes in n8n.

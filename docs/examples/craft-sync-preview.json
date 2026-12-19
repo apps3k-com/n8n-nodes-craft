@@ -1,0 +1,54 @@
+{
+	"name": "Craft · Compare spreadsheet rows",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "7cffe538-d755-4d00-8b8c-ac9a88b6fd29",
+			"name": "Start",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"connectionScope": "space",
+				"resource": "collection",
+				"operation": "syncItems",
+				"collectionId": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"rowSource": "paste",
+				"pastedRows": "Plant\tCount\nMint\t2\nSage\t4",
+				"matchColumn": "title",
+				"writeLimit": 2,
+				"writeSync": false
+			},
+			"id": "e0de4dcf-1dd7-428d-aa2a-4f87ed68af32",
+			"name": "Compare Rows",
+			"type": "n8n-nodes-craft-apps3k.craftDocuments",
+			"typeVersion": 2,
+			"position": [330, 0],
+			"notes": "Select a test collection. Replace Plant and Count with its column names.\nWähle eine Testtabelle. Ersetze Plant und Count durch ihre Spaltennamen.",
+			"notesInFlow": true
+		}
+	],
+	"connections": {
+		"Start": {
+			"main": [
+				[
+					{
+						"node": "Compare Rows",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"active": false,
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

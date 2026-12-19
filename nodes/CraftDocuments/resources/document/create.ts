@@ -3,7 +3,7 @@ import type { INodeProperties } from 'n8n-workflow';
 
 const show = {
 	resource: ['document'],
-	operation: ['create'],
+	operation: ['create', 'createProject'],
 	connectionScope: ['space'],
 	'@version': [2],
 };
@@ -26,7 +26,11 @@ export const documentCreateDescription: INodeProperties[] = [
 		noDataExpression: true,
 		options: [
 			{ name: 'Unsorted', value: 'unsorted' },
-			{ name: 'Templates', value: 'templates' },
+			{
+				name: 'Templates',
+				value: 'templates',
+				displayOptions: { show: { operation: ['create'] } },
+			},
 			{ name: 'Folder', value: 'folder' },
 		],
 		default: 'unsorted',

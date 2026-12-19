@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Document → Create Project** starts a Space document with an introduction, up to 20 tasks with optional dates, or both. An existing active title stops the action.
+- **Document → Restore From Trash** finds a deleted Space document by name. Choose a destination and check the preview before moving it.
+- **Collection → Sync Items** compares up to 50 spreadsheet rows or a list from a previous step. Both nodes support a decimal point or comma, show changes per row and preserve blank cells. The default limit allows 10 changes.
+- Three new manual examples demonstrate these node version 2 actions. Each starts with **Write Changes** off. Existing workflows need no changes.
+
+### Fixed
+
+- The Space folder picker skips Craft's built-in Daily Notes location. Select a regular folder when choosing where to put a document.
+
 ## [2.5.0] - 2026-12-18
 
 ### Added

@@ -1,5 +1,6 @@
 /** Load options for Craft Space folders. */
 import type {
+	IExecuteSingleFunctions,
 	ILoadOptionsFunctions,
 	INodeListSearchResult,
 	INodePropertyOptions,
@@ -17,7 +18,7 @@ interface FoldersResponse {
 	items: FolderItem[];
 }
 
-const BUILT_IN_LOCATION_IDS = new Set(['unsorted', 'trash', 'templates']);
+const BUILT_IN_LOCATION_IDS = new Set(['unsorted', 'trash', 'templates', 'daily_notes']);
 const PAGE_SIZE = 100;
 
 /** Flattens user-created folders while excluding built-in locations handled by destination fields. */
@@ -48,13 +49,11 @@ export function folderSearchResults(
 		`${option.name} ${option.value}`.toLocaleLowerCase().includes(query),
 	);
 	return {
-		results: filtered
-			.slice(offset, offset + PAGE_SIZE)
-			.map((option) => ({
-				name: option.name,
-				value: String(option.value),
-				description: option.description,
-			})),
+		results: filtered.slice(offset, offset + PAGE_SIZE).map((option) => ({
+			name: option.name,
+			value: String(option.value),
+			description: option.description,
+		})),
 		...(offset + PAGE_SIZE < filtered.length
 			? { paginationToken: String(offset + PAGE_SIZE) }
 			: {}),
@@ -64,7 +63,9 @@ export function folderSearchResults(
 /**
  * Fetches the Space folder tree and flattens it into resource-locator options.
  */
-export async function getFolders(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
+export async function getFolders(
+	this: ILoadOptionsFunctions | IExecuteSingleFunctions,
+): Promise<INodePropertyOptions[]> {
 	const response = (await craftApiRequest.call(
 		this,
 		'GET',

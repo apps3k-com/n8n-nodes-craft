@@ -1,14 +1,17 @@
 /**
  * DOCUMENT RESOURCE INDEX
- * Operations: List, Find by Link, Create, Move, Delete
+ * Operations: List, Find by Link, Create, Create Project, Move, Delete, Restore
  */
 import type { INodeProperties } from 'n8n-workflow';
 
 import { documentCreateDescription } from './create';
+import { createProject, projectFields } from './project';
 import { documentDeleteDescription } from './delete';
 import { documentListDescription, filterListedDocuments, listDateFilters } from './list';
 import { documentLinkField, resolveLinkRouting } from './link';
 import { documentMoveDescription } from './move';
+import { restoreDocument, trashDocumentField } from './restore';
+import { writeDocumentChanges } from './guided';
 import { documentCreatePreSend, documentDeletePreSend, documentMovePreSend } from './organization';
 
 const showOnlyForDocument = { resource: ['document'] };
@@ -84,6 +87,17 @@ export const documentDescription: INodeProperties[] = [
 				},
 			},
 			{
+				name: 'Create Project',
+				value: 'createProject',
+				action: 'Create a project with an introduction and tasks',
+				description:
+					'Plan a document and dated tasks, check the preview and optionally create them together',
+				routing: {
+					request: { method: 'GET', url: '/documents' },
+					output: { postReceive: [createProject] },
+				},
+			},
+			{
 				name: 'Delete',
 				value: 'delete',
 				action: 'Move a document to trash',
@@ -121,6 +135,20 @@ export const documentDescription: INodeProperties[] = [
 					send: { preSend: [documentMovePreSend] },
 				},
 			},
+			{
+				name: 'Restore From Trash',
+				value: 'restore',
+				action: 'Restore a document from trash',
+				description: 'Choose a deleted document and preview where to restore it',
+				routing: {
+					request: {
+						method: 'GET',
+						url: '/documents',
+						qs: { location: 'trash', fetchMetadata: true },
+					},
+					output: { postReceive: [restoreDocument] },
+				},
+			},
 		],
 		default: 'list',
 	},
@@ -129,6 +157,10 @@ export const documentDescription: INodeProperties[] = [
 	...documentListDescription,
 	documentLinkField,
 	...documentCreateDescription,
+	...projectFields,
+	trashDocumentField,
 	...documentMoveDescription,
 	...documentDeleteDescription,
+	writeDocumentChanges('createProject', 'writeProject'),
+	writeDocumentChanges('restore', 'writeRestore'),
 ];

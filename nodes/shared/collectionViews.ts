@@ -8,7 +8,8 @@ import type {
 } from 'n8n-workflow';
 import { NodeOperationError } from 'n8n-workflow';
 import type { CraftCollectionSchema } from './collectionMapping';
-import { collectionRequest, fetchSchema, getCollectionId } from './collectionMethods';
+import { craftRequest } from './craftRequest';
+import { fetchSchema, getCollectionId } from './collectionMethods';
 import { resolveResourceId } from './resourceLocator';
 
 type ViewAction = 'createView' | 'renameView' | 'setActiveView' | 'deleteView';
@@ -34,7 +35,7 @@ function viewColumns(schema: CraftCollectionSchema, group: boolean): INodeProper
 
 /** Refuses stale or ambiguous targets before offering a choice or writing a view. */
 async function readViews(ctx: Context, credentialName: string, id: string): Promise<StoredView[]> {
-	const response = await collectionRequest(
+	const response = await craftRequest(
 		ctx,
 		credentialName,
 		'/collections/' + encodeURIComponent(id) + '/views',

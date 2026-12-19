@@ -15,6 +15,8 @@ const assert = require('node:assert/strict');
 		);
 	const directory = await mkdtemp(path.join(tmpdir(), 'craft-runtime-smoke-'));
 	const requests = [];
+	let restored = false;
+	const syncRows = [{ id: 'mint', title: 'Mint', properties: { count: 1 } }];
 	const server = createServer(async (req, res) => {
 		let raw = '';
 		for await (const chunk of req) raw += chunk;
@@ -42,14 +44,34 @@ const assert = require('node:assert/strict');
 			res.end('{}');
 			return;
 		}
-		if (url.pathname.endsWith('/schema'))
+		if (
+			url.pathname === '/documents' &&
+			req.method === 'POST' &&
+			body.documents[0].title === 'Project'
+		) {
+			res.end(JSON.stringify({ items: [{ id: 'project-id', title: 'Project' }] }));
+		} else if (url.pathname === '/documents/move' && body.documentIds[0] === 'removed') {
+			restored = true;
+			res.end(JSON.stringify({ items: [{ id: 'removed', destination: body.destination }] }));
+		} else if (url.pathname === '/collections/sync/items') {
+			if (req.method === 'PUT') {
+				syncRows[0].properties = body.itemsToUpdate[0].properties;
+				res.end(JSON.stringify({ items: [syncRows[0]] }));
+			} else if (req.method === 'POST') {
+				const added = { id: 'sage', ...body.items[0] };
+				syncRows.push(added);
+				res.end(JSON.stringify({ items: [added] }));
+			} else res.end(JSON.stringify({ items: syncRows }));
+		} else if (url.pathname.endsWith('/schema'))
 			res.end(
 				JSON.stringify({
 					name: 'Fixture',
 					contentPropDetails: { key: 'title', name: 'Title' },
-					properties: url.pathname.startsWith('/collections/match-')
-						? [{ name: 'Count', key: 'count', type: 'number' }]
-						: [],
+					properties:
+						url.pathname.startsWith('/collections/match-') ||
+						url.pathname === '/collections/sync/schema'
+							? [{ name: 'Count', key: 'count', type: 'number' }]
+							: [],
 				}),
 			);
 		else if (url.pathname === '/collections/layouts/views' && req.method === 'GET') {
@@ -71,19 +93,23 @@ const assert = require('node:assert/strict');
 		else if (url.pathname === '/documents' && req.method === 'GET') {
 			const items =
 				query.location === 'trash'
-					? [{ id: 'removed' }]
-					: [
-							{
-								id: 'link-token',
-								title: 'Same title',
-								clickableLink: 'craftdocs://open?spaceId=test&documentId=other',
-							},
-							{
-								id: 'resolved-id',
-								title: 'Same title',
-								clickableLink: 'craftdocs://open?spaceId=test&documentId=link-token',
-							},
-						];
+					? restored
+						? []
+						: [{ id: 'removed', title: 'Restore me' }]
+					: query.location === 'unsorted' && restored
+						? [{ id: 'removed', title: 'Restore me' }]
+						: [
+								{
+									id: 'link-token',
+									title: 'Same title',
+									clickableLink: 'craftdocs://open?spaceId=test&documentId=other',
+								},
+								{
+									id: 'resolved-id',
+									title: 'Same title',
+									clickableLink: 'craftdocs://open?spaceId=test&documentId=link-token',
+								},
+							];
 			res.end(JSON.stringify({ items }));
 		} else if (url.pathname === '/documents/search' || url.pathname === '/collections') {
 			res.end(
@@ -549,6 +575,49 @@ const assert = require('node:assert/strict');
 			node,
 		]);
 	}
+	const project = {
+		connectionScope: 'space',
+		resource: 'document',
+		operation: 'createProject',
+		title: 'Project',
+		introduction: 'Outline',
+		projectTasks: { task: [{ text: 'Prepare', scheduleDate: 'tomorrow' }] },
+	};
+	const restore = {
+		connectionScope: 'space',
+		resource: 'document',
+		operation: 'restore',
+		trashDocumentId: locator('removed'),
+	};
+	const sync = {
+		resource: 'collection',
+		operation: 'syncItems',
+		collectionId: locator('sync'),
+		pastedRows: 'Title\tCount\nMint\t2\nSage\t0',
+	};
+	scenarios.push(
+		['Project preview', 2, project],
+		['Project create', 2, { ...project, writeProject: true }],
+		['Restore preview', 2, restore],
+		['Restore save', 2, { ...restore, writeRestore: true }],
+		['Sync headings', 2, { ...sync, rowSource: 'columns' }, 'craftDailyNotes'],
+		['Sync preview', 2, sync],
+		['Sync save', 2, { ...sync, writeSync: true }, 'craftDailyNotes'],
+		['Sync repeat', 2, { ...sync, writeSync: true }],
+		[
+			'Sync aggregated rows',
+			2,
+			{
+				resource: 'collection',
+				operation: 'syncItems',
+				collectionId: locator('sync'),
+				rowSource: 'input',
+				decimalSeparator: 'comma',
+				writeSync: true,
+				writeLimit: 1,
+			},
+		],
+	);
 	const nodes = [
 		{
 			id: 'start',
@@ -568,6 +637,44 @@ const assert = require('node:assert/strict');
 			credentials: { [`${node}Api`]: { id: `fixture-${node}`, name: node } },
 		})),
 	];
+	// Feed real Aggregate output to the last scenario. The two rows mix text and native numbers.
+	const aggregated = nodes.findIndex((node) => node.name === 'Sync aggregated rows');
+	const helpers = [
+		{
+			name: 'Sample rows',
+			type: 'n8n-nodes-base.set',
+			typeVersion: 3.4,
+			parameters: {
+				mode: 'raw',
+				jsonOutput: JSON.stringify({
+					samples: [
+						{ Title: 'Mint', Count: '3,5' },
+						{ Title: 'Sage', Count: 0 },
+					],
+				}),
+			},
+		},
+		{
+			name: 'Separate rows',
+			type: 'n8n-nodes-base.splitOut',
+			typeVersion: 1,
+			parameters: { fieldToSplitOut: 'samples' },
+		},
+		{
+			name: 'Group rows',
+			type: 'n8n-nodes-base.aggregate',
+			typeVersion: 1,
+			parameters: { aggregate: 'aggregateAllItemData', destinationFieldName: 'data' },
+		},
+	];
+	nodes.splice(
+		aggregated,
+		0,
+		...helpers.map((node, index) => ({ ...node, id: `helper-${index}` })),
+	);
+	nodes.forEach((node, index) => {
+		node.position = [index * 200, 0];
+	});
 	const connections = {};
 	for (let i = 0; i < nodes.length - 1; i++)
 		connections[nodes[i].name] = { main: [[{ node: nodes[i + 1].name, type: 'main', index: 0 }]] };
@@ -716,6 +823,14 @@ const assert = require('node:assert/strict');
 			},
 			{ location: 'trash' },
 			{ folderId: 'work', lastModifiedDateLte: 'tomorrow' },
+			{},
+			{ location: 'trash' },
+			{},
+			{ location: 'trash' },
+			{ location: 'trash', fetchMetadata: 'true' },
+			{ location: 'trash', fetchMetadata: 'true' },
+			{ location: 'trash' },
+			{ location: 'unsorted' },
 		]);
 		assert.deepEqual(
 			gets('/blocks')
@@ -733,7 +848,7 @@ const assert = require('node:assert/strict');
 		const adds = requests
 			.filter((r) => r.path === '/tasks' && r.method === 'POST')
 			.map((r) => r.body.tasks);
-		assert.deepEqual(adds.slice(-3), [
+		assert.deepEqual(adds.slice(-4), [
 			[{ markdown: 'Repeating', location: { type: 'inbox' }, repeat }],
 			[
 				{ markdown: 'A', location: { type: 'inbox' }, repeat },
@@ -749,6 +864,34 @@ const assert = require('node:assert/strict');
 				},
 			],
 			[{ markdown: 'Legacy', location: { type: 'inbox' }, taskInfo: { deadlineDate: 'tomorrow' } }],
+			[
+				{
+					markdown: 'Prepare',
+					location: { type: 'document', documentId: 'project-id' },
+					taskInfo: { scheduleDate: 'tomorrow' },
+				},
+			],
+		]);
+		const writes = (path) =>
+			requests.filter((r) => r.path === path && r.method !== 'GET').map((r) => r.body);
+		assert.deepEqual(
+			writes('/documents').filter((r) => r.documents?.[0].title === 'Project'),
+			[{ documents: [{ title: 'Project' }], destination: { destination: 'unsorted' } }],
+		);
+		assert.deepEqual(
+			writes('/documents/move').filter((r) => r.documentIds[0] === 'removed'),
+			[{ documentIds: ['removed'], destination: { destination: 'unsorted' } }],
+		);
+		assert.deepEqual(
+			writes('/blocks').filter((r) => r.markdown === 'Outline'),
+			[{ markdown: 'Outline', position: { position: 'start', pageId: 'project-id' } }],
+		);
+		assert.deepEqual(gets('/collections/sync/schema'), Array(5).fill({ format: 'schema' }));
+		assert.deepEqual(gets('/collections/sync/items'), Array(6).fill({ maxDepth: '0' }));
+		assert.deepEqual(writes('/collections/sync/items'), [
+			{ itemsToUpdate: [{ id: 'mint', properties: { count: 2 } }] },
+			{ items: [{ title: 'Sage', properties: { count: 0 } }] },
+			{ itemsToUpdate: [{ id: 'mint', properties: { count: 3.5 } }] },
 		]);
 		const edits = requests
 			.filter((r) => r.path === '/tasks' && r.method === 'PUT')

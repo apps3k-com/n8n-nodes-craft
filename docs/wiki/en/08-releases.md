@@ -2,6 +2,14 @@
 
 Check the installed package version under **Settings → Community nodes**. Compare it with [the package on npm](https://www.npmjs.com/package/n8n-nodes-craft-apps3k). This guide can describe features before your n8n installation has them.
 
+## Unreleased
+
+These actions for node version 2 are pending and unavailable in package 2.5.0. Existing workflows need no changes. All [three new examples](07-development.md) start with **Write Changes** off.
+
+- [Start a project](02-connections.md) with text and up to 20 tasks. Check the title, destination and dates before saving.
+- [Bring back a document from Trash](02-connections.md) and choose where to put it. The folder picker skips the reserved Daily Notes location.
+- [Compare multiple rows](04-collections.md) with a decimal point or comma. Preview the changes for each row. The default limit lets you save up to ten changes per run.
+
 ## 2.5.0 · December 18, 2026
 
 Update the package under **Settings → Community nodes** and add a new Craft node to try these features. Existing version-1 nodes keep their previous fields.

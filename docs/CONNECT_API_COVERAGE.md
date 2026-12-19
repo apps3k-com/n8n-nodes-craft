@@ -1,5 +1,12 @@
 # Craft Connect API coverage
 
+## Unreleased actions for node version 2
+
+- **Create Project** and **Restore From Trash** need [Space access](https://connect.craft.do/api-docs/space). They read `GET /documents` and check Trash by ID. A folder selection is checked against `GET /folders`. Project creation uses `POST /documents`, then the returned ID for optional `POST /tasks` and `POST /blocks` at the start of the document. The form allows up to 20 dated or undated tasks. Active documents with the same title block creation across the Space.
+- Restoring a document uses `PUT /documents/move` and checks the ID in Trash and at the chosen destination. Daily notes cannot be restored by this operation. The original folder is not inferred.
+- **Sync Items** uses the collection schema and a complete list of rows at `maxDepth=0` for the connected scope. It compares title, text or numeric keys and supports title, text, number and existing single-select values. It accepts 50 rows and 100,000 characters at most. A save can issue one PUT for changed rows and one POST for additions, followed by a fresh GET. It never issues DELETE. **Show Column Names** only reads the schema.
+- Each operation defaults to preview and requires a single input for writes. Saving checks the latest data. Preview results do not lock the target. Avoid concurrent writers. If a later request fails, inspect the changes already made in Craft before retrying.
+
 ## Added in 2.5.0
 
 - **Find by Link** and picker searches compare the space and document tokens of Craft app and web editor links with `clickableLink` from `GET /documents?fetchMetadata=true`. No request goes to the pasted URL. Space lookups subtract Trash. The result contains the API document ID.

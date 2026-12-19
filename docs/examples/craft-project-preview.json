@@ -1,0 +1,60 @@
+{
+	"name": "Craft · Preview a new project",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "f9cadec5-b520-4b95-99c5-5f5e75b7ddb8",
+			"name": "Start",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"connectionScope": "space",
+				"resource": "document",
+				"operation": "createProject",
+				"title": "Kitchen garden",
+				"destinationType": "unsorted",
+				"introduction": "## Plan\n\nGrow fresh herbs for the kitchen.",
+				"projectTasks": {
+					"task": [
+						{
+							"text": "Choose a sunny spot",
+							"scheduleDate": "today"
+						},
+						{
+							"text": "Plant the herbs",
+							"scheduleDate": "tomorrow"
+						}
+					]
+				},
+				"writeProject": false
+			},
+			"id": "61dd1ee1-d80e-4b72-bd87-f9520ed88b78",
+			"name": "Preview Project",
+			"type": "n8n-nodes-craft-apps3k.craftDocuments",
+			"typeVersion": 2,
+			"position": [330, 0],
+			"notes": "Choose a Space connection and a new title. Keep Write Changes off.\nWähle die Space-Verbindung und einen neuen Titel. Lass Write Changes aus.",
+			"notesInFlow": true
+		}
+	],
+	"connections": {
+		"Start": {
+			"main": [
+				[
+					{
+						"node": "Preview Project",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"active": false,
+	"settings": {
+		"executionOrder": "v1"
+	}
+}
