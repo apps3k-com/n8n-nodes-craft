@@ -1,8 +1,8 @@
 # 06 · Fehlerbehebung
 
-## Die KI findet eine Aktion aus dem Editor nicht · Noch nicht veröffentlicht
+## Die KI findet eine Aktion aus dem Editor nicht · Ab 2.6.1
 
-1. Vergleiche die Version von `n8n-nodes-craft-apps3k` unter **Settings → Community nodes** mit der [Versionsübersicht](08-releases.md). Sobald die Korrektur installiert ist, lass die KI die Aktionen für Node-Version 2 neu abrufen. Ein vorhandener Schritt mit Version 1 bietet weiterhin die bisherigen Aktionen.
+1. Vergleiche die Version von `n8n-nodes-craft-apps3k` unter **Settings → Community nodes** mit der [Versionsübersicht](08-releases.md). Ab Paketversion 2.6.1 kannst du die KI bitten, die Aktionen für Node-Version 2 neu abzurufen. Ein vorhandener Schritt mit Version 1 bietet weiterhin die bisherigen Aktionen.
 2. Für eine Projektvorschau brauchst du eine Craft-Verbindung für den gesamten Space. Bitte die KI um einen Entwurf, etwa „Plane in Craft Documents ein Projekt namens Küchengarten mit der Aufgabe Samen bestellen. Zeige nur die Vorschau.“
 3. Prüfe im Entwurf **Connection Scope → All Documents (Space)** und **Document → Create Project**. Lass **Write Changes** ausgeschaltet. Mit **Execute step** erhältst du die Vorschau mit `taskCount` gleich `1`. In Craft wird dabei nichts angelegt.
 

@@ -39,15 +39,15 @@ In n8n, open **Settings → Community nodes → Install** and enter `n8n-nodes-c
 
 Use document or page IDs for documents. For daily notes, enter `today`, `tomorrow`, `yesterday` or a date in `YYYY-MM-DD` format.
 
-## Unreleased · AI tools
+## Fixed in 2.6.1 · AI tools
 
-The n8n workflow builder can look up all 35 Craft Documents actions and all 27 Craft Daily Notes actions in node version 2. The same descriptions are available for the AI agent tools. Version 1 keeps its original actions and string IDs. Existing workflows and credentials need no changes.
+After updating, check **Settings → Community nodes** for **n8n-nodes-craft-apps3k 2.6.1** or later. The n8n workflow builder can look up all 35 Craft Documents actions and all 27 Craft Daily Notes actions in node version 2. The same descriptions are available for the AI agent tools. Version 1 keeps its original actions and string IDs. Existing workflows and credentials need no changes.
 
 Try a [project preview](https://apps3k-com.github.io/n8n-nodes-craft/wiki/en/06-troubleshooting.html) with **All Documents (Space)** and **Write Changes** off. The list of actions does not grant access to more documents.
 
 ## New in 2.6.0 for node version 2
 
-After updating, open **Settings → Community nodes** to check that **n8n-nodes-craft-apps3k** shows **2.6.0**. Add a new Craft node to try the new actions. Saved version-1 nodes keep their original controls.
+Add a new Craft node to try these actions. Saved version-1 nodes keep their original controls.
 
 Start with **Manual Trigger**, select one connection and leave **Write Changes** off. Run **Execute step** to inspect the result. Enable the switch only when you want to save.
 

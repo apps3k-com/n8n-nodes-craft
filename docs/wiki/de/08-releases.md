@@ -2,7 +2,7 @@
 
 Unter **Settings → Community nodes** siehst du die installierte Paketversion. Vergleiche sie mit [dem Paket auf npm](https://www.npmjs.com/package/n8n-nodes-craft-apps3k). Eine neue Anleitung bedeutet nicht automatisch, dass die zugehörigen Felder schon in deinem n8n verfügbar sind.
 
-## Noch nicht veröffentlicht · KI-Tools
+## 2.6.1 · 19. Dezember 2026
 
 Die KI in n8n erhält für Node-Version 2 die vollständige Liste der Aktionen und die passenden Auswahlfelder. Dazu gehören **Create Project**, **Restore From Trash**, **Sync Items** und **Edit Paragraph**. [So prüfst du eine Projektvorschau](06-troubleshooting.md). Node-Version 1 behält ihre bisherigen Aktionen und Kennungen. Du kannst bestehende Workflows und Zugänge weiterverwenden.
 

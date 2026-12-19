@@ -8,6 +8,10 @@ Implemented features include named document, collection, folder and task
 selectors, direct IDs, local picker pagination, space document management,
 task operations, collection schema compatibility and clear selection errors.
 
+Version 2.6.1 separates the descriptions for node versions 1 and 2. The n8n
+workflow builder and AI tools can find the complete action list for each
+version. The connection scope still determines which actions are available.
+
 Version 2.6.0 adds a project starter, document restoration,
 multi-row collection previews and paragraph editing by text and position.
 The four new manual examples use separate write switches. They show how to

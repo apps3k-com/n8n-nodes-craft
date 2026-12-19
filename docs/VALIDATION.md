@@ -23,7 +23,7 @@ after publishing.
 Connection details, inventory counts, access procedures and operational evidence
 are maintained separately in internal documentation.
 
-## Unreleased · AI tool descriptions
+## Version 2.6.1 checks · AI tool descriptions
 
 The regression tests cover both node versions, their action lists, nested task fields,
 collection selectors and document connection scopes. The integration check loads the

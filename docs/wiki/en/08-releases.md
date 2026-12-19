@@ -2,7 +2,7 @@
 
 Check the installed package version under **Settings → Community nodes**. Compare it with [the package on npm](https://www.npmjs.com/package/n8n-nodes-craft-apps3k). This guide can describe features before your n8n installation has them.
 
-## Unreleased · AI tools
+## 2.6.1 · December 19, 2026
 
 n8n AI tools receive the full action list and the matching selection fields for node version 2, including **Create Project**, **Restore From Trash**, **Sync Items** and **Edit Paragraph**. [Try a project preview](06-troubleshooting.md). Node version 1 keeps its original actions and IDs. Existing workflows and credentials need no changes.
 

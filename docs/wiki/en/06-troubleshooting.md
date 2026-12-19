@@ -1,8 +1,8 @@
 # 06 · Troubleshooting
 
-## An AI tool cannot find an action shown in the editor · Unreleased
+## An AI tool cannot find an action shown in the editor · Since 2.6.1
 
-1. Compare the version of `n8n-nodes-craft-apps3k` in **Settings → Community nodes** with the [release notes](08-releases.md). Once the fix is installed, ask the AI tool to look up the available actions again for node version 2. Existing version 1 steps keep their original actions.
+1. Compare the version of `n8n-nodes-craft-apps3k` in **Settings → Community nodes** with the [release notes](08-releases.md). With package version 2.6.1 or later, ask the AI tool to look up the available actions again for node version 2. Existing version 1 steps keep their original actions.
 2. A project preview requires a Craft connection for the entire space. Try asking for a draft such as “Plan a Kitchen garden project in Craft Documents with one task called Order seeds. Show a preview only.”
 3. Check **Connection Scope → All Documents (Space)** and **Document → Create Project** in the draft. Leave **Write Changes** off. Choose **Execute step**. The preview should show `taskCount` equal to `1` without creating anything in Craft.
 
