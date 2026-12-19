@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- n8n AI tools now receive all actions and the correct fields for the requested Craft node version. Version 2 includes **Create Project**, **Restore From Trash**, **Sync Items** and **Edit Paragraph**. Version 1 keeps its original actions and string IDs. Existing workflows and credentials need no changes.
+
 ## [2.6.0] - 2026-12-19
 
 ### Added

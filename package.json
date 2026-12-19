@@ -47,6 +47,7 @@
 		"test:watch": "vitest",
 		"check:docstrings": "node scripts/check-docstrings.cjs",
 		"test:runtime": "node scripts/runtime-smoke.cjs",
+		"test:ai-types": "node scripts/check-ai-types.cjs",
 		"release": "n8n-node release",
 		"prepublishOnly": "n8n-node prerelease"
 	},

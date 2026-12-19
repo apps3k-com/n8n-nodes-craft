@@ -40,33 +40,7 @@ export const documentDescription: INodeProperties[] = [
 		],
 		default: 'list',
 	},
-	{
-		displayName: 'Operation',
-		name: 'operation',
-		type: 'options',
-		noDataExpression: true,
-		displayOptions: {
-			show: { ...showOnlyForDocument, connectionScope: ['selected'], '@version': [2] },
-		},
-		options: [
-			{
-				name: 'List',
-				value: 'list',
-				action: 'List all documents',
-				description: 'Retrieve documents accessible through this connection',
-				routing: { request: { method: 'GET', url: '/documents' } },
-			},
-			{
-				name: 'Find by Link',
-				value: 'resolveLink',
-				action: 'Find a document by link',
-				description: 'Look up the document ID and title from a Craft app or web editor link',
-				routing: resolveLinkRouting,
-			},
-		],
-		default: 'list',
-	},
-	// Space connections expose the documented organization operations in version 2.
+	// n8n generates AI types from the first v2 selector. Keep the full set first and both scope guards.
 	{
 		displayName: 'Operation',
 		name: 'operation',
@@ -148,6 +122,32 @@ export const documentDescription: INodeProperties[] = [
 					},
 					output: { postReceive: [restoreDocument] },
 				},
+			},
+		],
+		default: 'list',
+	},
+	{
+		displayName: 'Operation',
+		name: 'operation',
+		type: 'options',
+		noDataExpression: true,
+		displayOptions: {
+			show: { ...showOnlyForDocument, connectionScope: ['selected'], '@version': [2] },
+		},
+		options: [
+			{
+				name: 'List',
+				value: 'list',
+				action: 'List all documents',
+				description: 'Retrieve documents accessible through this connection',
+				routing: { request: { method: 'GET', url: '/documents' } },
+			},
+			{
+				name: 'Find by Link',
+				value: 'resolveLink',
+				action: 'Find a document by link',
+				description: 'Look up the document ID and title from a Craft app or web editor link',
+				routing: resolveLinkRouting,
 			},
 		],
 		default: 'list',

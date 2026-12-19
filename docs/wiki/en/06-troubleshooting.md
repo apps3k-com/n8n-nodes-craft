@@ -1,5 +1,13 @@
 # 06 · Troubleshooting
 
+## An AI tool cannot find an action shown in the editor · Unreleased
+
+1. Compare the version of `n8n-nodes-craft-apps3k` in **Settings → Community nodes** with the [release notes](08-releases.md). Once the fix is installed, ask the AI tool to look up the available actions again for node version 2. Existing version 1 steps keep their original actions.
+2. A project preview requires a Craft connection for the entire space. Try asking for a draft such as “Plan a Kitchen garden project in Craft Documents with one task called Order seeds. Show a preview only.”
+3. Check **Connection Scope → All Documents (Space)** and **Document → Create Project** in the draft. Leave **Write Changes** off. Choose **Execute step**. The preview should show `taskCount` equal to `1` without creating anything in Craft.
+
+With **Selected Documents**, the **Document** resource offers only **List** and **Find by Link**. Choosing a scope in n8n does not extend Craft permissions. [Check the connection and project preview](02-connections.md).
+
 ## A paragraph is missing or has changed · Since 2.6.0
 
 In **Block → Edit Paragraph**, check the document or date first. The daily note needs to exist already. Add a plain test line outside lists and subpages in Craft. Refresh **Paragraph** and search for a word in the line. If your selection is out of date, turn **Write Changes** off, select the paragraph again and check the full text in `original`. After an interruption check Craft to see if the new line was saved.

@@ -11,6 +11,7 @@
  */
 import type { INodeType, INodeTypeDescription } from 'n8n-workflow';
 import { NodeConnectionTypes } from 'n8n-workflow';
+import { VersionedCraftNode } from '../shared/versionedNode';
 
 // Resource descriptions
 import { documentDescription } from './resources/document';
@@ -40,7 +41,7 @@ import { createCollectionFieldMethods } from '../shared/collectionMethods';
 const viewMethods = createViewMethods('craftDocumentsApi');
 const collectionMethods = createCollectionFieldMethods('craftDocumentsApi');
 
-export class CraftDocuments implements INodeType {
+class CraftDocumentsDefinition implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Craft Documents',
 		name: 'craftDocuments',
@@ -83,7 +84,8 @@ export class CraftDocuments implements INodeType {
 					{ name: 'All Documents (Space)', value: 'space' },
 				],
 				default: 'selected',
-				description: 'Match the scope chosen when creating your Craft API connection',
+				description:
+					'Folders, tasks and document changes require All Documents (Space). With Selected Documents, use Document → List or Find by Link.',
 				displayOptions: { show: { '@version': [2] } },
 			},
 			// Resource selector
@@ -178,4 +180,10 @@ export class CraftDocuments implements INodeType {
 			getCollectionFields: collectionMethods.getCollectionFields,
 		},
 	};
+}
+
+export class CraftDocuments extends VersionedCraftNode<CraftDocumentsDefinition> {
+	constructor() {
+		super(new CraftDocumentsDefinition());
+	}
 }

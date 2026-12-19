@@ -51,7 +51,7 @@ describe('importable workflow examples', () => {
 				expect(n.disabled).not.toBe(true);
 				const p = n.parameters;
 				expect(String(p.resource) + '.' + String(p.operation)).toBe(step);
-				const { description } = nodes[n.type as keyof typeof nodes];
+				const { description } = nodes[n.type as keyof typeof nodes].getNodeType(n.typeVersion);
 				const selector = description.properties.find(
 					(f) => f.name === 'operation' && NodeHelpers.displayParameter(p, f, n, description),
 				);

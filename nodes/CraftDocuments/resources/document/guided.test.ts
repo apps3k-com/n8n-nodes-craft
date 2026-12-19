@@ -31,8 +31,9 @@ function setup(
 		trashDocumentId: { mode: 'list', value: 'old' },
 		...overrides,
 	};
-	const fields = node.description.properties.filter((p) =>
-		NodeHelpers.displayParameter(params, p, { typeVersion: version }, node.description),
+	const { description } = node.getNodeType(version);
+	const fields = description.properties.filter((p) =>
+		NodeHelpers.displayParameter(params, p, { typeVersion: version }, description),
 	);
 	const op = (fields.find((p) => p.name === 'operation')?.options as INodePropertyOptions[])?.find(
 		(o) => o.value === operation,

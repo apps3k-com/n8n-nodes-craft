@@ -13,8 +13,9 @@ function visible(
 	parameters: INodeParameters,
 ) {
 	const node = { typeVersion: version };
-	return nodeType.description.properties.filter((p) =>
-		NodeHelpers.displayParameter(parameters, p, node, nodeType.description),
+	const { description } = nodeType.getNodeType(version);
+	return description.properties.filter((p) =>
+		NodeHelpers.displayParameter(parameters, p, node, description),
 	);
 }
 
@@ -63,13 +64,14 @@ describe('n8n actual parameter display engine', () => {
 	it('retains saved string IDs and v1 defaults with n8n parameter normalization', () => {
 		const parameters = { resource: 'block', operation: 'get', blockId: 'legacy-id' };
 		const node = { typeVersion: 1 };
+		const { description } = documents.getNodeType(1);
 		const resolved = NodeHelpers.getNodeParameters(
-			documents.description.properties,
+			description.properties,
 			parameters,
 			true,
 			false,
 			node,
-			documents.description,
+			description,
 		);
 		expect(resolved?.blockId).toBe('legacy-id');
 		expect(resolved).not.toHaveProperty('connectionScope');
@@ -95,13 +97,15 @@ describe('collection routing compatibility', () => {
 			active: false,
 			nodeTypes: {
 				getByName: () => documents,
-				getByNameAndVersion: () => documents,
+				getByNameAndVersion: () => documents.getNodeType(version),
 				getKnownTypes: () => ({}),
 			},
 		});
-		const selector = documents.description.properties.find(
-			(p) => p.name === 'operation' && p.displayOptions?.show?.resource?.includes('collection'),
-		)!;
+		const selector = documents
+			.getNodeType(version)
+			.description.properties.find(
+				(p) => p.name === 'operation' && p.displayOptions?.show?.resource?.includes('collection'),
+			)!;
 		const operation = selector.options!.find((o) => 'value' in o && o.value === 'getItems')!;
 		const route = 'routing' in operation ? (operation.routing!.request!.url as string) : '';
 		expect(workflow.expression.getSimpleParameterValue(node, route, 'manual', {})).toBe(

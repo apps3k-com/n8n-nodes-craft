@@ -46,8 +46,9 @@ function testSync(
 		pastedRows: source,
 		...options,
 	};
-	const props = node.description.properties.filter((p) =>
-		NodeHelpers.displayParameter(values, p, { typeVersion: version }, node.description),
+	const { description } = node.getNodeType(version);
+	const props = description.properties.filter((p) =>
+		NodeHelpers.displayParameter(values, p, { typeVersion: version }, description),
 	);
 	const op = (props.find((p) => p.name === 'operation')?.options as INodePropertyOptions[])?.find(
 		(o) => o.value === 'syncItems',

@@ -1,5 +1,13 @@
 # 06 · Fehlerbehebung
 
+## Die KI findet eine Aktion aus dem Editor nicht · Noch nicht veröffentlicht
+
+1. Vergleiche die Version von `n8n-nodes-craft-apps3k` unter **Settings → Community nodes** mit der [Versionsübersicht](08-releases.md). Sobald die Korrektur installiert ist, lass die KI die Aktionen für Node-Version 2 neu abrufen. Ein vorhandener Schritt mit Version 1 bietet weiterhin die bisherigen Aktionen.
+2. Für eine Projektvorschau brauchst du eine Craft-Verbindung für den gesamten Space. Bitte die KI um einen Entwurf, etwa „Plane in Craft Documents ein Projekt namens Küchengarten mit der Aufgabe Samen bestellen. Zeige nur die Vorschau.“
+3. Prüfe im Entwurf **Connection Scope → All Documents (Space)** und **Document → Create Project**. Lass **Write Changes** ausgeschaltet. Mit **Execute step** erhältst du die Vorschau mit `taskCount` gleich `1`. In Craft wird dabei nichts angelegt.
+
+Bei **Selected Documents** stehen unter **Document** nur **List** und **Find by Link** zur Verfügung. Die Auswahl im Node ändert die Freigabe in Craft nicht. [Verbindung und Projektvorschau prüfen](02-connections.md).
+
 ## Der Absatz fehlt oder wurde inzwischen geändert · Ab 2.6.0
 
 Prüfe in **Block → Edit Paragraph** zuerst das Dokument oder das Datum. Der gewählte Tag muss schon eine Tagesnotiz haben. Lege in Craft zum Testen eine normale Textzeile außerhalb von Listen und Unterseiten an. Lade **Paragraph** neu und suche nach einem Wort der Zeile. Bei veraltetem Stand schalte **Write Changes** aus, wähle den Absatz erneut und prüfe den vollständigen Text unter `original`. Nach einer Unterbrechung prüfe in Craft, ob die neue Zeile bereits zu sehen ist.

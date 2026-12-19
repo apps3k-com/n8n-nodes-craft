@@ -49,8 +49,9 @@ for (const [kind, node] of [
 			viewType: 'table',
 			...values,
 		};
-		const props = node.description.properties.filter((p) =>
-			NodeHelpers.displayParameter(parameters, p, { typeVersion: version }, node.description),
+		const { description } = node.getNodeType(version);
+		const props = description.properties.filter((p) =>
+			NodeHelpers.displayParameter(parameters, p, { typeVersion: version }, description),
 		);
 		const options = props.find((p) => p.name === 'operation')?.options as INodePropertyOptions[];
 		const action = options?.find((o) => o.value === operation);

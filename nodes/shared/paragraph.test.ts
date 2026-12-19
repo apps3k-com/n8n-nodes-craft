@@ -54,8 +54,9 @@ function editor(
 		newText: changed.markdown,
 		...overrides,
 	};
-	const fields = node.description.properties.filter((p) =>
-		NodeHelpers.displayParameter(values, p, { typeVersion: version }, node.description),
+	const { description } = node.getNodeType(version);
+	const fields = description.properties.filter((p) =>
+		NodeHelpers.displayParameter(values, p, { typeVersion: version }, description),
 	);
 	const ops = fields.filter((p) => p.name === 'operation');
 	const op = (ops[0].options as INodePropertyOptions[]).find((p) => p.value === 'editParagraph');

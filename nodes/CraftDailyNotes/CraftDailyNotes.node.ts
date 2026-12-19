@@ -5,6 +5,7 @@
  */
 import type { INodeType, INodeTypeDescription } from 'n8n-workflow';
 import { NodeConnectionTypes } from 'n8n-workflow';
+import { VersionedCraftNode } from '../shared/versionedNode';
 
 // Resource descriptions
 import { blockDescription } from './resources/block';
@@ -26,7 +27,7 @@ import { createCollectionFieldMethods } from '../shared/collectionMethods';
 const viewMethods = createViewMethods('craftDailyNotesApi');
 const collectionMethods = createCollectionFieldMethods('craftDailyNotesApi');
 
-export class CraftDailyNotes implements INodeType {
+class CraftDailyNotesDefinition implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Craft Daily Notes',
 		name: 'craftDailyNotes',
@@ -129,4 +130,10 @@ export class CraftDailyNotes implements INodeType {
 			getCollectionFields: collectionMethods.getCollectionFields,
 		},
 	};
+}
+
+export class CraftDailyNotes extends VersionedCraftNode<CraftDailyNotesDefinition> {
+	constructor() {
+		super(new CraftDailyNotesDefinition());
+	}
 }

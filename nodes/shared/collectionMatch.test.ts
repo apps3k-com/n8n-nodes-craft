@@ -97,10 +97,11 @@ for (const [kind, node] of [
 			expect(props.find((p) => p.name === 'writeChanges')?.default).toBe(false);
 			expect(props.find((p) => p.name === 'columns')?.type).toBe('resourceMapper');
 			const p = { resource: 'collection', operation: 'list' };
-			const old = node.description.properties.find(
+			const { description } = node.getNodeType(1);
+			const old = description.properties.find(
 				(f) =>
 					f.name === 'operation' &&
-					NodeHelpers.displayParameter(p, f, { typeVersion: 1 }, node.description),
+					NodeHelpers.displayParameter(p, f, { typeVersion: 1 }, description),
 			);
 			expect(old?.options?.some((x) => 'value' in x && x.value === 'upsertItem')).toBe(false);
 		});

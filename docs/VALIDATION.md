@@ -23,6 +23,36 @@ after publishing.
 Connection details, inventory counts, access procedures and operational evidence
 are maintained separately in internal documentation.
 
+## Unreleased · AI tool descriptions
+
+The regression tests cover both node versions, their action lists, nested task fields,
+collection selectors and document connection scopes. The integration check loads the
+built package in n8n 3.6.4 and calls its `get_node_types` handler locally for the two
+nodes and their two AI tool variants. It checks explicit versions and the default
+lookup. No Craft connection or running n8n server is required.
+
+After `npm run build` and `npm test`, run `npm run test:ai-types` with `N8N_DIR` set to
+the directory containing n8n's `package.json`. The check uses n8n internals, so
+verify the loader and tool imports when testing a different n8n release.
+To check the packed artifact with an isolated n8n installation, use the following
+commands from the project directory.
+
+```sh
+package_dir=$(mktemp -d)
+npm pack --ignore-scripts --pack-destination "$package_dir"
+tar -xzf "$package_dir"/*.tgz -C "$package_dir"
+docker run --rm --network none --read-only --tmpfs /tmp \
+  -e HOME=/tmp -e N8N_USER_FOLDER=/tmp/home \
+  -e NODE_PATH=/usr/local/lib/node_modules/n8n/node_modules \
+  -v "$package_dir/package:/package:ro" \
+  -v "$PWD/scripts/check-ai-types.cjs:/test.cjs:ro" \
+  --entrypoint node n8nio/n8n:3.6.4 /test.cjs /package
+```
+
+Expect 35 Documents and 27 Daily Notes actions for version 2, and 16 and 19
+respectively for version 1. Each AI tool must match the corresponding node.
+Connection permissions and the scope selected in the editor still apply.
+
 ## Version 2.6.0 checks
 
 Tests cover Space-only project creation and restoration, duplicate titles, stale selections, partial results and separate opt-in switches. The isolated n8n router created a project in a Craft test space, checked the introduction and task dates, removed the test tasks and moved the document to Trash. Restores to Unsorted, Templates and a folder were verified. Each move checked the precise destination in the receipt and membership in the destination list. Test documents were returned to Trash. These checks do not empty Trash.
