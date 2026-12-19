@@ -1,10 +1,10 @@
 # 06 · Fehlerbehebung
 
-## Der Absatz fehlt oder wurde inzwischen geändert · Noch nicht veröffentlicht
+## Der Absatz fehlt oder wurde inzwischen geändert · Ab 2.6.0
 
 Prüfe in **Block → Edit Paragraph** zuerst das Dokument oder das Datum. Der gewählte Tag muss schon eine Tagesnotiz haben. Lege in Craft zum Testen eine normale Textzeile außerhalb von Listen und Unterseiten an. Lade **Paragraph** neu und suche nach einem Wort der Zeile. Bei veraltetem Stand schalte **Write Changes** aus, wähle den Absatz erneut und prüfe den vollständigen Text unter `original`. Nach einer Unterbrechung prüfe in Craft, ob die neue Zeile bereits zu sehen ist.
 
-## Der Schreibvorgang wurde unterbrochen · Noch nicht veröffentlicht
+## Der Schreibvorgang wurde unterbrochen · Ab 2.6.0
 
 Schalte **Write Changes** aus. Prüfe zuerst in Craft, welche Schritte bereits angekommen sind. Warte bei **429** bis zum Ende der angezeigten Pause.
 

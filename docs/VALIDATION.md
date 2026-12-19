@@ -23,7 +23,7 @@ after publishing.
 Connection details, inventory counts, access procedures and operational evidence
 are maintained separately in internal documentation.
 
-## Unreleased checks
+## Version 2.6.0 checks
 
 Tests cover Space-only project creation and restoration, duplicate titles, stale selections, partial results and separate opt-in switches. The isolated n8n router created a project in a Craft test space, checked the introduction and task dates, removed the test tasks and moved the document to Trash. Restores to Unsorted, Templates and a folder were verified. Each move checked the precise destination in the receipt and membership in the destination list. Test documents were returned to Trash. These checks do not empty Trash.
 

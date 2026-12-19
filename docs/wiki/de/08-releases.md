@@ -2,9 +2,9 @@
 
 Unter **Settings → Community nodes** siehst du die installierte Paketversion. Vergleiche sie mit [dem Paket auf npm](https://www.npmjs.com/package/n8n-nodes-craft-apps3k). Eine neue Anleitung bedeutet nicht automatisch, dass die zugehörigen Felder schon in deinem n8n verfügbar sind.
 
-## Noch nicht veröffentlicht
+## 2.6.0 · 19. Dezember 2026
 
-Die folgenden Aktionen für Node-Version 2 sind in Paket 2.5.0 noch nicht enthalten. Bestehende Workflows kannst du weiterverwenden. Alle [vier neuen Vorlagen](07-development.md) starten mit **Write Changes** aus.
+Die vier neuen Aktionen findest du in Node-Version 2. Bestehende Workflows kannst du weiterverwenden. Alle [vier neuen Vorlagen](07-development.md) starten mit **Write Changes** aus.
 
 - [Ein Projekt anlegen](02-connections.md) mit Text und bis zu 20 Aufgaben. Prüfe Titel, Ziel und Termine vor dem Speichern.
 - [Ein Dokument aus dem Papierkorb holen](02-connections.md) und das Ziel selbst wählen. Die Ordnerauswahl lässt den reservierten Bereich für Tagesnotizen aus.

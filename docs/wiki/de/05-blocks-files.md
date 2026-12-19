@@ -2,7 +2,7 @@
 
 Ein Block ist zum Beispiel ein Absatz, eine Überschrift oder ein Anhang. Mit **Block → Get** liest du den Inhalt eines Dokuments oder einer Tagesnotiz und findest die Kennungen der einzelnen Blöcke.
 
-## Einen Absatz anhand des Textes ändern · Noch nicht veröffentlicht
+## Einen Absatz anhand des Textes ändern · Ab 2.6.0
 
 Mit **Block → Edit Paragraph** in Node-Version 2 wählst du einen Absatz direkt aus dem Text aus. Du brauchst keine Kennung. Nutze zuerst ein eigenes Testdokument oder eine vorhandene Tagesnotiz und füge dort eine einzelne Zeile wie „Treffen am Freitag.“ als normalen Text ein.
 

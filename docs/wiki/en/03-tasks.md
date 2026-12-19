@@ -2,7 +2,7 @@
 
 Start with **Craft Daily Notes** for a simple task list. To work with tasks in a specific document, use **Craft Documents → All Documents (Space)** and node version 2.
 
-> **Unreleased** · Use [Document → Create Project](02-connections.md) to plan up to 20 tasks for a new project at once. Keep **Write Changes** off to review the tasks and dates first.
+> **Since 2.6.0** · Use [Document → Create Project](02-connections.md) to plan up to 20 tasks for a new project at once. Keep **Write Changes** off to review the tasks and dates first.
 
 ## Find tasks
 

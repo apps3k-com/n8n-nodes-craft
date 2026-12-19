@@ -1,6 +1,6 @@
 # Craft Connect API coverage
 
-## Unreleased actions for node version 2
+## Added in 2.6.0 for node version 2
 
 - **Create Project** and **Restore From Trash** need [Space access](https://connect.craft.do/api-docs/space). They read `GET /documents` and check Trash by ID. A folder selection is checked against `GET /folders`. Project creation uses `POST /documents`, then the returned ID for optional `POST /tasks` and `POST /blocks` at the start of the document. The form allows up to 20 dated or undated tasks. Active documents with the same title block creation across the Space.
 - Restoring a document uses `PUT /documents/move` and checks the ID in Trash and at the chosen destination. Daily notes cannot be restored by this operation. The original folder is not inferred.

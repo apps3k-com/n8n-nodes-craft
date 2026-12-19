@@ -8,7 +8,7 @@ Implemented features include named document, collection, folder and task
 selectors, direct IDs, local picker pagination, space document management,
 task operations, collection schema compatibility and clear selection errors.
 
-Unreleased node version 2 work adds a project starter, document restoration,
+Version 2.6.0 adds a project starter, document restoration,
 multi-row collection previews and paragraph editing by text and position.
 The four new manual examples use separate write switches. They show how to
 check the destination, planned tasks, paragraphs or cell differences before

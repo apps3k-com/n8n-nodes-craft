@@ -33,7 +33,7 @@ Matching ignores leading and trailing spaces and respects letter case. Use a tex
 
 Send one input at a time when saving. Use [Loop Over Items](07-development.md) with **Batch Size** `1`. Each comparison reads every row without nested content. Concurrent runs for the same key can create duplicates between reading and saving. After a connection failure, check the collection before trying again.
 
-## Compare multiple rows · Unreleased
+## Compare multiple rows · Since 2.6.0
 
 Use **Collection → Sync Items** to add rows and update existing values. Both **Craft Documents** and **Craft Daily Notes** support this in node version 2 for collections your connection can access.
 

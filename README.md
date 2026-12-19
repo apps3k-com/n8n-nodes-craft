@@ -39,9 +39,11 @@ In n8n, open **Settings → Community nodes → Install** and enter `n8n-nodes-c
 
 Use document or page IDs for documents. For daily notes, enter `today`, `tomorrow`, `yesterday` or a date in `YYYY-MM-DD` format.
 
-## Unreleased previews for node version 2
+## New in 2.6.0 for node version 2
 
-These actions are in development. Package 2.5.0 does not include them. Start with **Manual Trigger**, select one connection and leave **Write Changes** off. Run **Execute step** to inspect the result. Enable the switch only when you want to save.
+After updating, open **Settings → Community nodes** to check that **n8n-nodes-craft-apps3k** shows **2.6.0**. Add a new Craft node to try the new actions. Saved version-1 nodes keep their original controls.
+
+Start with **Manual Trigger**, select one connection and leave **Write Changes** off. Run **Execute step** to inspect the result. Enable the switch only when you want to save.
 
 | What you want to do | Choose | First check |
 | --- | --- | --- |
@@ -50,7 +52,7 @@ These actions are in development. Package 2.5.0 does not include them. Start wit
 | Compare spreadsheet rows with Craft | **Collection → Sync Items** in either node | Use **Show Column Names**, then paste headings and rows. Review the counts and each changed cell. |
 | Correct a plain paragraph by its words | **Block → Edit Paragraph** in either node | Pick a document or existing daily note. Compare the original with the new line and check the position. |
 
-The initial write limit for **Sync Items** is 10 changes per run. You can compare up to 50 rows at once. Empty cells preserve existing values. A second run with identical data skips the write. Writes can complete in stages. After an interruption check Craft before running the step again. Saved workflows keep their existing controls.
+The initial write limit for **Sync Items** is 10 changes per run. You can compare up to 50 rows at once. Empty cells preserve existing values. A second run with identical data skips the write. Writes can complete in stages. After an interruption check Craft before running the step again. Saved workflows keep their existing controls. The [English](https://apps3k-com.github.io/n8n-nodes-craft/wiki/en/07-development.html) and [German](https://apps3k-com.github.io/n8n-nodes-craft/wiki/de/07-development.html) guides provide four new examples with **Write Changes** off.
 
 ## New in 2.5.0 for node version 2
 
@@ -60,8 +62,6 @@ The initial write limit for **Sync Items** is 10 changes per run. You can compar
 - **Collection → Add or Update Item** previews a match by title, text or number. Review the differences and optionally enable **Write Changes**. Use one input at a time and avoid concurrent writes to the same key.
 - Use **Collection → List Views** to see saved layouts, create a table, gallery or Kanban board, rename it or choose the active view. **Delete View** requires confirmation and only removes an inactive layout.
 - Import one of the three starter workflows from the [English](https://apps3k-com.github.io/n8n-nodes-craft/wiki/en/07-development.html) or [German](https://apps3k-com.github.io/n8n-nodes-craft/wiki/de/07-development.html) guide. They start manually with writes disabled. Select your connection after importing.
-
-After updating, open **Settings → Community nodes** to check that **n8n-nodes-craft-apps3k** shows **2.5.0**. Add a new Craft node to try the new actions. Saved version-1 nodes keep their original controls.
 
 ## Choose by name in node version 2
 

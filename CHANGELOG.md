@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-19
+
 ### Added
 
 - **Document → Create Project** starts a Space document with an introduction, up to 20 tasks with optional dates, or both. An existing active title stops the action.

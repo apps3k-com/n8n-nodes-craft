@@ -2,9 +2,9 @@
 
 Check the installed package version under **Settings → Community nodes**. Compare it with [the package on npm](https://www.npmjs.com/package/n8n-nodes-craft-apps3k). This guide can describe features before your n8n installation has them.
 
-## Unreleased
+## 2.6.0 · December 19, 2026
 
-These actions for node version 2 are pending and unavailable in package 2.5.0. Existing workflows need no changes. All [four new examples](07-development.md) start with **Write Changes** off.
+Use node version 2 for the four new actions. Existing workflows need no changes. All [four new examples](07-development.md) start with **Write Changes** off.
 
 - [Start a project](02-connections.md) with text and up to 20 tasks. Check the title, destination and dates before saving.
 - [Bring back a document from Trash](02-connections.md) and choose where to put it. The folder picker skips the reserved Daily Notes location.

@@ -17,9 +17,9 @@ Die Vorlagen starten von Hand. Sie enthalten keine Zugangsdaten und schreiben mi
 3. Wähle die Datei. Öffne jeden Craft-Schritt und wähle deine Verbindung. Ergänze die Angaben aus der Tabelle.
 4. Klicke auf **Execute workflow** und prüfe die Ausgabe des letzten Schritts. Fehlt eine Aktion, prüfe [Paket und Version](08-releases.md).
 
-## Vier neue Vorschauen · Noch nicht veröffentlicht
+## Vier neue Vorschauen · Ab 2.6.0
 
-Die folgenden Dateien brauchen eine Entwicklungsversion mit den neuen Aktionen. In 2.5.0 fehlen sie noch. Importiere die Datei wie oben beschrieben und wähle eine **Craft Documents**-Verbindung für **All Documents (Space)**. Lass **Write Changes** beim ersten Lauf aus.
+Für diese vier Vorlagen brauchst du das Paket 2.6.0 oder neuer. Importiere die Datei wie oben beschrieben und wähle eine **Craft Documents**-Verbindung für **All Documents (Space)**. Lass **Write Changes** beim ersten Lauf aus.
 
 | Vorlage | So probierst du sie aus | Ergebnis |
 | --- | --- | --- |

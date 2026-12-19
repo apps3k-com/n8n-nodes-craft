@@ -1,10 +1,10 @@
 # 06 · Troubleshooting
 
-## A paragraph is missing or has changed · Unreleased
+## A paragraph is missing or has changed · Since 2.6.0
 
 In **Block → Edit Paragraph**, check the document or date first. The daily note needs to exist already. Add a plain test line outside lists and subpages in Craft. Refresh **Paragraph** and search for a word in the line. If your selection is out of date, turn **Write Changes** off, select the paragraph again and check the full text in `original`. After an interruption check Craft to see if the new line was saved.
 
-## Saving was interrupted · Unreleased
+## Saving was interrupted · Since 2.6.0
 
 Turn **Write Changes** off. Check Craft to see which steps already finished. For **429**, wait until the rate limit resets.
 

@@ -33,7 +33,7 @@ Text wird ohne Leerzeichen am Anfang und Ende verglichen. Groß- und Kleinschrei
 
 Verarbeite beim Schreiben genau eine Eingabe pro Durchlauf. Nutze dafür [Loop Over Items](07-development.md) mit **Batch Size** `1`. Der Vergleich liest alle Zeilen ohne Unterinhalte. Gleichzeitige Läufe für denselben Schlüssel können zwischen Lesen und Speichern doppelte Zeilen erzeugen. Prüfe nach einem Verbindungsabbruch zuerst den Tabelleninhalt.
 
-## Mehrere Zeilen abgleichen · Noch nicht veröffentlicht
+## Mehrere Zeilen abgleichen · Ab 2.6.0
 
 Mit **Collection → Sync Items** kannst du neue Zeilen anlegen und vorhandene Werte aktualisieren. Die Funktion gibt es in Node-Version 2 bei **Craft Documents** und **Craft Daily Notes** für Tabellen, die deine Verbindung erreicht.
 

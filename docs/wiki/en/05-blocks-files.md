@@ -2,7 +2,7 @@
 
 A paragraph, heading or attachment is a block. Use **Block → Get** to read the content of a document or daily note and find the individual block IDs.
 
-## Edit a paragraph by its text · Unreleased
+## Edit a paragraph by its text · Since 2.6.0
 
 In node version 2, **Block → Edit Paragraph** lets you find a paragraph by its words without entering an ID. Use a test document or an existing daily note. Add a plain line such as “Meet on Friday.” in Craft.
 

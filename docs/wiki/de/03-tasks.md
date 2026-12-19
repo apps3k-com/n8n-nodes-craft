@@ -2,7 +2,7 @@
 
 Für eine erste Aufgabenliste genügt **Craft Daily Notes**. Für Aufgaben in einem bestimmten Dokument brauchst du **Craft Documents → All Documents (Space)** und Node-Version 2.
 
-> **Noch nicht veröffentlicht** · Für ein neues Projekt kannst du mit [Document → Create Project](02-connections.md) bis zu 20 Aufgaben auf einmal planen. Lass **Write Changes** aus, um zuerst die Aufgaben und Termine zu prüfen.
+> **Ab 2.6.0** · Für ein neues Projekt kannst du mit [Document → Create Project](02-connections.md) bis zu 20 Aufgaben auf einmal planen. Lass **Write Changes** aus, um zuerst die Aufgaben und Termine zu prüfen.
 
 ## Aufgaben finden
 

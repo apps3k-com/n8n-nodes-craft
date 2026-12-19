@@ -17,9 +17,9 @@ These workflows start manually. They contain no credentials and make no changes 
 3. Select the file. Open each Craft step and select your connection. Fill in the remaining settings from the table.
 4. Click **Execute workflow** and review the last step's output. If an action is missing, [check the installed package and version](08-releases.md).
 
-## Four new previews · Unreleased
+## Four new previews · Since 2.6.0
 
-These files require a development build with the new actions. They are unavailable in 2.5.0. Import the file as described above and select a **Craft Documents** connection for **All Documents (Space)**. Leave **Write Changes** off for your first run.
+These four examples require package 2.6.0 or later. Import the file as described above and select a **Craft Documents** connection for **All Documents (Space)**. Leave **Write Changes** off for your first run.
 
 | Template | How to try it | Result |
 | --- | --- | --- |

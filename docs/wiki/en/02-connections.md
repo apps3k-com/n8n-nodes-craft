@@ -44,7 +44,7 @@ Choose **Document → List**. Turn on **Hide Trash** to skip deleted documents. 
 
 For today's note choose **Location → Daily Notes** and enter `today` in both **Daily Note From** and **Daily Note Through**. If the note does not exist, the list is empty. Choose **Location → Trash** when you need deleted documents.
 
-## Start a project with tasks · Unreleased
+## Start a project with tasks · Since 2.6.0
 
 Use node version 2 and **Craft Documents → All Documents (Space)**. Start with a **Manual Trigger** as the only previous step to send one input item.
 
@@ -56,7 +56,7 @@ Use node version 2 and **Craft Documents → All Documents (Space)**. Start with
 
 An active document with the same title anywhere in the space stops the run, even in another folder. The title check ignores case. Avoid parallel runs for the same title. Craft creates the document, adds the tasks and places the introduction above them. [What if only part of the project appears?](06-troubleshooting.md)
 
-## Restore a document from Trash · Unreleased
+## Restore a document from Trash · Since 2.6.0
 
 1. With the same Space connection, choose **Document → Restore From Trash**. Search by title in **Document in Trash**. Compare the last change time and ID if titles match.
 2. Select **Unsorted**, **Templates** or **Folder** as the destination. Pick the folder yourself if you want to restore the previous location.

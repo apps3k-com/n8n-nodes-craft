@@ -44,7 +44,7 @@ Wähle **Document → List** und schalte **Hide Trash** ein, wenn du nur vorhand
 
 Für die heutige Tagesnotiz wähle **Location → Daily Notes** und trage in **Daily Note From** und **Daily Note Through** jeweils `today` ein. Wenn es noch keine Notiz gibt, bleibt die Liste leer. Zum Prüfen des Papierkorbs wählst du weiterhin **Location → Trash**.
 
-## Ein Projekt mit Aufgaben anlegen · Noch nicht veröffentlicht
+## Ein Projekt mit Aufgaben anlegen · Ab 2.6.0
 
 Du brauchst Node-Version 2 und **Craft Documents → All Documents (Space)**. Schließe für den ersten Versuch nur einen **Manual Trigger** an. So erhält der Schritt genau eine Eingabe.
 
@@ -56,7 +56,7 @@ Du brauchst Node-Version 2 und **Craft Documents → All Documents (Space)**. Sc
 
 Ein aktives Dokument mit demselben Titel stoppt den Lauf im ganzen Space, auch in einem anderen Ordner. Groß- und Kleinschreibung spielen beim Titelvergleich keine Rolle. Führe für denselben Titel keine parallelen Läufe aus. Craft legt das Dokument an, fügt die Aufgaben hinzu und setzt die Einleitung darüber. [Was tun, wenn nur ein Teil angekommen ist?](06-troubleshooting.md)
 
-## Aus dem Papierkorb wiederherstellen · Noch nicht veröffentlicht
+## Aus dem Papierkorb wiederherstellen · Ab 2.6.0
 
 1. Wähle mit derselben Space-Verbindung **Document → Restore From Trash**. Suche unter **Document in Trash** nach dem Titel. Vergleiche bei gleichen Namen den Zeitpunkt der letzten Änderung und die Kennung.
 2. Wähle **Unsorted**, **Templates** oder **Folder** als neues Ziel. Der ursprüngliche Ordner wird nicht automatisch ermittelt.
