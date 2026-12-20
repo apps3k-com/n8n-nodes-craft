@@ -1,0 +1,71 @@
+{
+	"name": "Craft · Preview an agenda",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "a9163f1f-b262-4c9a-9977-5382ffb60aea",
+			"name": "Start",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"connectionScope": "selected",
+				"resource": "block",
+				"operation": "addContent",
+				"paragraphDocument": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"contentPosition": "end",
+				"contentLines": {
+					"line": [
+						{
+							"kind": "h2",
+							"text": "Picnic"
+						},
+						{
+							"kind": "paragraph",
+							"text": "3. Mai 2027"
+						},
+						{
+							"kind": "bullet",
+							"text": "Bring water"
+						},
+						{
+							"kind": "task",
+							"text": "Pack a blanket"
+						}
+					]
+				},
+				"writeContent": false
+			},
+			"id": "6676cdd0-99f9-403f-8d62-7fe27551c529",
+			"name": "Add Content",
+			"type": "n8n-nodes-craft-apps3k.craftDocuments",
+			"typeVersion": 2,
+			"position": [330, 0],
+			"notes": "Choose an existing test document. Leave Write Changes off. Check the four lines in the preview.\nWähle ein vorhandenes Testdokument. Lass Write Changes aus. Prüfe die vier Zeilen in der Vorschau.",
+			"notesInFlow": true
+		}
+	],
+	"connections": {
+		"Start": {
+			"main": [
+				[
+					{
+						"node": "Add Content",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"active": false,
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

@@ -23,6 +23,16 @@ after publishing.
 Connection details, inventory counts, access procedures and operational evidence
 are maintained separately in internal documentation.
 
+## Unreleased checks · Guided content
+
+Automated tests cover all 14 styles, punctuation in literal text, local dates that differ from UTC, manual write switches, single-item writes, stale and cross-page selections, incomplete responses, duplicate prevention, exact deletion confirmation and checks after saving. Version 1 retains its original action set. The n8n catalogue checks both nodes and their AI tools, including nested line controls and text-relative positions.
+
+The isolated n8n 3.6.4 runtime fixture includes 30 additional scenarios. It exercises previews, writes, unchanged repeats, Markdown insertion and actual binary inputs at both upload entry points against synthetic responses. The complete fixture covers 106 scenarios.
+
+Two separate n8n workflows each ran 15 Craft steps with a dedicated test Space, once in a document and once in an existing daily note. They added a mixed sequence of 15 lines, posted a comment, moved and deleted individual test paragraphs, inserted Markdown, placed two files around a heading and reused the Space date. Each workflow made seven writes. Repeating the same content and comment added no second copy. Checks compared the resulting text, order, comment and attachment positions. The test data was removed and the original inventory verified.
+
+All 16 manual examples were imported, exported and run with test targets. They preserved their parameters, links between steps and inactive status. The workflows made only read requests. This exercises the Space connection. Separate credentials restricted to Selected Documents or Daily Notes can have different permissions. No concurrent editor or notification delivery was tested.
+
 ## Version 2.7.0 checks · Folders and tables
 
 The folder tests cover paths, nested moves, repeated moves, duplicate names, built-in locations, cycles and incomplete lists. Deletion requires an exact path and fresh checks of both documents and subfolders. The tests simulate changes before deletion and missing IDs after a write. No test deletes a populated folder in Craft.

@@ -5,6 +5,10 @@ import type {
 	INodeProperties,
 } from 'n8n-workflow';
 
+import type { ParagraphCredential } from './paragraph';
+import { nearbyPosition } from './textTarget';
+import { placementFields, placementOptions } from './contentUi';
+
 // Shown for BOTH entry points: the File resource and the Block "Upload File" op.
 const show = { resource: ['file', 'block'], operation: ['upload'] };
 
@@ -60,11 +64,13 @@ export function uploadFileProperties(target: 'page' | 'date'): INodeProperties[]
 				{ name: 'Start', value: 'start', description: 'At the start of the page or daily note' },
 				{ name: 'After', value: 'after', description: 'After a sibling block' },
 				{ name: 'Before', value: 'before', description: 'Before a sibling block' },
+				...placementOptions,
 			],
 			displayOptions: { show },
 			routing: { send: { type: 'query', property: 'position' } },
 		},
 		startEndTarget,
+		...placementFields(target === 'page' ? 'craftDocumentsApi' : 'craftDailyNotesApi', 'upload'),
 		{
 			displayName: 'Sibling Block ID',
 			name: 'siblingId',
@@ -86,6 +92,16 @@ export function uploadFileProperties(target: 'page' | 'date'): INodeProperties[]
 			displayOptions: { show },
 		},
 	];
+}
+
+/** Keep the existing binary handling for every position and resolve new text targets before sending bytes. */
+export function guidedUpload(credential: ParagraphCredential) {
+	return async function (this: IExecuteSingleFunctions, options: IHttpRequestOptions) {
+		const choice = this.getNodeParameter('position', 'end');
+		if (choice === 'beforeText' || choice === 'afterText')
+			options.qs = await nearbyPosition(this, credential, choice);
+		return uploadPreSend.call(this, options);
+	};
 }
 
 /**

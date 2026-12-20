@@ -9,13 +9,14 @@ import { VersionedCraftNode } from '../shared/versionedNode';
 
 // Resource descriptions
 import { blockDescription } from './resources/block';
+import { connectionOperation } from '../shared/connectionInfo';
 import { paragraphSearch } from '../shared/paragraph';
 import { withParagraphEditor } from '../shared/paragraphUi';
 import { taskDescription } from './resources/task';
 import { collectionDescription } from './resources/collection';
 import { searchDescription } from './resources/search';
 import { fileDescription } from './resources/file';
-import { uploadPreSend, uploadPostReceive } from '../shared/uploadUi';
+import { guidedUpload, uploadPostReceive } from '../shared/uploadUi';
 
 // Load options methods
 import { getCollections, searchCollections } from './loadOptions/getCollections';
@@ -78,12 +79,18 @@ class CraftDailyNotesDefinition implements INodeType {
 						description: 'Manage collections (database-like structures)',
 					},
 					{
+						name: 'Connection',
+						value: 'connection',
+						description: 'Check the Space name and local date before choosing where to write',
+						displayOptions: { show: { '@version': [2] } },
+					},
+					{
 						name: 'File',
 						value: 'file',
 						description: 'Upload files into daily notes',
 						routing: {
 							request: { method: 'POST', url: '/upload' },
-							send: { preSend: [uploadPreSend] },
+							send: { preSend: [guidedUpload('craftDailyNotesApi')] },
 							output: { postReceive: [uploadPostReceive] },
 						},
 					},
@@ -103,6 +110,7 @@ class CraftDailyNotesDefinition implements INodeType {
 
 			// Spread all resource descriptions
 			...withParagraphEditor(blockDescription, 'craftDailyNotesApi'),
+			connectionOperation,
 			...taskDescription,
 			...collectionDescription,
 			...searchDescription,
@@ -114,6 +122,8 @@ class CraftDailyNotesDefinition implements INodeType {
 	methods = {
 		listSearch: {
 			searchParagraphs: paragraphSearch('craftDailyNotesApi'),
+			searchContentText: paragraphSearch('craftDailyNotesApi', 'content'),
+			searchPlacementText: paragraphSearch('craftDailyNotesApi', 'near'),
 			searchCollectionItems: collectionMethods.searchCollectionItems,
 			searchCollectionViews: viewMethods.searchCollectionViews,
 			searchCollections,

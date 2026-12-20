@@ -1,0 +1,56 @@
+{
+	"name": "Craft · Preview a comment on selected text",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "886fb74e-3c36-472b-b482-4a96c71c842b",
+			"name": "Start",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"connectionScope": "selected",
+				"resource": "block",
+				"operation": "addComment",
+				"paragraphDocument": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"anchorText": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"commentText": "Shall we meet at noon?",
+				"writeComment": false
+			},
+			"id": "caccc97c-01cb-4eeb-a43f-a11b7cefc265",
+			"name": "Add Comment",
+			"type": "n8n-nodes-craft-apps3k.craftDocuments",
+			"typeVersion": 2,
+			"position": [330, 0],
+			"notes": "Pick a document and a heading or text line. Leave Write Changes off to preview the comment. Posting can notify people.\nWähle Dokument und Textzeile oder Überschrift. Lass Write Changes für die Vorschau aus. Ein gesendeter Kommentar kann andere benachrichtigen.",
+			"notesInFlow": true
+		}
+	],
+	"connections": {
+		"Start": {
+			"main": [
+				[
+					{
+						"node": "Add Comment",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"active": false,
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

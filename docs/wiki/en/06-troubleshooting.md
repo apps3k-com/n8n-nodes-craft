@@ -1,5 +1,15 @@
 # 06 · Troubleshooting
 
+## The line is missing or the step stopped · Unreleased
+
+The new [content actions](05-blocks-files.md) require node version 2 with these features. Package 2.7.0 does not include them yet.
+
+- **Wrong day or page** – Check the Space and its date with **Connection → Get Info**. Select the existing note by a fixed date or open the document in Craft and check sharing.
+- **Missing line** – **Selected Text** can include headings. **Paragraph** shows plain paragraphs. Both lists require a last edit time from Craft and skip indented lines. To keep indented children with their parent, use **Before Selected Text** at the next heading.
+- **Stale selection** – Turn off **Write Changes** and select the line again. Compare position numbers for identical text. A move can also change the saved selection.
+- **Nothing saved** – If `preview` is `true`, the step only showed a plan. If `changed` is `false`, the paragraph or sequence already occupies that spot or the same comment already exists.
+- **Save unconfirmed** – Open Craft and check the order, files and comments before trying again. A save can succeed even if its confirmation is interrupted. To post a comment, the connection must support comments and allow writes.
+
 ## A folder or new table is missing · Since 2.7.0
 
 - **The action is missing.** Use node version 2 with package 2.7.0 or later. Check [versions and updates](08-releases.md). [Folders](02-connections.md) require **Craft Documents** with **All Documents (Space)**.

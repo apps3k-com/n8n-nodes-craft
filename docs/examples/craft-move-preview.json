@@ -1,0 +1,61 @@
+{
+	"name": "Craft · Preview a paragraph move",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "f653e00c-5569-4578-9efc-8a8be2e8805f",
+			"name": "Start",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"connectionScope": "selected",
+				"resource": "block",
+				"operation": "moveParagraph",
+				"paragraphDocument": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"paragraph": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"contentPosition": "after",
+				"anchorText": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"writeMoveParagraph": false
+			},
+			"id": "4e920ce8-c2f9-4c0e-8ac2-27b3c8fabb8d",
+			"name": "Move Paragraph",
+			"type": "n8n-nodes-craft-apps3k.craftDocuments",
+			"typeVersion": 2,
+			"position": [330, 0],
+			"notes": "Choose a plain paragraph and a different heading in the same document. Leave Write Changes off to compare positions.\nWähle einen einfachen Absatz und eine andere Überschrift im selben Dokument. Lass Write Changes aus und vergleiche die Positionen.",
+			"notesInFlow": true
+		}
+	],
+	"connections": {
+		"Start": {
+			"main": [
+				[
+					{
+						"node": "Move Paragraph",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"active": false,
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

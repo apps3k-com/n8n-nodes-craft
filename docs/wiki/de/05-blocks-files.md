@@ -2,6 +2,38 @@
 
 Ein Block ist zum Beispiel ein Absatz, eine Überschrift oder ein Anhang. Mit **Block → Get** liest du den Inhalt eines Dokuments oder einer Tagesnotiz und findest die Kennungen der einzelnen Blöcke.
 
+## Inhalte ohne Kennungen einfügen · Noch nicht veröffentlicht
+
+Diese Schritte benötigen Node-Version 2 mit den neuen Aktionen. Paket 2.7.0 enthält sie noch nicht. Verwende für den ersten Versuch ein eigenes Testdokument oder eine vorhandene Tagesnotiz. [Prüfe zuerst den Space](02-connections.md).
+
+1. Verbinde **Manual Trigger** mit **Craft Documents** oder **Craft Daily Notes**. Wähle **Block → Add Content**.
+2. Wähle unter **Document** ein freigegebenes Dokument. Für eine Tagesnotiz gibst du unter **Daily Note Date** den Tag ein. Ein festes Datum wie `2027-05-03` bleibt auch morgen gleich.
+3. Lass **Position** zunächst auf **End of Page**. Für eine bestimmte Stelle wähle **Before Selected Text** oder **After Selected Text**. Suche unter **Selected Text** nach ein paar Wörtern einer Überschrift oder Textzeile. Die Zahl vor dem Ergebnis hilft bei gleichen Texten. Sie zählt alle Blöcke von oben ab eins.
+4. Klicke unter **Content** für jede Zeile auf **Add Line**. Wähle **Style** und gib den Inhalt unter **Text** ein. Für einen Ausflug passen **Heading 2** mit „Picknick“, **Paragraph** mit „3. Mai 2027“ und **Checklist Item** mit „Decke einpacken“. Ziehe die Zeilen in die gewünschte Reihenfolge.
+5. Lass **Write Changes** aus und klicke **Execute step**. Prüfe unter `pageTitle` den Seitennamen, falls Craft ihn liefert. Unter `lines` findest du pro Zeile den Stil (`style`), die Stelle (`position`) und den Text. `firstPosition` ist die erste geplante Stelle. `relativeTo` zeigt bei einer relativen Position den ausgewählten Text. In Craft hat sich noch nichts geändert.
+6. Stimmt alles, schalte **Write Changes** ein und starte mit genau einer Eingabe. Öffne Craft und prüfe die Zeilen. `written` wird erst nach dem erneuten Lesen `true`. Steht die gleiche Folge schon genau an dieser Stelle, bleiben `changed` und `written` auf `false`.
+
+Du kannst 1 bis 20 Zeilen anlegen. **Bullet Point** und **Numbered Item** bilden Listen, **Quote** und **Callout** heben einen Hinweis hervor. **Divider** braucht keinen Text. Nur **Code Block** erlaubt mehrere Zeilen und bietet **Language**. Normale Zeilen übernehmen Satzzeichen wörtlich. Für selbst geschriebenes Markdown verwende **Block → Insert**.
+
+### Einen Kommentar schreiben
+
+Wähle **Block → Add Comment** und das Dokument oder den Tag. Suche unter **Selected Text** nach „Picknick“ und schreibe unter **Comment** etwa „Treffen wir uns um zwölf?“. Prüfe in der Vorschau `text` und `comment`. Erst mit **Write Changes** wird der Kommentar gesendet. Das kann andere Personen benachrichtigen. Ein identischer Kommentar an dieser Zeile wird übersprungen, auch wenn ihn jemand anderes geschrieben hat. Zum Entfernen öffne Craft.
+
+### Einen Absatz verschieben oder löschen
+
+Wähle unter **Paragraph** einen einfachen, einzeln stehenden Absatz auf der obersten Ebene. Die Auswahl für **Selected Text** ist größer und enthält auch Überschriften. Beide Listen beziehen sich auf dieselbe Seite.
+
+- Mit **Block → Move Paragraph** wählst du unter **Position** den Anfang, das Ende oder eine Stelle bei einer anderen Zeile. Vergleiche `originalPosition` und `newPosition`. Schalte **Write Changes** erst danach ein. Ein Absatz am richtigen Platz bleibt dort.
+- Mit **Block → Delete Paragraph** prüfst du zuerst `text` und `originalPosition`. Schalte **Write Changes** ein und kopiere den ganzen Wert aus `text` unverändert in **Confirm Paragraph**. Starte erst dann erneut. Absätze mit Kommentaren oder eingerückten Unterpunkten lassen sich auf diesem Weg nicht löschen.
+
+Speichere nur, wenn niemand gleichzeitig an der Seite arbeitet. Nach einer Änderung oder einem Tageswechsel musst du die Zeile unter Umständen neu wählen. Die Vorschau reserviert keinen Platz. [Fünf Vorlagen](07-development.md) · [Hilfe bei Änderungen](06-troubleshooting.md)
+
+### Einen Anhang oder Markdown an einer Textstelle platzieren
+
+Bei **File → Upload** und **Block → Upload File** findest du unter **Position** die Auswahl **Before Selected Text** und **After Selected Text**. Bei **Block → Insert** heißt das Feld **Insert Position**. Wähle anschließend das Dokument oder den Tag und suche etwa nach „Picknick“. Ein Foto nach dieser Überschrift erscheint beim Ausführen direkt darunter.
+
+**Diese drei Aktionen schreiben sofort.** Sie haben keine Vorschau. Prüfe die Stelle vor dem Start. Ein zweiter Lauf kann einen weiteren Anhang oder Text einfügen. Die bisherigen Optionen für Kennungen bleiben erhalten.
+
 ## Einen Absatz anhand des Textes ändern · Ab 2.6.0
 
 Mit **Block → Edit Paragraph** in Node-Version 2 wählst du einen Absatz direkt aus dem Text aus. Du brauchst keine Kennung. Nutze zuerst ein eigenes Testdokument oder eine vorhandene Tagesnotiz und füge dort eine einzelne Zeile wie „Treffen am Freitag.“ als normalen Text ein.

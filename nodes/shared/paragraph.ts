@@ -29,40 +29,53 @@ function isPlain(value: unknown): value is string {
 }
 
 /** Request only the first level. A date and a document ID are mutually exclusive. */
-function pageQuery(ctx: Context, credential: ParagraphCredential): IDataObject {
+export function pageQuery(
+	ctx: Context,
+	credential: ParagraphCredential,
+	prefix: 'paragraph' | 'near' = 'paragraph',
+): IDataObject {
 	const common = { maxDepth: 1, fetchMetadata: true };
 	if (credential === 'craftDailyNotesApi')
 		return {
 			...common,
-			date: craftDate(ctx.getNodeParameter('paragraphDate', 'today'), 'Daily Note Date'),
+			date: craftDate(ctx.getNodeParameter(prefix + 'Date', 'today'), 'Daily Note Date'),
 		};
-	const id = resolveResourceId(ctx.getNodeParameter('paragraphDocument', ''));
+	const id = resolveResourceId(ctx.getNodeParameter(prefix + 'Document', ''));
 	if (!id) throw new Error('Choose a document before searching for a paragraph.');
 	return { ...common, id };
 }
 
-interface Paragraph {
+export interface Paragraph {
 	id: string;
 	text: string;
 	revision: string;
 	position: number;
 }
 
-/** Do not offer headings, formatted text, tasks or children of nested pages for editing. */
-function readPage(data: IDataObject, qs: IDataObject) {
-	const { id, content } = pageContents(data, qs);
+/** Only unformatted standalone text can be selected as a paragraph. */
+function plainBlock(block: IDataObject): boolean {
+	return (
+		isPlain(block.markdown) &&
+		block.taskInfo == null &&
+		(block.textStyle == null || block.textStyle === 'body') &&
+		(block.listStyle == null || block.listStyle === 'none') &&
+		['decorations', 'color', 'colorDark', 'font', 'styling', 'content', 'link'].every(
+			(key) => block[key] == null,
+		)
+	);
+}
+
+/** Use the same first-level labels and revision checks for both searching and executing. */
+export function pageLines({ id, content }: ReturnType<typeof pageContents>, includeStyled = false) {
 	const rows: Paragraph[] = [];
 	for (const [index, block] of content.entries()) {
 		const revision = (block.metadata as IDataObject)?.lastModifiedAt;
 		if (
 			block.type !== 'text' ||
-			!isPlain(block.markdown) ||
-			block.taskInfo != null ||
-			(block.textStyle != null && block.textStyle !== 'body') ||
-			(block.listStyle != null && block.listStyle !== 'none') ||
-			['decorations', 'color', 'colorDark', 'font', 'styling', 'content', 'link'].some(
-				(k) => block[k] != null,
-			) ||
+			typeof block.markdown !== 'string' ||
+			!block.markdown.trim() ||
+			(block.indentationLevel ?? 0) !== 0 ||
+			(!includeStyled && !plainBlock(block)) ||
 			typeof revision !== 'string' ||
 			!Number.isFinite(Date.parse(revision))
 		)
@@ -73,7 +86,10 @@ function readPage(data: IDataObject, qs: IDataObject) {
 }
 
 /** Store only the page, block and revision in the value. Show the text and position as the label. */
-export function paragraphSearch(credential: ParagraphCredential) {
+export function paragraphSearch(
+	credential: ParagraphCredential,
+	mode: 'plain' | 'content' | 'near' = 'plain',
+) {
 	return async function (
 		this: ILoadOptionsFunctions,
 		filter = '',
@@ -81,7 +97,11 @@ export function paragraphSearch(credential: ParagraphCredential) {
 	): Promise<INodeListSearchResult> {
 		const offset = Number(paginationToken ?? 0);
 		if (!Number.isSafeInteger(offset) || offset < 0) throw new Error('Refresh the paragraph list.');
-		const qs = await activePage(this, credential, pageQuery(this, credential));
+		const qs = await activePage(
+			this,
+			credential,
+			pageQuery(this, credential, mode === 'near' ? 'near' : 'paragraph'),
+		);
 		let page: IDataObject;
 		try {
 			page = await craftRequest(this, credential, '/blocks', { method: 'GET', qs });
@@ -91,10 +111,12 @@ export function paragraphSearch(credential: ParagraphCredential) {
 					writeAdvice(error),
 			);
 		}
-		const { id, rows } = readPage(page, qs);
+		const { id, rows } = pageLines(pageContents(page, qs), mode !== 'plain');
 		if (!rows.length)
 			throw new Error(
-				'No editable paragraphs. Add a plain line at the top level in Craft and refresh the list.',
+				mode !== 'plain'
+					? 'No text found. Add a heading or paragraph at the top level in Craft and refresh the list.'
+					: 'No editable paragraphs. Add a plain line at the top level in Craft and refresh the list.',
 			);
 		const query = filter.trim().toLowerCase();
 		const matches = rows.filter((row) => row.text.toLowerCase().includes(query));
@@ -111,20 +133,27 @@ export function paragraphSearch(credential: ParagraphCredential) {
 }
 
 /** A raw ID lacks the parent and revision needed to protect a user selection. */
-function selection(ctx: IExecuteSingleFunctions) {
-	const value = resolveResourceId(ctx.getNodeParameter('paragraph', ''));
+export function selection(
+	ctx: IExecuteSingleFunctions,
+	key: 'paragraph' | 'anchorText' | 'nearText' = 'paragraph',
+) {
+	const invalid =
+		key === 'paragraph'
+			? refresh
+			: 'Choose Selected Text again. Search the current document or daily note.';
+	const value = resolveResourceId(ctx.getNodeParameter(key, ''));
 	let parts: unknown;
 	try {
 		parts = JSON.parse(value);
 	} catch {
-		throw new Error(refresh);
+		throw new Error(invalid);
 	}
 	if (
 		!Array.isArray(parts) ||
 		parts.length !== 3 ||
 		!parts.every((p) => typeof p === 'string' && p.trim())
 	)
-		throw new Error(refresh);
+		throw new Error(invalid);
 	const [page, id, revision] = parts as string[];
 	return { page, id, revision };
 }
@@ -147,7 +176,7 @@ export function paragraphEdit(credential: ParagraphCredential) {
 		if (items.length !== 1) throw new Error(refresh);
 		const target = selection(this);
 		const qs = pageQuery(this, credential);
-		const page = readPage(items[0].json, qs);
+		const page = pageLines(pageContents(items[0].json, qs));
 		const row = page.rows.find((r) => r.id === target.id);
 		if (page.id !== target.page || !row) throw new Error(refresh);
 		const write = this.getNodeParameter('writeParagraph', false) === true;
@@ -170,9 +199,8 @@ export function paragraphEdit(credential: ParagraphCredential) {
 				const receipt = documentItems(saved);
 				if (receipt.length !== 1 || receipt[0].id !== row.id || receipt[0].markdown !== replacement)
 					throw new Error('Unconfirmed paragraph');
-				const fresh = readPage(
-					await craftRequest(this, credential, '/blocks', { method: 'GET', qs }),
-					qs,
+				const fresh = pageLines(
+					pageContents(await craftRequest(this, credential, '/blocks', { method: 'GET', qs }), qs),
 				);
 				if (
 					fresh.id !== page.id ||

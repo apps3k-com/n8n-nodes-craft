@@ -50,11 +50,15 @@ export function pageContents(data: IDataObject, qs: IDataObject) {
 		incomplete(data)
 	)
 		throw new Error('Craft did not return the expected page. Check the document or daily note.');
+	if (data.total != null && data.total !== data.content.length)
+		throw new Error('Craft returned an incomplete page. Refresh the page before trying again.');
 	const ids = new Set([documentKey(id)]);
 	for (const entry of data.content) {
 		const block = entry as IDataObject;
 		if (typeof block?.id !== 'string' || !block.id.trim() || ids.has(documentKey(block.id)))
 			throw new Error('The page contains missing or duplicate IDs. Refresh the page.');
+		if (incomplete(block) || (block.metadata != null && incomplete(block.metadata as IDataObject)))
+			throw new Error('Craft returned an incomplete page. Refresh the page before trying again.');
 		ids.add(documentKey(block.id));
 	}
 	return { id, content: data.content as Array<IDataObject & { id: string }> };

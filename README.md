@@ -39,6 +39,16 @@ In n8n, open **Settings → Community nodes → Install** and enter `n8n-nodes-c
 
 Use document or page IDs for documents. For daily notes, enter `today`, `tomorrow`, `yesterday` or a date in `YYYY-MM-DD` format.
 
+## Unreleased · Check a Space and work with text
+
+These actions are in development for node version 2. Package 2.7.0 does not include them. Existing steps and credentials need no changes.
+
+1. Connect **Manual Trigger** to either Craft node. Use **Connection → Get Info** to check `spaceName` and the Space's local `today` before choosing a destination. Sharing and write permissions still apply.
+2. Select **Block → Add Content** and a shared document or an existing daily note. Use **Add Line** for a heading, text and a checklist item. Choose a position or search for a heading under **Selected Text**. Run with **Write Changes** off to check the plan.
+3. **Add Comment** previews a message on a line. Posting can notify people. **Move Paragraph** keeps the paragraph on the same page. **Delete Paragraph** requires the exact text of an uncommented, standalone paragraph. Save with a single input item when nobody else is editing the page.
+
+In **Block → Insert**, **File → Upload** and **Block → Upload File**, you can now choose **Before Selected Text** or **After Selected Text**. These operations still write immediately. Read the [English examples](docs/wiki/en/07-development.md) or [German examples](docs/wiki/de/07-development.md) before trying the new options.
+
 ## New in 2.7.0 · Plan a folder or a table
 
 Use node version 2 and package 2.7.0 or later. Start with **Manual Trigger**, leave **Write Changes** off and run the step. Check `preview`, the destination and the planned names before saving with one input item.
@@ -51,7 +61,7 @@ Try the four new manual examples in [English](https://apps3k-com.github.io/n8n-n
 
 ## AI tools
 
-After updating, check **Settings → Community nodes** for **n8n-nodes-craft-apps3k 2.7.0** or later. The n8n workflow builder can look up all 39 Craft Documents actions and all 28 Craft Daily Notes actions in node version 2. The same descriptions are available for the AI agent tools. Version 1 keeps its original actions and string IDs. Existing workflows and credentials need no changes.
+Check **Settings → Community nodes** for your package version. In 2.7.0 the n8n workflow builder can look up 39 Craft Documents actions and 28 Craft Daily Notes actions in node version 2. The unreleased changes above bring these counts to 44 and 33. The same descriptions are available for the AI agent tools. Version 1 keeps its original actions and string IDs. Existing workflows and credentials need no changes.
 
 Try a [project preview](https://apps3k-com.github.io/n8n-nodes-craft/wiki/en/06-troubleshooting.html) with **All Documents (Space)** and **Write Changes** off. The list of actions does not grant access to more documents.
 

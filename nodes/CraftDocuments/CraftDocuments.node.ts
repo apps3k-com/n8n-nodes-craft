@@ -21,12 +21,13 @@ import { folderDescription } from './resources/folder';
 import { folderPicker } from './resources/folder/tree';
 import { getFolders, searchFolders } from './loadOptions/getFolders';
 import { blockDescription } from './resources/block';
+import { connectionOperation } from '../shared/connectionInfo';
 import { paragraphSearch } from '../shared/paragraph';
 import { withParagraphEditor } from '../shared/paragraphUi';
 import { collectionDescription } from './resources/collection';
 import { searchDescription } from './resources/search';
 import { fileDescription } from './resources/file';
-import { uploadPreSend, uploadPostReceive } from '../shared/uploadUi';
+import { guidedUpload, uploadPostReceive } from '../shared/uploadUi';
 
 // Load options methods
 import { getDocuments, searchDocuments } from './loadOptions/getDocuments';
@@ -112,12 +113,18 @@ class CraftDocumentsDefinition implements INodeType {
 						description: 'List and manage documents',
 					},
 					{
+						name: 'Connection',
+						value: 'connection',
+						description: 'Check the Space name and local date before choosing where to write',
+						displayOptions: { show: { '@version': [2] } },
+					},
+					{
 						name: 'File',
 						value: 'file',
 						description: 'Upload files into documents',
 						routing: {
 							request: { method: 'POST', url: '/upload' },
-							send: { preSend: [uploadPreSend] },
+							send: { preSend: [guidedUpload('craftDocumentsApi')] },
 							output: { postReceive: [uploadPostReceive] },
 						},
 					},
@@ -145,6 +152,7 @@ class CraftDocumentsDefinition implements INodeType {
 			// Spread all resource descriptions
 			...documentDescription,
 			...folderDescription,
+			connectionOperation,
 			...taskDescription,
 			...withDocumentLocators(withParagraphEditor(blockDescription, 'craftDocumentsApi')),
 			...collectionDescription,
@@ -157,6 +165,8 @@ class CraftDocumentsDefinition implements INodeType {
 	methods = {
 		listSearch: {
 			searchParagraphs: paragraphSearch('craftDocumentsApi'),
+			searchContentText: paragraphSearch('craftDocumentsApi', 'content'),
+			searchPlacementText: paragraphSearch('craftDocumentsApi', 'near'),
 			searchCollectionItems: collectionMethods.searchCollectionItems,
 			searchCollectionViews: viewMethods.searchCollectionViews,
 			searchCollections,

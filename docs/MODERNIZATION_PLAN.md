@@ -32,8 +32,12 @@ collection filters, block positions and attachment names. The
 [public guide](https://apps3k-com.github.io/n8n-nodes-craft/) includes
 connection-specific setup and troubleshooting in two languages.
 
-Replacing existing table definitions, creating relations between tables,
-experimental comments and richer block authoring are deferred.
+Unreleased work adds Space and date information, guided text styles, comments,
+paragraph moves and guarded paragraph deletion. Markdown insertion and uploads
+can use a searchable text reference. The earlier ID-based controls remain available.
+
+Replacing table definitions, creating relations between tables, editing comments
+and working with nested blocks remain open.
 See [API coverage](CONNECT_API_COVERAGE.md) and [validation scope](VALIDATION.md).
 Operational plans and environment-specific acceptance evidence are maintained
 separately in internal documentation.

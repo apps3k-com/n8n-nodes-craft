@@ -1,0 +1,43 @@
+{
+	"name": "Craft · Check the connected Space and date",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "978628f6-6da7-4034-8538-890531f9e847",
+			"name": "Start",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"resource": "connection",
+				"operation": "getInfo"
+			},
+			"id": "7ffb7701-e9a6-4420-bac2-3597e369009e",
+			"name": "Get Info",
+			"type": "n8n-nodes-craft-apps3k.craftDocuments",
+			"typeVersion": 2,
+			"position": [330, 0],
+			"notes": "Choose your Documents connection. Run once and check spaceName and today.\nWähle deine Documents-Verbindung. Prüfe nach dem Start spaceName und today.",
+			"notesInFlow": true
+		}
+	],
+	"connections": {
+		"Start": {
+			"main": [
+				[
+					{
+						"node": "Get Info",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"active": false,
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

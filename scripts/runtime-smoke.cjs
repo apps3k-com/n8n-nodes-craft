@@ -6,6 +6,7 @@ const { tmpdir } = require('node:os');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 const assert = require('node:assert/strict');
+const contentFixture = require('./content-fixture.cjs');
 const structureFixture = require('./structure-fixture.cjs');
 
 /** Ask the OS for an available loopback port. */
@@ -60,6 +61,8 @@ async function initializeFixture(binary, env) {
 	const directory = await mkdtemp(path.join(tmpdir(), 'craft-runtime-smoke-'));
 	const requests = [];
 	const structure = structureFixture();
+	const content = contentFixture();
+	for (const key of ['scenarios', 'expected', 'replies']) structure[key].push(...content[key]);
 	const structureRequests = [];
 	let restored = false;
 	const syncRows = [{ id: 'mint', title: 'Mint', properties: { count: 1 } }];
@@ -82,7 +85,7 @@ async function initializeFixture(binary, env) {
 		let raw = '';
 		for await (const chunk of req) raw += chunk;
 		const url = new URL(req.url, 'http://localhost');
-		const body = raw ? JSON.parse(raw) : undefined;
+		const body = url.pathname === '/upload' ? raw : raw ? JSON.parse(raw) : undefined;
 		// Different n8n HTTP clients can use repeated keys or indexed array notation.
 		const query = Object.fromEntries(url.searchParams);
 		const ids = [];
@@ -790,6 +793,34 @@ async function initializeFixture(binary, env) {
 		0,
 		...helpers.map((node, index) => ({ ...node, id: `helper-${index}` })),
 	);
+	// Exercise n8n's binary helpers with a real text file generated in the same execution.
+	for (const node of nodes.slice()) {
+		if (node.parameters.operation !== 'upload') continue;
+		const title = node.name;
+		nodes.splice(
+			nodes.indexOf(node),
+			0,
+			{
+				id: node.id + '-text',
+				name: title + ' source',
+				type: 'n8n-nodes-base.set',
+				typeVersion: 3.4,
+				parameters: { mode: 'raw', jsonOutput: '{"notes":"Map notes"}' },
+			},
+			{
+				id: node.id + '-file',
+				name: title + ' binary',
+				type: 'n8n-nodes-base.convertToFile',
+				typeVersion: 1.1,
+				parameters: {
+					operation: 'toText',
+					sourceProperty: 'notes',
+					binaryPropertyName: 'data',
+					options: { fileName: 'map.txt' },
+				},
+			},
+		);
+	}
 	nodes.forEach((node, index) => {
 		node.position = [index * 200, 0];
 	});

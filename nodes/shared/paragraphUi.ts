@@ -1,4 +1,5 @@
 import type { INodeProperties, INodePropertyOptions } from 'n8n-workflow';
+import { contentActions, contentFields, contentParent } from './contentUi';
 import { paragraphRead, paragraphEdit, type ParagraphCredential } from './paragraph';
 
 const displayOptions = {
@@ -24,37 +25,12 @@ export function withParagraphEditor(
 	};
 	const options = fields.find((p) => p.name === 'operation')!;
 	const actions = options.options as INodePropertyOptions[];
-	const parent: INodeProperties = daily
-		? {
-				displayName: 'Daily Note Date',
-				name: 'paragraphDate',
-				type: 'string',
-				required: true,
-				default: 'today',
-				description:
-					'Use an existing note. Enter today, yesterday, tomorrow or a date in YYYY-MM-DD format.',
-				displayOptions,
-			}
-		: {
-				displayName: 'Document',
-				name: 'paragraphDocument',
-				type: 'resourceLocator',
-				required: true,
-				default: { mode: 'list', value: '' },
-				description: 'Choose the document containing the paragraph',
-				displayOptions,
-				typeOptions: { loadOptionsDependsOn: ['connectionScope'] },
-				modes: [
-					{
-						displayName: 'From List',
-						name: 'list',
-						type: 'list',
-						placeholder: 'Search by title or paste a Craft link...',
-						typeOptions: { searchListMethod: 'searchDocuments', searchable: true },
-					},
-					{ displayName: 'By ID', name: 'id', type: 'string' },
-				],
-			};
+	const parent = contentParent(credential, 'paragraph', {
+		show: {
+			...displayOptions.show,
+			operation: ['editParagraph', 'addContent', 'addComment', 'moveParagraph', 'deleteParagraph'],
+		},
+	});
 	return [
 		...[1, 2].map(
 			(version): INodeProperties => ({
@@ -63,7 +39,9 @@ export function withParagraphEditor(
 				options:
 					version === 1
 						? actions
-						: [...actions, edit].sort((a, b) => a.name.localeCompare(b.name, 'en')),
+						: [...actions, edit, ...contentActions(credential)].sort((a, b) =>
+								a.name.localeCompare(b.name, 'en'),
+							),
 			}),
 		),
 		...fields.filter((p) => p.name !== 'operation'),
@@ -74,7 +52,12 @@ export function withParagraphEditor(
 			type: 'resourceLocator',
 			default: { mode: 'list', value: '' },
 			required: true,
-			displayOptions,
+			displayOptions: {
+				show: {
+					...displayOptions.show,
+					operation: ['editParagraph', 'moveParagraph', 'deleteParagraph'],
+				},
+			},
 			description:
 				'Choose a plain paragraph by its text and position. Only the first level is shown. Headings, tasks and formatted text are excluded.',
 			typeOptions: {
@@ -113,5 +96,6 @@ export function withParagraphEditor(
 			description:
 				'Whether to replace the paragraph. Leave off and run this step first to compare the original line with your new text.',
 		},
+		...contentFields(credential),
 	];
 }

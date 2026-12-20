@@ -2,6 +2,38 @@
 
 A paragraph, heading or attachment is a block. Use **Block → Get** to read the content of a document or daily note and find the individual block IDs.
 
+## Add content without looking up IDs · Unreleased
+
+These steps need node version 2 with the new actions. Package 2.7.0 does not include them yet. Start with a test document or an existing daily note of your own. [Check the Space first](02-connections.md).
+
+1. Connect **Manual Trigger** to **Craft Documents** or **Craft Daily Notes**. Choose **Block → Add Content**.
+2. Pick a shared document under **Document**. For a daily note, enter the day under **Daily Note Date**. A fixed date such as `2027-05-03` still points to the same day tomorrow.
+3. Leave **Position** at **End of Page** for a first try. To choose a specific spot, select **Before Selected Text** or **After Selected Text**. Under **Selected Text**, search for a few words from a heading or text line. Use the number beside each result to distinguish identical lines. It counts all blocks from the top, starting at one.
+4. In **Content**, click **Add Line** for each line. Pick a **Style** and fill in **Text**. Try **Heading 2** with “Picnic”, **Paragraph** with “3 May 2027” and **Checklist Item** with “Pack a blanket”. Drag the lines into order.
+5. Keep **Write Changes** off and click **Execute step**. Check `pageTitle` for the page name if Craft supplied one. Under `lines`, check the `style`, `position` and text of each line. `firstPosition` is the starting position. For a relative position, `relativeTo` shows the selected text. Nothing has changed in Craft yet.
+6. If it looks right, turn on **Write Changes** and run with one input item. Open Craft to check the lines. `written` becomes `true` once the node reads them back. If the same sequence already occupies that spot, both `changed` and `written` stay `false`.
+
+Add 1 to 20 lines. Use **Bullet Point** or **Numbered Item** for lists and **Quote** or **Callout** for emphasis. **Divider** needs no text. Only **Code Block** accepts multiple lines and offers a **Language** choice. Ordinary lines keep punctuation literal. Use **Block → Insert** for your own Markdown.
+
+### Post a comment
+
+Choose **Block → Add Comment** and the document or day. Search for “Picnic” under **Selected Text** and enter “Shall we meet at noon?” in **Comment**. Check `text` and `comment` in the preview. Turning on **Write Changes** and running again posts the comment. This can notify others. The node skips an identical comment on that line, even if somebody else posted it. Open Craft to remove a comment.
+
+### Move or delete a paragraph
+
+Use **Paragraph** to pick a standalone plain paragraph at the top level. **Selected Text** has a wider selection that includes headings. Both lists refer to the same page.
+
+- With **Block → Move Paragraph**, choose the start, the end or a spot next to another line under **Position**. Compare `originalPosition` and `newPosition` before turning on **Write Changes**. A paragraph already in place stays there.
+- With **Block → Delete Paragraph**, check `text` and `originalPosition` first. Turn on **Write Changes** and copy the entire `text` value into **Confirm Paragraph** exactly as shown. Then run the step again. The node refuses to delete paragraphs with comments or indented children.
+
+Save when nobody else is editing the page. Select the line again if it has changed or the day has rolled over. A preview does not reserve a place. [Five templates](07-development.md) · [Troubleshooting](06-troubleshooting.md)
+
+### Place an attachment or Markdown next to text
+
+In **File → Upload** and **Block → Upload File**, use **Position** to choose **Before Selected Text** or **After Selected Text**. In **Block → Insert**, use **Insert Position**. Select the document or date, then search for “Picnic”. Placing a photo after that heading puts it directly below the heading when you run the step.
+
+**These three actions write immediately.** They have no preview. Check the target first. Running the step again can add another copy of the file or text. The existing ID options are still available.
+
 ## Edit a paragraph by its text · Since 2.6.0
 
 In node version 2, **Block → Edit Paragraph** lets you find a paragraph by its words without entering an ID. Use a test document or an existing daily note. Add a plain line such as “Meet on Friday.” in Craft.

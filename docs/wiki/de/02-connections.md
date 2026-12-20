@@ -2,6 +2,16 @@
 
 Der Zugriff hängt von deiner Verbindung in Craft ab. Wähle in n8n denselben Bereich. Wer nur ein Projekt bearbeitet, kann die Freigabe auf dessen Dokumente beschränken.
 
+## Space und Datum prüfen · Noch nicht veröffentlicht
+
+Wenn du mehrere Verbindungen hast, kannst du vor dem ersten Schreiben prüfen, wo der Schritt arbeitet. Dafür brauchst du Node-Version 2 mit dieser neuen Funktion. In Paket 2.7.0 fehlt sie noch.
+
+1. Verbinde **Manual Trigger** mit **Craft Documents** oder **Craft Daily Notes** und wähle deine Verbindung.
+2. Wähle **Connection → Get Info** und dann **Execute step**. In Craft wird nichts geändert.
+3. Vergleiche `spaceName` mit dem Namen in Craft. Unter `timeZone` und `today` siehst du die Zeitzone und das heutige Datum des Space. `localTime` und `utcTime` zeigen die Uhrzeit vor Ort und in UTC.
+
+Wenn der Name nicht stimmt, wechsle die Verbindung und prüfe erneut. Die Anzeige sagt dir, welchen Space du erreichst. Welche Dokumente du lesen und wo du schreiben darfst, hängt von der Freigabe in Craft ab. Für einen festen Tag kannst du `today` aus der Ausgabe auf **Daily Note Date** im nächsten Schritt ziehen. Verwende dafür denselben Space. [Beispiel herunterladen](07-development.md)
+
 ## Einzelne Dokumente
 
 Wähle in [Craft Documents](https://apps3k-com.github.io/n8n-nodes-craft/setup/documents/?lang=de) unter **Connection Scope** den Eintrag **Selected Documents**. Gib in Craft jedes benötigte Dokument frei. So kannst du darin suchen, Text ergänzen, Dateien hochladen und Tabellen bearbeiten.

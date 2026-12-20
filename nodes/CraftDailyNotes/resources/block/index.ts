@@ -11,7 +11,7 @@ import { blockUpdateDescription } from './update';
 import { blockDeleteDescription } from './delete';
 import { blockMoveDescription } from './move';
 import { blockSearchDescription } from './search';
-import { uploadPreSend, uploadPostReceive } from '../../../shared/uploadUi';
+import { guidedUpload, uploadPostReceive } from '../../../shared/uploadUi';
 
 const showOnlyForBlocks = { resource: ['block'] };
 
@@ -107,7 +107,7 @@ export const blockDescription: INodeProperties[] = [
 				description: 'Upload a file and insert it as a block',
 				routing: {
 					request: { method: 'POST', url: '/upload' },
-					send: { preSend: [uploadPreSend] },
+					send: { preSend: [guidedUpload('craftDailyNotesApi')] },
 					output: { postReceive: [uploadPostReceive] },
 				},
 			},

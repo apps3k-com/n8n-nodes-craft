@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Both nodes now offer **Connection → Get Info** in node version 2. Check the Space name, local date, time zone and clocks without reading a document.
+- Preview a sequence of up to 20 lines in **Block → Add Content**. Choose headings, paragraphs, lists, checklists, callouts, dividers or code without writing Markdown. A matching sequence at the chosen position is skipped.
+- Select text to preview and post a comment. Move a plain paragraph within the page or confirm the exact text to delete it. These actions and **Add Content** start with **Write Changes** off. Five new manual examples demonstrate the checks and previews.
+- Place Markdown and attachments before or after a selected text line in either node. Existing **Insert** and **Upload** actions still write immediately. Existing IDs, workflows and credentials need no migration.
+
 ## [2.7.0] - 2026-12-20
 
 ### Added

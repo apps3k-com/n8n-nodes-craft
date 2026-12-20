@@ -1,4 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { placementFields, placementOptions } from '../../../shared/contentUi';
 import { createBlockInsert } from '../../../shared/blockPosition';
 
 const showOnlyForBlockInsert = { operation: ['insert'], resource: ['block'] };
@@ -46,12 +47,14 @@ export const blockInsertDescription: INodeProperties[] = [
 			{ name: 'Start of Document', value: 'start' },
 			{ name: 'Before Block', value: 'before' },
 			{ name: 'After Block', value: 'after' },
+			...placementOptions,
 		],
 		default: 'end',
 		description: 'Where to insert the content in the daily note',
 		displayOptions: { show: showOnlyForBlockInsert },
 	},
 
+	...placementFields('craftDailyNotesApi', 'insert'),
 	// Reference Block ID (only for before/after)
 	{
 		displayName: 'Reference Block ID',

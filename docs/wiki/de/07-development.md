@@ -43,6 +43,20 @@ Diese vier Vorlagen benötigen Node-Version 2 und Paket 2.7.0 oder neuer. Import
 
 Die beiden Tabellen enthalten die Zusatzspalten **Count**, **Season** und **In stock**. Im Dokument erlaubt **Season** mehrere Werte, in der Tagesnotiz einen. Für das vierte Beispiel speichere die leere Tabelle aus dem Dokumentbeispiel einmal in deinem Testdokument. Schalte danach **Write Changes** wieder aus. Mehr dazu unter [Ordner](02-connections.md) und [Tabellen](04-collections.md).
 
+## Space und Inhalte prüfen · Noch nicht veröffentlicht
+
+Diese fünf Vorlagen benötigen Node-Version 2 mit den neuen Aktionen. In Paket 2.7.0 fehlen sie noch. Importiere die Datei wie oben beschrieben und wähle die passende Verbindung. Keine Vorlage schreibt mit ihren Voreinstellungen nach Craft.
+
+| Vorlage | So probierst du sie aus | Ergebnis |
+| --- | --- | --- |
+| <a href="../../examples/craft-space-check.json" download>Space und Datum prüfen</a> | Wähle deine Verbindung für **Craft Documents** und starte den Workflow. | `spaceName` und `today` zeigen dir den Space und das dortige Datum. |
+| <a href="../../examples/craft-content-preview.json" download>Picknick planen</a> | Wähle ein freigegebenes Testdokument. | Vier Zeilen mit Überschrift, Datum, Listenpunkt und Aufgabe erscheinen unter `lines`. |
+| <a href="../../examples/craft-daily-content-preview.json" download>Morgenliste planen</a> | Wähle **Craft Daily Notes** und einen Tag mit vorhandener Notiz. | Eine Überschrift mit zwei Aufgaben würde am Anfang stehen. |
+| <a href="../../examples/craft-comment-preview.json" download>Kommentar prüfen</a> | Wähle ein Dokument und unter **Selected Text** eine Überschrift. | `text` und `comment` zeigen dir die Überschrift und die Frage vor dem Senden. |
+| <a href="../../examples/craft-move-preview.json" download>Absatz verschieben</a> | Wähle einen einfachen Absatz und eine andere Überschrift im selben Dokument. | `originalPosition` und `newPosition` zeigen die bisherige und die geplante Stelle. |
+
+Bei den neuen Vorlagen für Dokumente ist **Selected Documents** voreingestellt. Wähle bei einer Space-Verbindung **All Documents (Space)**. Lass **Write Changes** aus, bis du das Ziel und den Inhalt kontrolliert hast. [Schritt für Schritt](05-blocks-files.md)
+
 ## Den Aufgaben-Posteingang prüfen
 
 Manual Trigger → Craft Daily Notes

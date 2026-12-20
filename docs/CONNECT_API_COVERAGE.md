@@ -1,5 +1,13 @@
 # Craft Connect API coverage
 
+## Unreleased · Guided content in node version 2
+
+- **Connection → Get Info** reads `GET /connection` and returns the Space name, time zone, local date and two clocks. It omits requester details and URL templates. It does not test write permission.
+- **Block → Add Content** builds an ordered `POST /blocks` from up to 20 lines. It escapes literal text, sets explicit Craft styles and verifies the returned order and content. This is a node limit. The older **Insert** operation still parses Markdown.
+- **Add Comment** uses the experimental `POST /comments` on a top-level text block. Both a single `commentId` and the observed one-entry `items` envelope are supported. `GET /blocks` with metadata confirms the ID and content. Identical comments on the same block are skipped. Editing and removing comments are outside this action.
+- **Move Paragraph** uses `PUT /blocks/move` on the same page. **Delete Paragraph** sends one ID to `DELETE /blocks` after checking the exact text, comments and indentation. The node checks the order again after each change. These checks do not lock the page against concurrent edits.
+- Guided actions and text-relative `POST /upload` and Markdown placement use the page, block and revision returned by the text selector. The new placement options translate into the existing `position` and `siblingId` fields. Both legacy upload entry points still write immediately. Text and paragraph searches use local pagination over top-level results.
+
 ## 2.7.0 · Node version 2
 
 - The [Space API](https://connect.craft.do/api-docs/space) supplies `GET /folders` for previews and readback. **Create** sends a single entry with `name` and optional `parentFolderId` to `POST /folders`. **Move** sends one ID and a nested destination object to `PUT /folders/move`. Selecting the current parent skips the write.
@@ -145,12 +153,11 @@ no undocumented cursor/query parameters to Craft requests. Collection schema
 mapping accepts both the current documented `select`/string-options shape and
 older `singleSelect`/object-options inputs.
 
-Remaining gaps include deletion of populated folders, experimental comments, a
-user-facing connection-info operation, richer block-type authoring, and
-server-side list pagination. Block update/delete/move and
-relative upload targets still support manual IDs; this release does not claim
-that every operation is completely ID-free. Collection field clearing and
-a dedicated multi-select picker for single-row editing remain outside this change.
+Remaining gaps include deletion of populated folders, editing or removing
+comments, nested block selection and server-side list pagination. Advanced
+block operations and relative upload targets still support manual IDs.
+Collection field clearing and a dedicated multi-select picker for single-row
+editing remain outside this change.
 
 Live verification status is recorded separately in [VALIDATION.md](VALIDATION.md);
 contract and unit tests must not be mistaken for successful live API execution.

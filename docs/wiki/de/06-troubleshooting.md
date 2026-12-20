@@ -1,5 +1,15 @@
 # 06 · Fehlerbehebung
 
+## Die Textstelle fehlt oder der Schritt stoppt · Noch nicht veröffentlicht
+
+Die neuen [Aktionen für Inhalte](05-blocks-files.md) benötigen Node-Version 2 mit diesen Funktionen. In 2.7.0 sind sie noch nicht verfügbar.
+
+- **Falscher Tag oder falsche Seite** – Prüfe mit **Connection → Get Info** den Space und sein Datum. Wähle die vorhandene Notiz mit einem festen Datum oder öffne das Dokument in Craft und prüfe seine Freigabe.
+- **Die Zeile fehlt** – Unter **Selected Text** kannst du auch eine Überschrift wählen. **Paragraph** zeigt einfache Absätze. Beide Listen brauchen einen Änderungszeitpunkt von Craft und überspringen eingerückte Zeilen. Stehen unter der gewählten Zeile Unterpunkte, wähle als Einfügestelle **Before Selected Text** bei der nächsten Überschrift.
+- **Die Auswahl ist veraltet** – Schalte **Write Changes** aus und wähle die Zeile erneut. Prüfe bei gleichem Text die Position. Das gilt auch nach dem Verschieben eines Absatzes.
+- **Nichts gespeichert** – Steht `preview` auf `true`, hast du nur den Plan gesehen. Bei `changed` gleich `false` steht der Absatz oder die Zeilenfolge schon an dieser Stelle oder der gleiche Kommentar ist bereits vorhanden.
+- **Speichern unklar** – Öffne die Seite in Craft und vergleiche Reihenfolge, Dateien und Kommentare, bevor du den Schritt wiederholst. Eine unterbrochene Bestätigung kann auch nach erfolgreichem Speichern auftreten. Für einen Kommentar muss die Verbindung diese Funktion in Craft unterstützen und schreiben dürfen.
+
 ## Ein Ordner oder eine neue Tabelle fehlt · Ab 2.7.0
 
 - **Die Aktion fehlt im Menü.** Wähle Node-Version 2 mit Paket 2.7.0 oder neuer. Prüfe [Version und Updates](08-releases.md). Für [Ordner](02-connections.md) brauchst du **Craft Documents** mit **All Documents (Space)**.

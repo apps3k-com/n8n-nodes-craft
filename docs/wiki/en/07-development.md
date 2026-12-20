@@ -43,6 +43,20 @@ These four examples require node version 2 and package 2.7.0 or later. Import a 
 
 Both tables include **Count**, **Season** and **In stock**. In the document, **Season** allows multiple choices. In the daily note it allows one. For the fourth example, first save the empty table from the document example once in your test document. Turn **Write Changes** off again. See [folders](02-connections.md) and [tables](04-collections.md) for the next steps.
 
+## Check the Space and preview content · Unreleased
+
+These five templates need node version 2 with the new actions. Package 2.7.0 does not include them yet. Import the file as described above and select the matching connection. All templates leave Craft unchanged with the supplied settings.
+
+| Template | How to try it | Result |
+| --- | --- | --- |
+| <a href="../../examples/craft-space-check.json" download>Check the Space and date</a> | Select your **Craft Documents** connection and run the workflow. | `spaceName` and `today` identify the Space and its local date. |
+| <a href="../../examples/craft-content-preview.json" download>Plan a picnic</a> | Select a shared test document. | `lines` shows a heading, date, bullet and checklist item. |
+| <a href="../../examples/craft-daily-content-preview.json" download>Preview a morning checklist</a> | Select **Craft Daily Notes** and a day with an existing note. | A heading and two tasks would appear at the top. |
+| <a href="../../examples/craft-comment-preview.json" download>Preview a comment</a> | Choose a document and pick a heading in **Selected Text**. | Check `text` and `comment` for the heading and question before posting. |
+| <a href="../../examples/craft-move-preview.json" download>Preview a paragraph move</a> | Choose a plain paragraph and a different heading on the same page. | Compare `originalPosition` and `newPosition` to see where the line would go. |
+
+The new document templates default to **Selected Documents**. For a Space connection, choose **All Documents (Space)**. Leave **Write Changes** off until you have checked the destination and content. [Step-by-step guide](05-blocks-files.md)
+
 ## Check the task inbox
 
 Manual Trigger → Craft Daily Notes

@@ -1,0 +1,62 @@
+{
+	"name": "Craft · Preview a daily checklist",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "11e3b72a-baf7-4a2b-a6d0-e9a313b92a2f",
+			"name": "Start",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"resource": "block",
+				"operation": "addContent",
+				"paragraphDate": "today",
+				"contentPosition": "start",
+				"contentLines": {
+					"line": [
+						{
+							"kind": "h2",
+							"text": "Morning"
+						},
+						{
+							"kind": "task",
+							"text": "Water the plants"
+						},
+						{
+							"kind": "task",
+							"text": "Check the weather"
+						}
+					]
+				},
+				"writeContent": false
+			},
+			"id": "0a42081d-f96f-4018-bd76-c3f7563ab356",
+			"name": "Add Content",
+			"type": "n8n-nodes-craft-apps3k.craftDailyNotes",
+			"typeVersion": 2,
+			"position": [330, 0],
+			"notes": "Choose your Daily Notes connection and a day with an existing note. Preview the three lines with Write Changes off.\nWähle die Daily-Notes-Verbindung und einen Tag mit vorhandener Notiz. Lass Write Changes aus und prüfe die drei Zeilen.",
+			"notesInFlow": true
+		}
+	],
+	"connections": {
+		"Start": {
+			"main": [
+				[
+					{
+						"node": "Add Content",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"active": false,
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

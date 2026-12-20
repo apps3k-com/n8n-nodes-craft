@@ -55,7 +55,14 @@ function expectedActions(documents, version) {
 	if (documents) actions.document = ['list'];
 	if (!documents || version === 2) actions.task = ['get', 'add', 'update', 'delete'];
 	if (version === 2) {
-		actions.block.push('editParagraph');
+		actions.connection = ['getInfo'];
+		actions.block.push(
+			'editParagraph',
+			'addContent',
+			'addComment',
+			'moveParagraph',
+			'deleteParagraph',
+		);
 		actions.collection.push(
 			'createCollection',
 			'upsertItem',
@@ -105,7 +112,10 @@ async function checkType(tool, name, version) {
 	const getItems = fieldsFor(content, 'collection', 'getItems');
 	if (version === 1) {
 		assert.match(getItems, /collectionId: string/);
-		assert.doesNotMatch(content, /repeatMode\?|writeSync\?|writeCollection\?|writeFolder/);
+		assert.doesNotMatch(
+			content,
+			/repeatMode\?|writeSync\?|writeCollection\?|writeFolder|writeContent\?|beforeText|anchorText|nearText/,
+		);
 	} else {
 		assert.match(getItems, /collectionId\?: \{ __rl: true; mode: 'list' \| 'id'; value: string/);
 		assert.match(fieldsFor(content, 'collection', 'syncItems'), /writeSync\?: boolean/);
@@ -118,6 +128,31 @@ async function checkType(tool, name, version) {
 		assert.match(create, /titleColumn\?: string/);
 		assert.match(create, documents ? /collectionDocument\?:/ : /collectionDate\??:/);
 		assert.match(fieldsFor(content, 'block', 'editParagraph'), /writeParagraph\?: boolean/);
+		const add = fieldsFor(content, 'block', 'addContent');
+		assert.match(add, /contentLines\?:/);
+		assert.match(add, /line\?: Array<\{/);
+		assert.match(add, /kind\?: [^\n]+'code'[^\n]+'paragraph'/);
+		assert.match(add, /writeContent\?: boolean/);
+		for (const action of ['addContent', 'moveParagraph', 'addComment']) {
+			const section = fieldsFor(content, 'block', action);
+			assert.match(section, /anchorText\?: \{ __rl: true; mode: 'list';/);
+			assert.match(section, documents ? /paragraphDocument\??:/ : /paragraphDate\??:/);
+		}
+		assert.match(fieldsFor(content, 'block', 'moveParagraph'), /writeMoveParagraph\?: boolean/);
+		assert.match(fieldsFor(content, 'block', 'addComment'), /writeComment\?: boolean/);
+		const remove = fieldsFor(content, 'block', 'deleteParagraph');
+		assert.match(remove, /confirmParagraph\?: string/);
+		assert.match(remove, /writeDeleteParagraph\?: boolean/);
+		for (const [resource, op] of [
+			['file', 'upload'],
+			['block', 'upload'],
+			['block', 'insert'],
+		]) {
+			const place = fieldsFor(content, resource, op);
+			assert.match(place, /'beforeText' \| 'afterText'/);
+			assert.match(place, /nearText\?: \{ __rl: true/);
+			assert.match(place, documents ? /nearDocument\??:/ : /nearDate\??:/);
+		}
 		if (documents) {
 			assert.match(fieldsFor(content, 'document', 'createProject'), /writeProject\?: boolean/);
 			assert.match(fieldsFor(content, 'folder', 'create'), /writeFolderCreate\?: boolean/);

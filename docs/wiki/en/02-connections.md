@@ -2,6 +2,16 @@
 
 The connection in Craft determines what you can access. Pick the matching scope in n8n. If you only work on a single project, you can share just its documents.
 
+## Check the Space and its date · Unreleased
+
+If you use several connections, check the destination before your first write. This requires node version 2 with the new action. Package 2.7.0 does not include it yet.
+
+1. Connect **Manual Trigger** to **Craft Documents** or **Craft Daily Notes** and select your connection.
+2. Choose **Connection → Get Info**, then **Execute step**. This changes nothing in Craft.
+3. Compare `spaceName` with the name in Craft. Check `timeZone` and `today` for the time zone and today's date in that Space. `localTime` and `utcTime` show the local time and UTC.
+
+If the name is wrong, switch connections and check again. Craft sharing settings determine which documents you can read and where you can write. To keep the date fixed for this run, drag the `today` result into **Daily Note Date** in the next step. Use the same Space for both steps. [Download the example](07-development.md)
+
 ## Individual documents
 
 In [Craft Documents](https://apps3k-com.github.io/n8n-nodes-craft/setup/documents/?lang=en), set **Connection Scope** to **Selected Documents**. Share each required document in Craft. You can search its content, add text, upload files and work with collections.

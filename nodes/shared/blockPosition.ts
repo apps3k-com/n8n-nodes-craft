@@ -1,4 +1,5 @@
 import type { IDataObject, IExecuteSingleFunctions, IHttpRequestOptions } from 'n8n-workflow';
+import { nearbyPosition } from './textTarget';
 import { resolveResourceId } from './resourceLocator';
 
 type Parent = 'pageId' | 'date';
@@ -35,14 +36,22 @@ export function createBlockInsert(parent: Parent) {
 		this: IExecuteSingleFunctions,
 		request: IHttpRequestOptions,
 	): Promise<IHttpRequestOptions> {
-		const position = blockPosition(parent, {
-			position: this.getNodeParameter('positionType', 'end') as string,
-			referenceBlockId: this.getNodeParameter('referenceBlockId', ''),
-			[parent]:
-				parent === 'pageId'
-					? this.getNodeParameter('targetPageId', '')
-					: this.getNodeParameter('targetDate', 'today'),
-		});
+		const mode = this.getNodeParameter('positionType', 'end') as string;
+		const position =
+			mode === 'beforeText' || mode === 'afterText'
+				? await nearbyPosition(
+						this,
+						parent === 'date' ? 'craftDailyNotesApi' : 'craftDocumentsApi',
+						mode,
+					)
+				: blockPosition(parent, {
+						position: mode,
+						referenceBlockId: this.getNodeParameter('referenceBlockId', ''),
+						[parent]:
+							parent === 'pageId'
+								? this.getNodeParameter('targetPageId', '')
+								: this.getNodeParameter('targetDate', 'today'),
+					});
 		const markdown = String(this.getNodeParameter('markdownContent', '') ?? '');
 		request.body = { blocks: [{ type: 'text', markdown }], position };
 		return request;
