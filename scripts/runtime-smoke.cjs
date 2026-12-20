@@ -6,6 +6,50 @@ const { tmpdir } = require('node:os');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 const assert = require('node:assert/strict');
+const structureFixture = require('./structure-fixture.cjs');
+
+/** Ask the OS for an available loopback port. */
+async function localPort() {
+	const socket = createServer();
+	await new Promise((resolve, reject) => {
+		socket.once('error', reject);
+		socket.listen(0, '127.0.0.1', resolve);
+	});
+	const port = String(socket.address().port);
+	await new Promise((resolve) => socket.close(resolve));
+	return port;
+}
+
+/** n8n 3 initializes the active credential key on first startup, before CLI import. */
+async function initializeFixture(binary, env) {
+	const child = spawn(process.execPath, [binary, 'start'], {
+		env,
+		stdio: ['ignore', 'pipe', 'pipe'],
+	});
+	let log = '';
+	let ready = false;
+	const timeout = setTimeout(() => child.kill('SIGKILL'), 90000);
+	function receive(data) {
+		log += data;
+		if (!ready && log.includes('Editor is now accessible')) {
+			ready = true;
+			child.kill('SIGTERM');
+		}
+	}
+	child.stdout.on('data', receive);
+	child.stderr.on('data', receive);
+	try {
+		const result = await new Promise((resolve, reject) => {
+			child.once('error', reject);
+			child.once('close', (code, signal) => resolve({ code, signal }));
+		});
+		await writeFile(path.join(env.N8N_USER_FOLDER, 'initialize.log'), log);
+		if (!ready || (result.code !== 0 && result.signal !== 'SIGTERM'))
+			throw new Error('Fixture initialization failed. See ' + env.N8N_USER_FOLDER);
+	} finally {
+		clearTimeout(timeout);
+	}
+}
 
 (async () => {
 	const binary = process.env.N8N_BINARY;
@@ -15,6 +59,8 @@ const assert = require('node:assert/strict');
 		);
 	const directory = await mkdtemp(path.join(tmpdir(), 'craft-runtime-smoke-'));
 	const requests = [];
+	const structure = structureFixture();
+	const structureRequests = [];
 	let restored = false;
 	const syncRows = [{ id: 'mint', title: 'Mint', properties: { count: 1 } }];
 	const revision = '2026-03-01T10:12:34.500Z';
@@ -47,18 +93,19 @@ const assert = require('node:assert/strict');
 			}
 		}
 		if (ids.length) query.documentIds = ids;
-		requests.push({
-			method: req.method,
-			path: url.pathname,
-			query,
-			body,
-		});
+		const request = { method: req.method, path: url.pathname, query, body };
 		res.setHeader('Content-Type', 'application/json');
 		if (req.headers.authorization !== 'Bearer fixture-only') {
 			res.statusCode = 401;
 			res.end('{}');
 			return;
 		}
+		if (structureRequests.length < structure.expected.length) {
+			const index = structureRequests.push(request) - 1;
+			res.end(JSON.stringify(structure.replies[index]));
+			return;
+		}
+		requests.push(request);
 		if (
 			url.pathname === '/blocks' &&
 			req.method === 'GET' &&
@@ -165,13 +212,23 @@ const assert = require('node:assert/strict');
 	});
 	await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 	const env = {
-		...process.env,
+		// Never inherit database settings, secret files or the operator's n8n profile.
+		PATH: process.env.PATH,
+		NODE_PATH: process.env.NODE_PATH,
+		HOME: directory,
+		DB_TYPE: 'sqlite',
+		N8N_LISTEN_ADDRESS: '127.0.0.1',
+		N8N_HOST: '127.0.0.1',
+		N8N_PORT: await localPort(),
+		N8N_TEMPLATES_ENABLED: 'false',
+		N8N_PERSONALIZATION_ENABLED: 'false',
+		N8N_COMMUNITY_PACKAGES_PREVENT_LOADING: 'true',
 		N8N_USER_FOLDER: directory,
 		N8N_CUSTOM_EXTENSIONS: path.resolve('dist'),
 		N8N_DIAGNOSTICS_ENABLED: 'false',
 		N8N_VERSION_NOTIFICATIONS_ENABLED: 'false',
 		N8N_RUNNERS_ENABLED: 'false',
-		N8N_RUNNERS_BROKER_PORT: '5691',
+		N8N_RUNNERS_BROKER_PORT: await localPort(),
 	};
 	/** Keep subprocess failures inspectable without printing credential material. */
 	async function run(args) {
@@ -195,6 +252,7 @@ const assert = require('node:assert/strict');
 		repeatWeekdays: ['friday'],
 	};
 	const scenarios = [
+		...structure.scenarios,
 		['Folder default', 2, { connectionScope: 'space', resource: 'folder' }],
 		[
 			'Create document',
@@ -765,9 +823,11 @@ const assert = require('node:assert/strict');
 		]),
 	);
 	try {
+		await initializeFixture(binary, env);
 		await run(['import:credentials', `--input=${credentials}`]);
 		await run(['import:workflow', `--input=${workflowFile}`]);
 		const output = await run(['execute', '--id=craft-runtime-fixture']);
+		assert.deepEqual(structureRequests, structure.expected);
 		if (output.includes('Workflow execution failed'))
 			throw new Error(`Execution failed; see ${directory}`);
 		const find = (method, endpoint) =>
@@ -986,7 +1046,10 @@ const assert = require('node:assert/strict');
 				{ id: 'untouched', markdown: 'Edited' },
 			],
 		]);
-		await writeFile(path.join(directory, 'requests.json'), JSON.stringify(requests, null, 2));
+		await writeFile(
+			path.join(directory, 'requests.json'),
+			JSON.stringify([...structureRequests, ...requests], null, 2),
+		);
 		console.log(`PASS: ${scenarios.length} n8n runtime scenarios; fixture evidence: ${directory}`);
 	} finally {
 		await new Promise((resolve) => server.close(resolve));

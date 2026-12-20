@@ -1,5 +1,14 @@
 # Craft Connect API coverage
 
+## Unreleased · Node version 2
+
+- The [Space API](https://connect.craft.do/api-docs/space) supplies `GET /folders` for previews and readback. **Create** sends a single entry with `name` and optional `parentFolderId` to `POST /folders`. **Move** sends one ID and a nested destination object to `PUT /folders/move`. Selecting the current parent skips the write.
+- **Delete Empty Folder** accepts one exact path. It checks the folder count, child list, `GET /documents?folderId=…` and a fresh tree before `DELETE /folders`. It checks the returned ID and reads the tree again. This is a client-side check. There is no lock between checking and deleting. The node does not offer a recursive delete or rely on where Craft might move remaining content.
+- **Create Collection** supports [selected documents](https://connect.craft.do/api-docs/documents/), Space documents and [daily notes](https://connect.craft.do/api-docs/daily-notes/). It reads `GET /blocks` at depth 1, checks for a same-name table at the top level and sends `POST /collections` with `schema` and `position`. The position uses the resolved page ID and `start` or `end`. After saving, the node checks `GET /collections/{collectionId}/schema?format=schema` and reads the page again.
+- The form accepts a title column and up to 20 additional columns. The supported types are `text`, `number`, `date`, `url`, `email`, `phone`, `boolean`, `blockLink`, `singleSelect` and `multiSelect`. The form does not create relations or replace an existing schema.
+- **Sync Items** also accepts `boolean` and `multiSelect` properties. It sends real booleans and arrays of existing option names. Comparing multiple choices ignores order, including when Craft returns the names in schema order. Empty cells and empty lists do not clear values.
+- Each action previews by default. Saving requires one incoming item. Names and locations can change between runs. Confirm an uncertain result in Craft before trying again.
+
 ## Added in 2.6.0 for node version 2
 
 - **Create Project** and **Restore From Trash** need [Space access](https://connect.craft.do/api-docs/space). They read `GET /documents` and check Trash by ID. A folder selection is checked against `GET /folders`. Project creation uses `POST /documents`, then the returned ID for optional `POST /tasks` and `POST /blocks` at the start of the document. The form allows up to 20 dated or undated tasks. Active documents with the same title block creation across the Space.
@@ -100,9 +109,8 @@ request fields:
   `{destination: "root"}` or `{parentFolderId: "..."}`.
 
 The rendered HTML omits some array-item details even though the downloadable
-schema exposes them. The Space page also contains the folder-deletion
-contradiction recorded above; implementation should wait for clarification or
-a verified server contract before adding destructive folder UI.
+schema exposes them. Because the Space page gives conflicting descriptions of
+folder deletion, the unreleased operation is restricted to empty folders.
 
 ## Search parameter distinction
 
@@ -137,12 +145,12 @@ no undocumented cursor/query parameters to Craft requests. Collection schema
 mapping accepts both the current documented `select`/string-options shape and
 older `singleSelect`/object-options inputs.
 
-Remaining gaps are explicit: folder mutations, experimental comments, a
+Remaining gaps include deletion of populated folders, experimental comments, a
 user-facing connection-info operation, richer block-type authoring, and
-server-side list pagination are not provided. Block update/delete/move and
+server-side list pagination. Block update/delete/move and
 relative upload targets still support manual IDs; this release does not claim
 that every operation is completely ID-free. Collection field clearing and
-multi-select-specific editor controls remain outside this change.
+a dedicated multi-select picker for single-row editing remain outside this change.
 
 Live verification status is recorded separately in [VALIDATION.md](VALIDATION.md);
 contract and unit tests must not be mistaken for successful live API execution.

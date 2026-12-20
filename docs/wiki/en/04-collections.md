@@ -1,6 +1,29 @@
 # 04 · Collections
 
-A collection is a table in a Craft document. Each row is an item and each column is a field. The nodes work with an existing table.
+A collection is a table in a Craft document or daily note. Each row is an item and each column is a field.
+
+## Create a table with your own columns · Unreleased
+
+**Collection → Create Collection** requires the upcoming build of node version 2. Package 2.6.1 does not include it yet. Start with one of the [two table examples](07-development.md) or use **Manual Trigger** and one Craft step.
+
+1. In **Craft Documents**, select a shared **Document** by searching for its title or pasting a Craft link. This works with both **Selected Documents** and **All Documents (Space)**. In **Craft Daily Notes**, enter the date of an existing note in **Daily Note Date**, such as `2027-05-01`. You can also use `today`, `yesterday` or `tomorrow`.
+2. Set **Position** to **End** to place the table below the page content or **Start** to put it above. Enter `Herbs` as the **Collection Name**. Set **Title Column** to `Plant`. This column will hold the name of each plant.
+3. Under **Extra Columns**, click **Add Column** for each new column. Set **Column Name** to `Count` and **Column Type** to **Number**. Add `Season` as **Multiple Choice**. The daily note example uses **Single Choice** for just one season. In **Choices**, enter `Spring`, `Summer` and `Autumn` on separate lines. Choose **Checkbox** for `In stock`.
+4. Leave **Write Changes** off and click **Execute step**. Check the page, `position`, `titleColumn` and `columns`. When `preview` is `true`, the page stays unchanged.
+5. If everything looks right, turn on **Write Changes** and run with one input item. A successful step returns `written` set to `true` and a `collectionId`. Open the page in Craft. The new table is empty. Use **Add Items** or **Sync Items** to fill it.
+
+For a simple list, the title column is enough. You can add up to 20 extra columns. Choose from **Text**, **Number**, **Date**, **URL**, **Email**, **Phone**, **Checkbox**, **Link to a Craft Block**, **Single Choice** and **Multiple Choice**. Both choice types take one option per line. A comma stays part of the name.
+
+Use a unique name for every column. If a table with that name already exists at the top level of the page, the step stops. This action leaves existing tables alone and cannot link tables through relations. The value of `today` changes each day. Use a fixed date while testing to identify the exact note.
+
+### Compare checkboxes and multiple choices · Unreleased
+
+Choose your new document table in the [checkbox and multiple choice example](07-development.md). Run **Sync Items** with **Write Changes** off. For an empty table, `summary` shows two proposed additions.
+
+- Enter `Yes` or `No` under **In stock**. You can also use `true` and `false`, `1` and `0`, `Ja` and `Nein` or `Wahr` and `Falsch`. Leave a cell empty to keep its current value.
+- For **Mint**, put `Spring` and `Summer` on two lines **inside the same spreadsheet cell** under **Season**. Then copy the range including its headings. Commas stay part of a choice. Use the spelling shown by **Show Column Names**. Include every option you want to keep. Saving a filled cell replaces the previous selection.
+- From a previous step, you can pass native booleans and a list of selected names. An empty list keeps the current choices.
+- Check the changes under `rows`. If you save and compare again, `unchanged` should be `2`. Reordering the same seasons also leaves the row unchanged.
 
 ## Find and read a table
 
@@ -58,7 +81,7 @@ If a step returns multiple items, add an n8n **Aggregate** step before **Sync It
 ### What gets saved
 
 - Every row needs a title. Match on a title, text or number. Values are case-sensitive. A text column preserves “007”. Duplicate input keys or multiple matches for any row stop the whole batch.
-- Include titles, text, numbers and existing single-select choices. Leave out other columns. Blank cells preserve saved values. The node never deletes rows.
+- Package 2.6.1 supports titles, text, numbers and existing single-select choices. The unreleased feature above adds checkboxes and multiple choices. Leave out other columns. Blank cells preserve saved values. The node never deletes rows.
 - In **Decimal Separator** choose **Point (1.25)** for `1.25` or **Comma (1,25)** for `1,25`. Omit thousands separators. Numeric values from a previous step keep their value.
 - Each list can contain up to 50 data rows and 100,000 characters. **Write Limit** counts only new and changed rows. It defaults to 10. If `withinLimit` is `false`, the node saves nothing. Split the rows or raise the limit after checking the preview.
 - The node compares again before saving and reads the result back. Avoid concurrent changes to the same rows. [Recover from an interrupted run](06-troubleshooting.md) · [Try the template](07-development.md)

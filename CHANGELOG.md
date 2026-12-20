@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Craft Documents → Folder** with **All Documents (Space)** can create and move folders by name and path. **Delete Empty Folder** requires an exact path confirmation and checks for documents and subfolders again before deleting.
+- **Collection → Create Collection** in both nodes builds a new table in a document or an existing daily note. Name the title column, add up to 20 extra columns and enter choices one per line.
+- **Sync Items** also compares checkboxes and multiple choices. Type Yes or No, or copy a cell with one option per line. A different order alone no longer triggers a write. Empty cells keep the saved values.
+- Four manual examples preview a folder, a document table, a daily note table and a two-row comparison. Each new node version 2 action starts with **Write Changes** off. Use one input item to save. Existing workflows and credentials need no changes.
+
+### Fixed
+
+- Document checks and collection comparisons stop if Craft signals that more results remain. Refresh the selection and run a preview before saving.
+
 ## [2.6.1] - 2026-12-19
 
 ### Fixed

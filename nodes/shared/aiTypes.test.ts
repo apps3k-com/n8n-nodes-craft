@@ -51,7 +51,7 @@ for (const node of [new CraftDocuments(), new CraftDailyNotes()]) {
 					expect(new Set(first)).toEqual(new Set(selectors.flatMap(choices)));
 					count += first.length;
 				}
-				const expected = documents ? [16, 35] : [19, 27];
+				const expected = documents ? [16, 39] : [19, 28];
 				expect(count).toBe(expected[version - 1]);
 			},
 		);
@@ -66,8 +66,15 @@ for (const node of [new CraftDocuments(), new CraftDailyNotes()]) {
 				for (const selector of collectionFields) {
 					expect(selector.type).toBe(version === 1 ? 'options' : 'resourceLocator');
 				}
-				const switches = ['writeSync', 'writeParagraph'];
-				if (documents) switches.push('writeProject', 'writeRestore');
+				const switches = ['writeSync', 'writeParagraph', 'writeCollection'];
+				if (documents)
+					switches.push(
+						'writeProject',
+						'writeRestore',
+						'writeFolderCreate',
+						'writeFolderMove',
+						'writeFolderDelete',
+					);
 				for (const name of switches) {
 					if (version === 1) expect(field(name)).toBeUndefined();
 					else expect(field(name)).toMatchObject({ type: 'boolean', default: false });

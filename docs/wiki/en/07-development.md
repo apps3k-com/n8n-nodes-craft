@@ -30,6 +30,19 @@ These four examples require package 2.6.0 or later. Import the file as described
 
 Before saving, follow the steps for [projects and Trash](02-connections.md), [comparing rows](04-collections.md) and [editing paragraphs](05-blocks-files.md).
 
+## Plan folders and tables · Unreleased
+
+These four examples require the upcoming build of node version 2. Package 2.6.1 does not have these actions yet. Import a file as described above. Keep **Write Changes** off, run the workflow and check that `preview` is `true` and `written` is `false`.
+
+| Example | What to try | Result |
+| --- | --- | --- |
+| <a href="../../examples/craft-folder-preview.json" download>Plan a folder</a> | Choose **All Documents (Space)**. If **Kitchen garden** already exists, change **Folder Name**. | `path` shows the proposed folder at the top level. |
+| <a href="../../examples/craft-collection-create-preview.json" download>Plan a table in a document</a> | Choose a Space connection and a test document without a table named **Herbs**. | The preview places **Herbs** at the end of the document. **Plant** is the title column. |
+| <a href="../../examples/craft-daily-collection-preview.json" download>Plan a table in a daily note</a> | Choose your **Craft Daily Notes** connection. Open an existing note in Craft and enter its date in **Daily Note Date**. | `date` shows the selected day. The table will appear at the start of the note. |
+| <a href="../../examples/craft-choices-preview.json" download>Compare checkboxes and multiple choices</a> | Select the empty **Herbs** table from the document example. Its **Season** field allows multiple choices. | **Mint** has two seasons and a checked box, **Sage** has one season and an unchecked box. The preview adds no rows. |
+
+Both tables include **Count**, **Season** and **In stock**. In the document, **Season** allows multiple choices. In the daily note it allows one. For the fourth example, first save the empty table from the document example once in your test document. Turn **Write Changes** off again. See [folders](02-connections.md) and [tables](04-collections.md) for the next steps.
+
 ## Check the task inbox
 
 Manual Trigger → Craft Daily Notes

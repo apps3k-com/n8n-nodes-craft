@@ -16,6 +16,25 @@ Choose **All Documents (Space)** with a matching Craft connection. Node version 
 
 > **Since 2.4.2** · The document picker hides trashed documents. **List → All Locations** can still include items in Trash. Verify the destination before writing.
 
+## Create, move and remove folders · Unreleased
+
+Use **Craft Documents** node version 2 with **All Documents (Space)**. Package 2.6.1 does not include these actions yet. Start with **Manual Trigger** and one input item. The [folder example](07-development.md) starts with **Write Changes** off.
+
+1. Choose **Folder → Create**. Enter `Garden` in **Folder Name**. Keep **Destination → Top Level** to place it at the top of the space.
+2. Click **Execute step**. Check the proposed `path` in the output. You should see `preview` set to `true` and `written` set to `false`. If a folder with that name already exists there, choose another name.
+3. If the destination is correct, turn on **Write Changes** and run the step once. Check `written` and open the folder in Craft. Turn **Write Changes** off again.
+4. To add a subfolder, enter `Herbs`. Select **Inside a Folder** and search for `Garden` under **Parent Folder**. Check that `path` now reads `Garden / Herbs` before saving.
+
+### Move a folder
+
+Choose **Folder → Move** and select the **Folder to Move**. Compare `sourcePath` with `path`. All documents and subfolders move with the folder. Choose the top level or another folder as the destination. You cannot move a folder into itself or a subfolder of its own. If `unchanged` is `true`, the folder is already there and nothing moves.
+
+### Delete an empty folder
+
+Choose **Folder → Delete Empty Folder** and search by full path under **Empty Folder**. The list shows only folders with no documents or subfolders. Run the preview first. When you are sure, enable **Write Changes** and enter the exact `path` in **Confirm Folder Path**, including spaces around `/`. Execute the step once.
+
+The node checks the contents and path again before deleting. Craft does not lock the folder during these checks. Only delete it when nobody else is working in it. Do not rely on recovering deleted folders from Trash.
+
 ## Daily notes
 
 Use [Craft Daily Notes](https://apps3k-com.github.io/n8n-nodes-craft/setup/daily-notes/?lang=en) to find a note by date. Enter `today`, `tomorrow`, `yesterday` or a date such as `2026-09-10`. Daily notes use their own credential.

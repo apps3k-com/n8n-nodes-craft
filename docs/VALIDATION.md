@@ -23,6 +23,28 @@ after publishing.
 Connection details, inventory counts, access procedures and operational evidence
 are maintained separately in internal documentation.
 
+## Unreleased checks · Folders and tables
+
+The folder tests cover paths, nested moves, repeated moves, duplicate names, built-in locations, cycles and incomplete lists. Deletion requires an exact path and fresh checks of both documents and subfolders. The tests simulate changes before deletion and missing IDs after a write. No test deletes a populated folder in Craft.
+
+The table tests cover both node types, blank and duplicate names, option labels, column limits, placement and readback. A test Space accepted tables with just a title, all ten supported additional column types and 20 extra columns. A 21st extra column is rejected locally. Row tests cover checked and unchecked values, multiple choices in spreadsheet cells and native lists, option reordering and incomplete write responses.
+
+An isolated n8n 3.6.4 workflow used a dedicated Craft test Space. It created a top-level folder and child, moved the child to the top level and back, and removed the empty folders. It created tables in a document and a daily note, saved two rows, changed one checkbox and compared the values again. Reordering the same choices did not cause an update. The test data was removed and the original contents checked. These checks used one Space connection. They do not prove the access rules of a separately restricted connection.
+
+All eleven manual examples were imported into n8n and exported again. After selecting test targets, the examples made only read requests. The checks verified both the saved parameters and the results.
+
+To reproduce the offline workflow check after `npm run build`, run the following command. The script starts n8n on loopback with a temporary SQLite profile, stops it after initialization and runs the CLI against synthetic Craft responses. This initializes the test profile's credential key. It uses no existing login or database.
+
+```sh
+docker run --rm --network none --read-only --tmpfs /tmp \
+  -e HOME=/tmp -e NODE_PATH=/usr/local/lib/node_modules/n8n/node_modules \
+  -e N8N_BINARY=/usr/local/lib/node_modules/n8n/bin/n8n \
+  -v "$PWD/scripts:/qa/scripts:ro" -v "$PWD/dist:/qa/dist:ro" \
+  -w /qa --entrypoint node n8nio/n8n:3.6.4 scripts/runtime-smoke.cjs
+```
+
+The current check includes 76 scenarios and compares the outgoing methods, paths, query parameters and bodies. Use the AI test below to check the new fields, including column choices and folder confirmation. The unreleased v2 totals are 39 Documents and 28 Daily Notes actions. Version 1 keeps 16 and 19 respectively.
+
 ## Version 2.6.1 checks · AI tool descriptions
 
 The regression tests cover both node versions, their action lists, nested task fields,
@@ -49,8 +71,8 @@ docker run --rm --network none --read-only --tmpfs /tmp \
   --entrypoint node n8nio/n8n:3.6.4 /test.cjs /package
 ```
 
-Expect 35 Documents and 27 Daily Notes actions for version 2, and 16 and 19
-respectively for version 1. Each AI tool must match the corresponding node.
+Package 2.6.1 has 35 Documents and 27 Daily Notes actions for version 2,
+and 16 and 19 respectively for version 1. Each AI tool must match the corresponding node.
 Connection permissions and the scope selected in the editor still apply.
 
 ## Version 2.6.0 checks

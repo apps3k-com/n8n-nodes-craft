@@ -1,5 +1,6 @@
 import type { INodeProperties, INodePropertyOptions } from 'n8n-workflow';
 import { viewOperations, viewProperties } from './collectionViewUi';
+import { createCollectionFields, createCollectionOption } from './collectionCreateUi';
 import { createCollectionPreSend } from './collectionMethods';
 import { createMatchHandler } from './collectionMatch';
 import { createSyncHandler } from './collectionSync';
@@ -117,9 +118,13 @@ export function collectionOperations(credentialName: string): INodeProperties[] 
 			output: { postReceive: [createSyncHandler(credentialName)] },
 		},
 	};
-	const extended = [...original, upsert, sync, ...viewOperations(credentialName)].sort((a, b) =>
-		a.name.localeCompare(b.name, 'en'),
-	);
+	const extended = [
+		...original,
+		upsert,
+		sync,
+		createCollectionOption(credentialName),
+		...viewOperations(credentialName),
+	].sort((a, b) => a.name.localeCompare(b.name, 'en'));
 	const show = {
 		resource: ['collection'],
 		operation: ['upsertItem', 'syncItems'],
@@ -140,6 +145,7 @@ export function collectionOperations(credentialName: string): INodeProperties[] 
 			}),
 		),
 		...viewProperties,
+		...createCollectionFields(credentialName),
 		...collectionLocatorProperties({ show }).filter((p) => p.type === 'resourceLocator'),
 		{
 			displayName: 'Row Source',
@@ -175,7 +181,7 @@ export function collectionOperations(credentialName: string): INodeProperties[] 
 			required: true,
 			placeholder: 'Plant\tCount\nMint\t2\nSage\t4',
 			description:
-				'Copy the heading row and up to 50 data rows. Use tabs between columns. Include the title. Empty cells leave saved values alone.',
+				'Copy the headings and up to 50 rows including the title. Use tabs between columns. For checkboxes use Yes or No. Enter all desired choices on separate lines in one cell. Empty cells keep saved values.',
 			displayOptions: { show: { ...syncOnly, rowSource: ['paste'] } },
 		},
 		{
@@ -185,7 +191,7 @@ export function collectionOperations(credentialName: string): INodeProperties[] 
 			default: 'data',
 			required: true,
 			description:
-				'The top-level field that contains the list. Use Aggregate to collect all items into one field called data. Match field names to the Craft column names.',
+				'Use Aggregate to collect rows in a list called data. Match field names to Craft columns. Pass checkboxes as true or false and multiple choices as a list of option names.',
 			displayOptions: { show: { ...syncOnly, rowSource: ['input'] } },
 		},
 		{

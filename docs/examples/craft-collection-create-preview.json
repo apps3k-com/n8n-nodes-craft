@@ -1,0 +1,70 @@
+{
+	"name": "Craft · Preview a new table in a document",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "aaa3f4eb-1e5c-47a5-abe5-d66054ab5428",
+			"name": "Start",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"connectionScope": "space",
+				"resource": "collection",
+				"operation": "createCollection",
+				"collectionDocument": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"tablePosition": "end",
+				"tableName": "Herbs",
+				"titleColumn": "Plant",
+				"newColumns": {
+					"column": [
+						{
+							"name": "Count",
+							"type": "number"
+						},
+						{
+							"name": "Season",
+							"type": "multiSelect",
+							"choices": "Spring\nSummer\nAutumn"
+						},
+						{
+							"name": "In stock",
+							"type": "boolean"
+						}
+					]
+				},
+				"writeCollection": false
+			},
+			"id": "87b0c55e-c21b-4e18-9580-5997275b5714",
+			"name": "Preview Table",
+			"type": "n8n-nodes-craft-apps3k.craftDocuments",
+			"typeVersion": 2,
+			"position": [330, 0],
+			"notes": "Choose a Space connection and a test document. Keep Write Changes off.\nWähle eine Space-Verbindung und ein Testdokument. Lass Write Changes aus.",
+			"notesInFlow": true
+		}
+	],
+	"connections": {
+		"Start": {
+			"main": [
+				[
+					{
+						"node": "Preview Table",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"active": false,
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

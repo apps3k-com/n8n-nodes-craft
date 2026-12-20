@@ -14,6 +14,10 @@ const examples = [
 	['craft-restore-preview', ['document.restore']],
 	['craft-sync-preview', ['collection.syncItems']],
 	['craft-paragraph-preview', ['block.editParagraph']],
+	['craft-folder-preview', ['folder.create']],
+	['craft-collection-create-preview', ['collection.createCollection']],
+	['craft-daily-collection-preview', ['collection.createCollection']],
+	['craft-choices-preview', ['collection.syncItems']],
 ] as const;
 const nodes = {
 	'n8n-nodes-craft-apps3k.craftDocuments': new CraftDocuments(),
@@ -61,6 +65,40 @@ describe('importable workflow examples', () => {
 				expect(action?.routing?.request?.method).toBe('GET');
 				if (step === 'task.get') expect(p.scope).toBe('inbox');
 				if (step === 'document.resolveLink') expect(p.documentLink).toBe('');
+				if (step === 'folder.create') {
+					expect(p).toMatchObject({
+						connectionScope: 'space',
+						folderLevel: 'root',
+						folderName: 'Kitchen garden',
+						writeFolderCreate: false,
+					});
+				}
+				if (step === 'collection.createCollection') {
+					const daily = file === 'craft-daily-collection-preview';
+					expect(n.type).toBe(
+						'n8n-nodes-craft-apps3k.' + (daily ? 'craftDailyNotes' : 'craftDocuments'),
+					);
+					expect(p).toMatchObject({
+						...(daily
+							? { collectionDate: 'today' }
+							: { connectionScope: 'space', collectionDocument: { mode: 'list', value: '' } }),
+						tableName: 'Herbs',
+						titleColumn: 'Plant',
+						tablePosition: daily ? 'start' : 'end',
+						writeCollection: false,
+						newColumns: {
+							column: [
+								{ name: 'Count', type: 'number' },
+								{
+									name: 'Season',
+									type: daily ? 'singleSelect' : 'multiSelect',
+									choices: 'Spring\nSummer\nAutumn',
+								},
+								{ name: 'In stock', type: 'boolean' },
+							],
+						},
+					});
+				}
 				if (step === 'document.createProject') {
 					expect(p).toMatchObject({
 						connectionScope: 'space',
@@ -86,7 +124,11 @@ describe('importable workflow examples', () => {
 						rowSource: 'paste',
 						writeSync: false,
 					});
-					expect(p.pastedRows).toBe('Plant\tCount\nMint\t2\nSage\t4');
+					expect(p.pastedRows).toBe(
+						file === 'craft-choices-preview'
+							? 'Plant\tCount\tSeason\tIn stock\nMint\t2\t"Spring\nSummer"\tYes\nSage\t4\tAutumn\tNo'
+							: 'Plant\tCount\nMint\t2\nSage\t4',
+					);
 				}
 				if (step === 'block.editParagraph') {
 					expect(p).toMatchObject({

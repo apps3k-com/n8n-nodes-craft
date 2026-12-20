@@ -1,6 +1,29 @@
 # 04 · Collections
 
-Eine Collection ist eine Tabelle in einem Craft-Dokument. Jede Zeile ist ein Eintrag, jede Spalte ein Feld. Die Nodes können mit einer vorhandenen Tabelle arbeiten.
+Eine Collection ist eine Tabelle in einem Craft-Dokument oder einer Tagesnotiz. Jede Zeile ist ein Eintrag, jede Spalte ein Feld.
+
+## Eine Tabelle mit eigenen Spalten anlegen · Noch nicht veröffentlicht
+
+Für **Collection → Create Collection** brauchst du die neue Fassung von Node-Version 2. Die Aktion fehlt noch in Paket 2.6.1. Starte mit einer der [beiden Tabellenvorlagen](07-development.md) oder mit **Manual Trigger** und einem Craft-Schritt.
+
+1. Öffne **Craft Documents** und wähle unter **Document** ein freigegebenes Dokument über den Titel oder den eingefügten Craft-Link. Das funktioniert in **Selected Documents** und **All Documents (Space)**. In **Craft Daily Notes** gibst du unter **Daily Note Date** den Tag einer vorhandenen Notiz ein, etwa `2027-05-01`. Auch `today`, `yesterday` und `tomorrow` sind möglich.
+2. Wähle **Position → End** für das Ende der Seite oder **Start** für den Anfang. Trage unter **Collection Name** den Namen `Herbs` ein. Nenne die **Title Column** `Plant`. Hier steht später der Name jeder Pflanze.
+3. Unter **Extra Columns** fügt **Add Column** jeweils eine Spalte hinzu. Setze **Column Name** auf `Count` und **Column Type** auf **Number**. Ergänze `Season` als **Multiple Choice**. In der Tagesnotiz-Vorlage genügt **Single Choice** für genau eine Jahreszeit. Schreibe unter **Choices** die Werte `Spring`, `Summer` und `Autumn` jeweils in eine eigene Zeile. Für `In stock` wähle **Checkbox**.
+4. Lass **Write Changes** aus und klicke auf **Execute step**. Prüfe Seite, `position`, `titleColumn` und `columns`. Mit `preview` auf `true` bleibt die Seite unverändert.
+5. Wenn alles stimmt, schalte **Write Changes** ein und starte mit genau einer Eingabe. Bei Erfolg liefert der Schritt `written` mit `true` und eine `collectionId`. Öffne die Seite in Craft. Die Tabelle ist noch leer. Mit **Add Items** oder **Sync Items** kannst du jetzt Zeilen einfügen.
+
+Die Titelspalte genügt für eine einfache Liste. Du kannst bis zu 20 weitere Spalten ergänzen. Zur Auswahl stehen **Text**, **Number**, **Date**, **URL**, **Email**, **Phone**, **Checkbox**, **Link to a Craft Block**, **Single Choice** und **Multiple Choice**. Bei beiden Auswahltypen steht jede Option in einer eigenen Zeile. Ein Komma bleibt Teil des Namens.
+
+Jede Spalte braucht einen eigenen Namen. Eine gleichnamige Tabelle direkt auf der Seite stoppt den Lauf. Die Aktion ändert keine vorhandenen Tabellen und legt keine Beziehungen zwischen Tabellen an. Für eine tägliche Ausführung wechselt `today` mit dem Tag. Prüfe beim Testen mit einem festen Datum, welche Notiz du ausgewählt hast.
+
+### Checkboxen und Mehrfachauswahl abgleichen · Noch nicht veröffentlicht
+
+Wähle die neue Tabelle im Dokument in der [Vorlage für Checkboxen und Mehrfachauswahl](07-development.md) aus. Starte **Sync Items** mit ausgeschaltetem **Write Changes**. Für eine leere Tabelle meldet `summary` zwei neue Zeilen.
+
+- Trage für **In stock** `Ja` oder `Nein` ein. Auch `Yes` und `No`, `Wahr` und `Falsch`, `true` und `false` sowie `1` und `0` funktionieren. Eine leere Zelle lässt das Häkchen unverändert.
+- Schreibe für **Mint** unter **Season** die Werte `Spring` und `Summer` in zwei Zeilen **derselben Zelle** deiner Tabellenkalkulation. Kopiere anschließend den Bereich mit den Überschriften. Ein Komma trennt keine Optionen. Verwende genau die Schreibweise aus **Show Column Names**. Gib immer alle gewünschten Optionen an. Beim Speichern ersetzt die ausgefüllte Zelle die bisherige Auswahl.
+- Bei einer Liste aus einem vorherigen Schritt kannst du Wahrheitswerte und eine Liste mit den ausgewählten Namen direkt übergeben. Eine leere Liste behält die bisherigen Werte bei.
+- Prüfe unter `rows` die Änderungen. Wenn du sie speicherst und den Vergleich wiederholst, steht `unchanged` auf `2`. Auch eine andere Reihenfolge derselben Jahreszeiten führt zu keiner Änderung.
 
 ## Tabelle finden und lesen
 
@@ -58,7 +81,7 @@ Liefert ein Schritt viele Einträge, füge zwischen diesem Schritt und **Sync It
 ### Was beim Speichern gilt
 
 - Jede Zeile braucht einen Titel. Vergleiche Titel, Text oder Zahlen. Achte auf Groß- und Kleinschreibung bei Werten. „007“ bleibt in einer Textspalte erhalten. Doppelte Vergleichswerte in der Eingabe oder mehrere Treffer für eine Zeile stoppen den gesamten Abgleich.
-- Titel, Text, Zahlen und bestehende Einfachauswahlwerte werden unterstützt. Lass andere Spalten weg. Leere Zellen behalten bisherige Werte. Die Node löscht keine Zeilen.
+- Paket 2.6.1 unterstützt Titel, Text, Zahlen und bestehende Einfachauswahlwerte. Die oben beschriebene Erweiterung ergänzt Checkboxen und Mehrfachauswahl. Lass andere Spalten weg. Leere Zellen behalten bisherige Werte. Die Node löscht keine Zeilen.
 - Wähle unter **Decimal Separator** für `1,25` die Option **Comma (1,25)** und für `1.25` die Option **Point (1.25)**. Lass Tausendertrennzeichen weg. Bereits als Zahlen übergebene Werte bleiben unverändert.
 - Bis zu 50 Datenzeilen und 100.000 Zeichen pro Liste. **Write Limit** zählt nur neue und geänderte Zeilen. Standard ist 10. Bei `withinLimit: false` wird nichts gespeichert. Teile die Liste auf oder erhöhe nach der Prüfung das Limit.
 - Die Node vergleicht beim Speichern erneut und liest das Ergebnis zurück. Währenddessen sollte niemand dieselben Zeilen ändern. [Hilfe bei einem abgebrochenen Lauf](06-troubleshooting.md) · [Vorlage](07-development.md)

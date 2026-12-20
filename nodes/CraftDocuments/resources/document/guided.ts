@@ -1,5 +1,6 @@
 import type { IDataObject, IExecuteSingleFunctions, INodeProperties } from 'n8n-workflow';
 
+import { incomplete } from '../../../shared/structure';
 import { getFolders } from '../../loadOptions/getFolders';
 import { documentKey } from '../../shared/documentFilter';
 import { getDestination } from './organization';
@@ -52,10 +53,7 @@ export function documentItems(data: IDataObject): ListedDocument[] {
 	const ids = new Set<string>();
 	if (
 		!Array.isArray(rows) ||
-		data.error ||
-		(Array.isArray(data.errors) ? data.errors.length : data.errors) ||
-		data.hasMore ||
-		data.nextCursor ||
+		incomplete(data) ||
 		(data.total != null && data.total !== rows.length) ||
 		rows.some((row) => {
 			if (typeof row?.id !== 'string' || !row.id.trim() || ids.has(documentKey(row.id)))

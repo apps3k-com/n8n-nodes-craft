@@ -4,6 +4,7 @@ import { NodeOperationError } from 'n8n-workflow';
 import { buildCollectionItemBody, type CraftCollectionSchema } from './collectionMapping';
 import { craftRequest } from './craftRequest';
 import { fetchSchema, getCollectionId } from './collectionMethods';
+import { incomplete } from './structure';
 
 /** Only plain object shapes can represent Craft rows, properties and mapper values. */
 export function isRecord(value: unknown): value is IDataObject {
@@ -20,20 +21,11 @@ function matchKey(value: unknown, type: string): string | number | undefined {
 	);
 }
 
-/** Rejects partial error responses even when Craft also returns items. */
-export function hasErrors(result: IDataObject): boolean {
-	return Boolean(
-		result.error || (Array.isArray(result.errors) ? result.errors.length : result.errors),
-	);
-}
-
 /** Requires a complete list before deciding a value is absent or unique. */
 export function readRows(result: IDataObject): unknown[] {
 	if (
 		!Array.isArray(result?.items) ||
-		hasErrors(result) ||
-		result.hasMore ||
-		result.nextCursor ||
+		incomplete(result) ||
 		(result.total != null && result.total !== result.items.length)
 	) {
 		throw new Error(
@@ -66,6 +58,16 @@ export function collectionFields(schema: CraftCollectionSchema) {
 		keys.set(key, field);
 	}
 	return { title, fields, keys };
+}
+
+/** Craft may return multiple choices in schema order even when entered in a different order. */
+function sameValue(type: string, previous: unknown, next: unknown): boolean {
+	if (type === 'multiSelect' && Array.isArray(previous) && Array.isArray(next)) {
+		if (previous.length !== next.length) return false;
+		const remaining = new Set(previous);
+		return next.every((choice) => typeof choice === 'string' && remaining.delete(choice));
+	}
+	return JSON.stringify(previous) === JSON.stringify(next);
 }
 
 /** Index the collection once for all input rows. A null value marks a duplicate key. */
@@ -130,8 +132,7 @@ export function createItemPlanner(
 			}
 			const value = key === column.key ? target : input;
 			const previous = match?.fields[key];
-			if (match && (key === column.key || JSON.stringify(previous) === JSON.stringify(value)))
-				continue;
+			if (match && (key === column.key || sameValue(field.type, previous, value))) continue;
 			mapped[key] = value;
 			changes.push({ column: field.name, previous: previous ?? null, value });
 		}
@@ -195,7 +196,7 @@ export function createMatchHandler(credentialName: string) {
 			const saved = response?.items;
 			if (
 				!Array.isArray(saved) ||
-				hasErrors(response) ||
+				incomplete(response) ||
 				saved.length !== 1 ||
 				!isRecord(saved[0]) ||
 				typeof saved[0].id !== 'string' ||

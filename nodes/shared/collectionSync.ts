@@ -1,9 +1,10 @@
 import type { IDataObject, IExecuteSingleFunctions, INodeExecutionData } from 'n8n-workflow';
 import { NodeOperationError } from 'n8n-workflow';
-import { createItemPlanner, hasErrors, isRecord, readRows } from './collectionMatch';
+import { createItemPlanner, isRecord, readRows } from './collectionMatch';
 import { getCollectionId, readSchema } from './collectionMethods';
 import { MAX_SYNC_ROWS, syncTable } from './collectionTable';
 import { craftRequest, writeAdvice } from './craftRequest';
+import { incomplete } from './structure';
 
 type Change = ReturnType<ReturnType<typeof createItemPlanner>>;
 
@@ -107,7 +108,7 @@ export function createSyncHandler(credential: string) {
 		const id = getCollectionId(this);
 		if (!id || id === '.' || id === '..')
 			throw new Error('Select a collection before comparing rows.');
-		if (items.length !== 1 || hasErrors(items[0].json))
+		if (items.length !== 1 || incomplete(items[0].json))
 			throw new Error('Craft did not return a collection schema. Check the connection.');
 		const schema = readSchema(items[0].json);
 		const table = syncTable(schema);

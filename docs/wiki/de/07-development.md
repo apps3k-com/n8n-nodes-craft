@@ -30,6 +30,19 @@ Für diese vier Vorlagen brauchst du das Paket 2.6.0 oder neuer. Importiere die 
 
 Vor dem Speichern findest du die einzelnen Schritte unter [Projekte und Papierkorb](02-connections.md), [Tabellen abgleichen](04-collections.md) und [Absätze bearbeiten](05-blocks-files.md).
 
+## Ordner und Tabellen planen · Noch nicht veröffentlicht
+
+Diese vier Vorlagen benötigen die neue Fassung von Node-Version 2. In Paket 2.6.1 fehlen die Aktionen noch. Importiere die Datei wie oben beschrieben. Lass **Write Changes** aus und prüfe nach dem Start, ob `preview` auf `true` und `written` auf `false` steht.
+
+| Vorlage | So probierst du sie aus | Ergebnis |
+| --- | --- | --- |
+| <a href="../../examples/craft-folder-preview.json" download>Ordner planen</a> | Wähle **All Documents (Space)**. Falls **Kitchen garden** schon existiert, ändere **Folder Name**. | `path` zeigt den geplanten Ordner auf der obersten Ebene. |
+| <a href="../../examples/craft-collection-create-preview.json" download>Tabelle im Dokument planen</a> | Wähle eine Space-Verbindung und ein Testdokument ohne Tabelle namens **Herbs**. | **Herbs** erscheint in der Vorschau am Ende des Dokuments. **Plant** ist die Titelspalte. |
+| <a href="../../examples/craft-daily-collection-preview.json" download>Tabelle in der Tagesnotiz planen</a> | Wähle die Verbindung für **Craft Daily Notes**. Öffne in Craft eine vorhandene Tagesnotiz und trage ihr Datum unter **Daily Note Date** ein. | `date` zeigt den gewählten Tag. Die Tabelle ist für den Anfang der Notiz vorgesehen. |
+| <a href="../../examples/craft-choices-preview.json" download>Checkboxen und Mehrfachauswahl vergleichen</a> | Wähle die leere Tabelle **Herbs** aus dem Dokumentbeispiel. Ihr Feld **Season** ist eine Mehrfachauswahl. | Für **Mint** siehst du zwei Jahreszeiten und ein Häkchen, für **Sage** eine Jahreszeit und kein Häkchen. Die Vorschau legt keine Zeilen an. |
+
+Die beiden Tabellen enthalten die Zusatzspalten **Count**, **Season** und **In stock**. Im Dokument erlaubt **Season** mehrere Werte, in der Tagesnotiz einen. Für das vierte Beispiel speichere die leere Tabelle aus dem Dokumentbeispiel einmal in deinem Testdokument. Schalte danach **Write Changes** wieder aus. Mehr dazu unter [Ordner](02-connections.md) und [Tabellen](04-collections.md).
+
 ## Den Aufgaben-Posteingang prüfen
 
 Manual Trigger → Craft Daily Notes

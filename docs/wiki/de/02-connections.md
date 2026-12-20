@@ -16,6 +16,25 @@ Mit **All Documents (Space)** und einer passenden Craft-Verbindung kannst du in 
 
 > **Ab 2.4.2** · Die Dokumentauswahl blendet den Papierkorb aus. **List → All Locations** kann weiterhin Einträge aus dem Papierkorb enthalten. Prüfe deshalb das Ziel vor einem Schreibvorgang.
 
+## Ordner anlegen, verschieben und entfernen · Noch nicht veröffentlicht
+
+Nutze **Craft Documents** in Node-Version 2 mit **All Documents (Space)**. Diese Aktionen sind in Paket 2.6.1 noch nicht enthalten. Starte mit **Manual Trigger** und einer Eingabe. In der [Ordner-Vorlage](07-development.md) ist **Write Changes** ausgeschaltet.
+
+1. Wähle **Folder → Create**. Gib unter **Folder Name** den Namen `Garten` ein. **Destination → Top Level** legt ihn auf der obersten Ebene an.
+2. Klicke auf **Execute step**. In der Ausgabe steht unter `path` der geplante Pfad. `preview` ist `true` und `written` ist `false`. Existiert dort schon ein Ordner dieses Namens, wähle einen anderen Namen.
+3. Stimmt das Ziel, schalte **Write Changes** ein und starte den Schritt einmal. Prüfe `written` und öffne den Ordner in Craft. Schalte **Write Changes** wieder aus.
+4. Für einen Unterordner gib `Kräuter` ein. Wähle **Inside a Folder** und suche unter **Parent Folder** nach `Garten`. Prüfe vor dem Speichern, ob `path` jetzt `Garten / Kräuter` zeigt.
+
+### Einen Ordner verschieben
+
+Mit **Folder → Move** wählst du unter **Folder to Move** einen Ordner aus. Vergleiche `sourcePath` mit `path`. Alle Dokumente und Unterordner ziehen mit um. Als Ziel stehen die oberste Ebene und andere Ordner zur Wahl. Den Ordner selbst und seine Unterordner kannst du nicht als Ziel verwenden. Steht `unchanged` auf `true`, ist der Ordner schon dort. Dann wird nichts verschoben.
+
+### Einen leeren Ordner löschen
+
+Wähle **Folder → Delete Empty Folder** und suche unter **Empty Folder** nach dem vollständigen Pfad. Die Liste zeigt nur Ordner ohne Dokumente und Unterordner. Führe erst die Vorschau aus. Wenn du sicher bist, schalte **Write Changes** ein und gib unter **Confirm Folder Path** den Wert aus `path` einschließlich der Leerzeichen um `/` ein. Starte den Schritt genau einmal.
+
+Die Node prüft den Inhalt und den Pfad vor dem Löschen erneut. Craft sperrt den Ordner währenddessen nicht. Lösche ihn nur, wenn niemand darin arbeitet. Verlasse dich beim Löschen von Ordnern nicht auf eine Wiederherstellung aus dem Papierkorb.
+
 ## Tagesnotizen
 
 Mit [Craft Daily Notes](https://apps3k-com.github.io/n8n-nodes-craft/setup/daily-notes/?lang=de) erreichst du Notizen über ein Datum. Verwende etwa `today`, `tomorrow`, `yesterday` oder ein festes Datum wie `2026-09-10`. Für Tagesnotizen gibt es einen eigenen Zugang.

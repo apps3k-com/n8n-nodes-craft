@@ -1,0 +1,54 @@
+{
+	"name": "Craft · Compare checkboxes and multiple choices",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "06a2dcbe-7247-48ce-b434-1a110eaae626",
+			"name": "Start",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"connectionScope": "space",
+				"resource": "collection",
+				"operation": "syncItems",
+				"collectionId": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"rowSource": "paste",
+				"pastedRows": "Plant\tCount\tSeason\tIn stock\nMint\t2\t\"Spring\nSummer\"\tYes\nSage\t4\tAutumn\tNo",
+				"matchColumn": "title",
+				"writeLimit": 2,
+				"writeSync": false
+			},
+			"id": "a321af0f-7ced-4ac1-a2cc-fc6c4324f21c",
+			"name": "Preview Herb Rows",
+			"type": "n8n-nodes-craft-apps3k.craftDocuments",
+			"typeVersion": 2,
+			"position": [330, 0],
+			"notes": "Select the Herbs table from the document example. Keep Write Changes off.\nWähle die Tabelle Herbs aus dem Dokumentbeispiel. Lass Write Changes aus.",
+			"notesInFlow": true
+		}
+	],
+	"connections": {
+		"Start": {
+			"main": [
+				[
+					{
+						"node": "Preview Herb Rows",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"active": false,
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

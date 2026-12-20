@@ -39,6 +39,16 @@ In n8n, open **Settings → Community nodes → Install** and enter `n8n-nodes-c
 
 Use document or page IDs for documents. For daily notes, enter `today`, `tomorrow`, `yesterday` or a date in `YYYY-MM-DD` format.
 
+## Unreleased · Plan a folder or a table
+
+These node version 2 actions are in development. Package 2.6.1 does not include them. Start with **Manual Trigger**, leave **Write Changes** off and run the step. Check `preview`, the destination and the planned names before saving with one input item.
+
+- In **Craft Documents**, choose **Connection Scope → All Documents (Space)**. Use **Folder → Create** to add a top-level folder or choose a parent by name. **Move** shows both paths. **Delete Empty Folder** requires the full path from the preview and a fresh check for documents and subfolders. Only delete when nobody else is using the folder.
+- In either node, select **Collection → Create Collection**. Choose a document or an existing daily note and a position. Name the table and title column. **Add Column** offers ten types, including number, date, checkbox and single or multiple choice. Enter choices on separate lines. You can add up to 20 columns besides the title. A matching table name on the same page stops the step.
+- Use **Collection → Sync Items** with a checkbox or multiple choices. Enter `Yes` or `No`. Put each choice on a separate line in the same spreadsheet cell or pass a list of option names from a previous step. The preview ignores the order of the choices. Empty cells preserve existing values.
+
+Try the four new manual examples in [English](docs/wiki/en/07-development.md) or [German](docs/wiki/de/07-development.md). Existing workflows and connections need no changes.
+
 ## Fixed in 2.6.1 · AI tools
 
 After updating, check **Settings → Community nodes** for **n8n-nodes-craft-apps3k 2.6.1** or later. The n8n workflow builder can look up all 35 Craft Documents actions and all 27 Craft Daily Notes actions in node version 2. The same descriptions are available for the AI agent tools. Version 1 keeps its original actions and string IDs. Existing workflows and credentials need no changes.

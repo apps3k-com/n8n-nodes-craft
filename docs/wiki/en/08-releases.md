@@ -2,6 +2,13 @@
 
 Check the installed package version under **Settings → Community nodes**. Compare it with [the package on npm](https://www.npmjs.com/package/n8n-nodes-craft-apps3k). This guide can describe features before your n8n installation has them.
 
+## Unreleased · Folders and tables
+
+- With Space access, **Craft Documents** lets you [create and move folders or delete an empty folder](02-connections.md). Confirm the full path before deleting.
+- Both nodes can [create a table with your own columns](04-collections.md) in a document or an existing daily note.
+- **Sync Items** also compares checkboxes and multiple choices. Changing only the order of the selected options leaves the row alone. The comparison stops when Craft signals an incomplete list.
+- Try [four new examples](07-development.md) before saving. Every new action starts with **Write Changes** off and requires one input item to save. Existing workflows and connections need no changes.
+
 ## 2.6.1 · December 19, 2026
 
 n8n AI tools receive the full action list and the matching selection fields for node version 2, including **Create Project**, **Restore From Trash**, **Sync Items** and **Edit Paragraph**. [Try a project preview](06-troubleshooting.md). Node version 1 keeps its original actions and IDs. Existing workflows and credentials need no changes.

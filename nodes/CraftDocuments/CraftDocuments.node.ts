@@ -18,6 +18,7 @@ import { documentDescription } from './resources/document';
 import { taskDescription } from './resources/task';
 import { getTasks, searchTasks } from './loadOptions/getTasks';
 import { folderDescription } from './resources/folder';
+import { folderPicker } from './resources/folder/tree';
 import { getFolders, searchFolders } from './loadOptions/getFolders';
 import { blockDescription } from './resources/block';
 import { paragraphSearch } from '../shared/paragraph';
@@ -85,7 +86,7 @@ class CraftDocumentsDefinition implements INodeType {
 				],
 				default: 'selected',
 				description:
-					'Folders, tasks and document changes require All Documents (Space). With Selected Documents, use Document → List or Find by Link.',
+					'Match your connection in Craft. Both scopes support collections. Choose All Documents (Space) for folders, tasks and creating, moving or restoring documents.',
 				displayOptions: { show: { '@version': [2] } },
 			},
 			// Resource selector
@@ -123,7 +124,7 @@ class CraftDocumentsDefinition implements INodeType {
 					{
 						name: 'Folder',
 						value: 'folder',
-						description: 'Discover folders in a Space connection',
+						description: 'List, create or move folders and remove empty folders in a Space',
 						displayOptions: { show: { connectionScope: ['space'], '@version': [2] } },
 					},
 					{
@@ -162,6 +163,8 @@ class CraftDocumentsDefinition implements INodeType {
 			searchDocuments,
 			searchTrashDocuments,
 			searchFolders,
+			searchFolderParents: folderPicker('parent'),
+			searchEmptyFolders: folderPicker('empty'),
 			searchTasks,
 		},
 		loadOptions: {

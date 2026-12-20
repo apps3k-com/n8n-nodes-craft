@@ -1,0 +1,47 @@
+{
+	"name": "Craft · Preview a new folder",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "b7a1e6e1-5b1a-4e05-9397-fc1f9a0b7c20",
+			"name": "Start",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"connectionScope": "space",
+				"resource": "folder",
+				"operation": "create",
+				"folderName": "Kitchen garden",
+				"folderLevel": "root",
+				"writeFolderCreate": false
+			},
+			"id": "30028f84-ac87-471c-b298-25614320c0ab",
+			"name": "Preview Folder",
+			"type": "n8n-nodes-craft-apps3k.craftDocuments",
+			"typeVersion": 2,
+			"position": [330, 0],
+			"notes": "Choose All Documents (Space) and a new folder name. Keep Write Changes off.\nWähle All Documents (Space) und einen freien Ordnernamen. Lass Write Changes aus.",
+			"notesInFlow": true
+		}
+	],
+	"connections": {
+		"Start": {
+			"main": [
+				[
+					{
+						"node": "Preview Folder",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"active": false,
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

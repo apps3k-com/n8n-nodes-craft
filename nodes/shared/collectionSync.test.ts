@@ -211,6 +211,17 @@ for (const node of [new CraftDocuments(), new CraftDailyNotes()]) {
 }
 
 describe('Spreadsheet safety', () => {
+	it.each([{ nextPage: 2 }, { nextPageToken: 'next' }, { hasMore: true }])(
+		'refuses a partial schema or row list marked by %j before writing',
+		async (partial) => {
+			const columns = testSync(undefined, { writeSync: true }, []);
+			await expect(columns.run({ ...schema, ...partial })).rejects.toThrow(/schema/i);
+			expect(columns.calls).toEqual([]);
+			const existing = testSync(undefined, { writeSync: true }, [{ ...before, ...partial }]);
+			await expect(existing.run()).rejects.toThrow(/complete list/i);
+			expect(existing.calls.map((c) => c.method)).toEqual(['GET']);
+		},
+	);
 	it('handles Windows newlines, quoted tabs, quotes and accents without splitting the wrong rows', async () => {
 		const { run } = testSync(undefined, {
 			pastedRows: '\ufeff Plant \tCOUNT\tCode\r\n"Grüne ""Minze"""\t-2.5\t"one\ttwo"\r\n\r\n',
@@ -425,5 +436,166 @@ describe('spreadsheet numbers and actionable errors', () => {
 		await expect(
 			run({ ...schema, properties: [{ ...schema.properties[2], options: {} }] }),
 		).rejects.toThrow(/options|column|malformed/i);
+	});
+});
+
+describe('Checkboxes and multiple choices in Sync Items', () => {
+	const fields = {
+		...schema,
+		properties: [
+			{ name: 'In stock', key: 'available', type: 'boolean' },
+			{
+				name: 'Season',
+				key: 'season',
+				type: 'multiSelect',
+				options: ['Spring', { name: 'Summer' }, 'Red, green'],
+			},
+		],
+	};
+	const old = { ...mint, properties: { available: true, season: ['Spring', 'Summer'] } };
+	const patched = { ...mint, properties: { available: false, season: ['Summer', 'Red, green'] } };
+	const pasted = 'Plant\tIn stock\tSeason\r\nMint\tNein\t"Red, green\r\nSummer"';
+	for (const node of [new CraftDocuments(), new CraftDailyNotes()]) {
+		it(
+			node.description.name + ' shows both headings and offers only existing options',
+			async () => {
+				const p = testSync(node, { rowSource: 'columns' });
+				expect(await p.run(fields)).toMatchObject({
+					header: 'Plant\tIn stock\tSeason',
+					columns: [
+						{ name: 'Plant' },
+						{ type: 'boolean' },
+						{ type: 'multiSelect', options: ['Spring', 'Summer', 'Red, green'] },
+					],
+					excludedColumns: [],
+				});
+				expect(p.calls).toEqual([]);
+			},
+		);
+		it(
+			node.description.name + ' saves false and multiple choices, verifying reordered options',
+			async () => {
+				const p = testSync(node, { writeSync: true, pastedRows: pasted }, [
+					list(old),
+					list({ id: 'a' }),
+					list(patched),
+				]);
+				expect(await p.run(fields)).toMatchObject({
+					written: true,
+					rows: [
+						{
+							action: 'update',
+							changes: [
+								{ column: 'In stock', previous: true, value: false },
+								{ column: 'Season', value: ['Red, green', 'Summer'] },
+							],
+						},
+					],
+				});
+				expect(p.calls.map((c) => c.method)).toEqual(['GET', 'PUT', 'GET']);
+				expect(p.calls[1].body).toEqual({
+					itemsToUpdate: [
+						{ id: 'a', properties: { available: false, season: ['Red, green', 'Summer'] } },
+					],
+				});
+			},
+		);
+		it(node.description.name + ' does not write when only the order changed', async () => {
+			const p = testSync(node, { writeSync: true, pastedRows: pasted }, [list(patched)]);
+			expect(await p.run(fields)).toMatchObject({ written: false, summary: { unchanged: 1 } });
+			expect(p.calls.map((c) => c.method)).toEqual(['GET']);
+		});
+		it(
+			node.description.name + ' accepts native booleans and arrays from a previous step',
+			async () => {
+				const p = testSync(
+					node,
+					{ rowSource: 'input', writeSync: true },
+					[list(), list({ id: 'a' }), list(patched)],
+					[{ data: [{ Plant: 'Mint', 'In stock': false, Season: ['Red, green', 'Summer'] }] }],
+				);
+				expect(await p.run(fields)).toMatchObject({ written: true, summary: { create: 1 } });
+				expect(p.calls[1].body).toEqual({
+					items: [
+						{ label: 'Mint', properties: { available: false, season: ['Red, green', 'Summer'] } },
+					],
+				});
+			},
+		);
+	}
+	it.each(['Yes', 'true', 'JA', 'wahr', '1', 1, true])(
+		'accepts a checked value %j',
+		async (value) => {
+			const p = testSync(
+				undefined,
+				{ rowSource: 'input' },
+				[list(old)],
+				[{ data: [{ Plant: 'Mint', 'In stock': value }] }],
+			);
+			expect(await p.run(fields)).toMatchObject({ summary: { unchanged: 1 } });
+		},
+	);
+	it.each(['No', 'FALSE', 'nein', 'Falsch', '0', 0, false])(
+		'accepts an unchecked value %j',
+		async (value) => {
+			const p = testSync(
+				undefined,
+				{ rowSource: 'input' },
+				[list(old)],
+				[{ data: [{ Plant: 'Mint', 'In stock': value }] }],
+			);
+			expect(await p.run(fields)).toMatchObject({ rows: [{ changes: [{ value: false }] }] });
+		},
+	);
+	it('preserves saved values for empty cells and an empty selection list', async () => {
+		for (const v of ['', [], null]) {
+			const p = testSync(
+				undefined,
+				{ rowSource: 'input', writeSync: true },
+				[list(old)],
+				[{ data: [{ Plant: 'Mint', 'In stock': ' ', Season: v }] }],
+			);
+			expect(await p.run(fields)).toMatchObject({ written: false, summary: { unchanged: 1 } });
+			expect(p.calls).toHaveLength(1);
+		}
+	});
+	it.each([
+		{ 'In stock': 'occasionally' },
+		{ 'In stock': 2 },
+		{ 'In stock': ['Yes'] },
+		{ Season: 42 },
+		{ Season: ['Missing'] },
+		{ Season: ['Summer', 'Summer'] },
+		{ Season: ['Summer', false] },
+		{ Season: ['Spring', ''] },
+		{ Season: 'Spring, Summer' },
+	])('rejects invalid checkbox or choice %j before any writes', async (extra) => {
+		const p = testSync(
+			undefined,
+			{ rowSource: 'input', writeSync: true },
+			[],
+			[{ data: [{ Plant: 'A' }, { Plant: 'B', ...extra }] }],
+		);
+		await expect(p.run(fields)).rejects.toThrow(/Row 2.*(In stock|Season)/i);
+		expect(p.calls).toEqual([]);
+	});
+	it('counts nested list content towards the input limit', async () => {
+		const p = testSync(
+			undefined,
+			{ rowSource: 'input' },
+			[],
+			[{ data: [{ Plant: 'A', Season: ['s'.repeat(100001)] }] }],
+		);
+		await expect(p.run(fields)).rejects.toThrow(/100,000/);
+		expect(p.calls).toEqual([]);
+	});
+	it('flags incomplete readback rather than ignoring mismatched selections', async () => {
+		const p = testSync(undefined, { writeSync: true, pastedRows: pasted }, [
+			list(old),
+			list({ id: 'a' }),
+			list({ ...patched, properties: { available: false, season: ['Summer'] } }),
+		]);
+		await expect(p.run(fields)).rejects.toThrow(/confirm saved values/i);
+		expect(p.calls.map((c) => c.method)).toEqual(['GET', 'PUT', 'GET']);
 	});
 });

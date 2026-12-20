@@ -1,0 +1,65 @@
+{
+	"name": "Craft · Preview a new table in a daily note",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "e2a60d39-1fa4-46a8-8e53-694b553a6f4e",
+			"name": "Start",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"resource": "collection",
+				"operation": "createCollection",
+				"collectionDate": "today",
+				"tablePosition": "start",
+				"tableName": "Herbs",
+				"titleColumn": "Plant",
+				"newColumns": {
+					"column": [
+						{
+							"name": "Count",
+							"type": "number"
+						},
+						{
+							"name": "Season",
+							"type": "singleSelect",
+							"choices": "Spring\nSummer\nAutumn"
+						},
+						{
+							"name": "In stock",
+							"type": "boolean"
+						}
+					]
+				},
+				"writeCollection": false
+			},
+			"id": "b204bce7-9ebc-4b7e-8338-e3f9a11da2fe",
+			"name": "Preview Daily Table",
+			"type": "n8n-nodes-craft-apps3k.craftDailyNotes",
+			"typeVersion": 2,
+			"position": [330, 0],
+			"notes": "Choose your Daily Notes connection and a date with an existing note. Keep Write Changes off.\nWähle deine Daily-Notes-Verbindung und ein Datum mit vorhandener Tagesnotiz. Lass Write Changes aus.",
+			"notesInFlow": true
+		}
+	],
+	"connections": {
+		"Start": {
+			"main": [
+				[
+					{
+						"node": "Preview Daily Table",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"active": false,
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

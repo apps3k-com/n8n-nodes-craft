@@ -2,6 +2,13 @@
 
 Unter **Settings → Community nodes** siehst du die installierte Paketversion. Vergleiche sie mit [dem Paket auf npm](https://www.npmjs.com/package/n8n-nodes-craft-apps3k). Eine neue Anleitung bedeutet nicht automatisch, dass die zugehörigen Felder schon in deinem n8n verfügbar sind.
 
+## Noch nicht veröffentlicht · Ordner und Tabellen
+
+- In **Craft Documents** mit Space-Zugriff kannst du [Ordner anlegen, verschieben und leere Ordner löschen](02-connections.md). Zum Löschen musst du den vollständigen Pfad bestätigen.
+- In beiden Nodes kannst du [Tabellen mit eigenen Spalten erstellen](04-collections.md). Wähle dafür ein Dokument oder eine vorhandene Tagesnotiz.
+- **Sync Items** vergleicht auch Checkboxen und Mehrfachauswahlen. Die Reihenfolge der ausgewählten Optionen spielt keine Rolle. Meldet Craft eine unvollständige Liste, stoppt der Vergleich.
+- Die [vier neuen Vorlagen](07-development.md) zeigen dir das Ergebnis vor dem Speichern. Alle neuen Aktionen starten mit ausgeschaltetem **Write Changes** und erfordern zum Speichern eine einzelne Eingabe. Bestehende Workflows und Verbindungen bleiben unverändert.
+
 ## 2.6.1 · 19. Dezember 2026
 
 Die KI in n8n erhält für Node-Version 2 die vollständige Liste der Aktionen und die passenden Auswahlfelder. Dazu gehören **Create Project**, **Restore From Trash**, **Sync Items** und **Edit Paragraph**. [So prüfst du eine Projektvorschau](06-troubleshooting.md). Node-Version 1 behält ihre bisherigen Aktionen und Kennungen. Du kannst bestehende Workflows und Zugänge weiterverwenden.

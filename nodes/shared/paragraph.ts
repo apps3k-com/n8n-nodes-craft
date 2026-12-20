@@ -7,7 +7,7 @@ import type {
 	INodeListSearchResult,
 } from 'n8n-workflow';
 import { NodeOperationError } from 'n8n-workflow';
-import { documentKey } from '../CraftDocuments/shared/documentFilter';
+import { activePage, pageContents } from './pageTarget';
 import { documentItems } from '../CraftDocuments/resources/document/guided';
 import { craftDate } from './craftDate';
 import { craftRequest, writeAdvice } from './craftRequest';
@@ -41,37 +41,6 @@ function pageQuery(ctx: Context, credential: ParagraphCredential): IDataObject {
 	return { ...common, id };
 }
 
-/** Direct block access can still succeed in Trash. Verify the parent before each lookup. */
-async function activePage(ctx: Context, credential: ParagraphCredential) {
-	const qs = pageQuery(ctx, credential);
-	if (typeof qs.id !== 'string') return qs;
-	const key = documentKey(qs.id);
-	/** Keep connection URLs and remote error details out of the picker. */
-	const list = async (query?: IDataObject) => {
-		try {
-			return documentItems(
-				await craftRequest(ctx, credential, '/documents', {
-					method: 'GET',
-					...(query ? { qs: query } : {}),
-				}),
-			);
-		} catch (error) {
-			throw new Error(
-				'Could not verify the document list and Trash. Check your connection.' + writeAdvice(error),
-			);
-		}
-	};
-	const docs = await list();
-	if (!docs.some((doc) => documentKey(doc.id) === key && !doc.isDeleted))
-		throw new Error('Select an available document from the list. Check your connection and Trash.');
-	if (ctx.getNodeParameter('connectionScope', 'selected') === 'space') {
-		const bin = await list({ location: 'trash' });
-		if (bin.some((doc) => documentKey(doc.id) === key))
-			throw new Error('This document is in Trash. Choose an active document.');
-	}
-	return qs;
-}
-
 interface Paragraph {
 	id: string;
 	text: string;
@@ -81,26 +50,9 @@ interface Paragraph {
 
 /** Do not offer headings, formatted text, tasks or children of nested pages for editing. */
 function readPage(data: IDataObject, qs: IDataObject) {
-	const id = data?.id;
-	if (
-		typeof id !== 'string' ||
-		!id.trim() ||
-		data.type !== 'page' ||
-		!Array.isArray(data.content) ||
-		(typeof qs.id === 'string' && documentKey(qs.id) !== documentKey(id)) ||
-		data.error ||
-		(Array.isArray(data.errors) ? data.errors.length : data.errors) ||
-		data.hasMore ||
-		data.nextCursor
-	)
-		throw new Error('Craft did not return the expected page. Check the document or daily note.');
-	const ids = new Set([documentKey(id)]);
+	const { id, content } = pageContents(data, qs);
 	const rows: Paragraph[] = [];
-	for (const [index, entry] of data.content.entries()) {
-		const block = entry as IDataObject;
-		if (typeof block?.id !== 'string' || !block.id.trim() || ids.has(documentKey(block.id)))
-			throw new Error('The page contains missing or duplicate IDs. Refresh the paragraph list.');
-		ids.add(documentKey(block.id));
+	for (const [index, block] of content.entries()) {
 		const revision = (block.metadata as IDataObject)?.lastModifiedAt;
 		if (
 			block.type !== 'text' ||
@@ -129,7 +81,7 @@ export function paragraphSearch(credential: ParagraphCredential) {
 	): Promise<INodeListSearchResult> {
 		const offset = Number(paginationToken ?? 0);
 		if (!Number.isSafeInteger(offset) || offset < 0) throw new Error('Refresh the paragraph list.');
-		const qs = await activePage(this, credential);
+		const qs = await activePage(this, credential, pageQuery(this, credential));
 		let page: IDataObject;
 		try {
 			page = await craftRequest(this, credential, '/blocks', { method: 'GET', qs });
@@ -181,7 +133,7 @@ function selection(ctx: IExecuteSingleFunctions) {
 export function paragraphRead(credential: ParagraphCredential) {
 	return async function (this: IExecuteSingleFunctions, request: IHttpRequestOptions) {
 		selection(this);
-		request.qs = await activePage(this, credential);
+		request.qs = await activePage(this, credential, pageQuery(this, credential));
 		return request;
 	};
 }

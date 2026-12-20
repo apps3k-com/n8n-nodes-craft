@@ -57,6 +57,7 @@ function expectedActions(documents, version) {
 	if (version === 2) {
 		actions.block.push('editParagraph');
 		actions.collection.push(
+			'createCollection',
 			'upsertItem',
 			'createView',
 			'deleteView',
@@ -67,7 +68,7 @@ function expectedActions(documents, version) {
 		);
 		if (documents) {
 			actions.document.push('resolveLink', 'create', 'createProject', 'delete', 'move', 'restore');
-			actions.folder = ['list'];
+			actions.folder = ['list', 'create', 'move', 'deleteEmpty'];
 		}
 	}
 	return Object.entries(actions)
@@ -104,13 +105,26 @@ async function checkType(tool, name, version) {
 	const getItems = fieldsFor(content, 'collection', 'getItems');
 	if (version === 1) {
 		assert.match(getItems, /collectionId: string/);
-		assert.doesNotMatch(content, /repeatMode\?|writeSync\?/);
+		assert.doesNotMatch(content, /repeatMode\?|writeSync\?|writeCollection\?|writeFolder/);
 	} else {
 		assert.match(getItems, /collectionId\?: \{ __rl: true; mode: 'list' \| 'id'; value: string/);
 		assert.match(fieldsFor(content, 'collection', 'syncItems'), /writeSync\?: boolean/);
+		const create = fieldsFor(content, 'collection', 'createCollection');
+		assert.match(create, /writeCollection\?: boolean/);
+		assert.match(create, /newColumns\?:/);
+		assert.match(create, /column\?: Array<\{/);
+		assert.match(create, /type\?: [^\n]+'multiSelect'[^\n]+'singleSelect'/);
+		assert.match(create, /choices\?: string/);
+		assert.match(create, /titleColumn\?: string/);
+		assert.match(create, documents ? /collectionDocument\?:/ : /collectionDate\??:/);
 		assert.match(fieldsFor(content, 'block', 'editParagraph'), /writeParagraph\?: boolean/);
 		if (documents) {
 			assert.match(fieldsFor(content, 'document', 'createProject'), /writeProject\?: boolean/);
+			assert.match(fieldsFor(content, 'folder', 'create'), /writeFolderCreate\?: boolean/);
+			assert.match(fieldsFor(content, 'folder', 'move'), /writeFolderMove\?: boolean/);
+			assert.match(fieldsFor(content, 'folder', 'move'), /parentFolder\?: \{ __rl: true/);
+			assert.match(fieldsFor(content, 'folder', 'deleteEmpty'), /confirmFolderPath\?: string/);
+			assert.match(fieldsFor(content, 'folder', 'deleteEmpty'), /writeFolderDelete\?: boolean/);
 			assert.match(fieldsFor(content, 'document', 'restore'), /writeRestore\?: boolean/);
 			assert.match(fieldsFor(content, 'block', 'get'), /blockId\?: \{ __rl: true/);
 		} else {

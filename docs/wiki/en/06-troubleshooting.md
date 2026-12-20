@@ -1,5 +1,14 @@
 # 06 · Troubleshooting
 
+## A folder or new table is missing · Unreleased
+
+- **The action is missing.** Package 2.6.1 does not include these actions yet. Check [versions and updates](08-releases.md). [Folders](02-connections.md) require **Craft Documents** with **All Documents (Space)**.
+- **Nothing changed.** If `preview` is `true`, you ran a preview. Check the destination before turning on **Write Changes** with a single input item. If `unchanged` is `true`, the folder is already there.
+- **The folder cannot be deleted.** Look for documents and subfolders first. Preview again and copy the path exactly, including spaces. If two paths look the same, rename one folder in Craft.
+- **The table cannot be created.** Open the document or daily note in Craft. Check the date, existing table names and all column names. Under **Choices**, enter each option once on a separate line. [Check the table form](04-collections.md)
+- **The list is incomplete.** If Craft reports more results, the node stops the comparison. Refresh the selection in n8n and run a new preview.
+- **The save could not be confirmed.** Open Craft first to see whether the folder or table is already there. Turn **Write Changes** off and check the target again before repeating the step.
+
 ## An AI tool cannot find an action shown in the editor · Since 2.6.1
 
 1. Compare the version of `n8n-nodes-craft-apps3k` in **Settings → Community nodes** with the [release notes](08-releases.md). With package version 2.6.1 or later, ask the AI tool to look up the available actions again for node version 2. Existing version 1 steps keep their original actions.

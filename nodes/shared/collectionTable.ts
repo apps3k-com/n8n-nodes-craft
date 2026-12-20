@@ -58,7 +58,7 @@ function spreadsheet(value: unknown): Cells[] {
 	});
 }
 
-/** Read one named array from a previous step such as Aggregate, keeping native numbers intact. */
+/** Read one list from a previous step while keeping numbers, checkboxes and choice lists intact. */
 function inputRows(input: IDataObject, field: unknown): Cells[] {
 	const value =
 		typeof field === 'string' && Object.prototype.hasOwnProperty.call(input, field.trim())
@@ -76,6 +76,12 @@ function inputRows(input: IDataObject, field: unknown): Cells[] {
 		for (const [key, v] of cells) {
 			length += key.length + (typeof v === 'string' ? v.length : 0);
 			if (length > MAX_CHARACTERS) throw new Error(sizeError);
+			if (Array.isArray(v)) {
+				for (const entry of v) {
+					length += 1 + (typeof entry === 'string' ? entry.length : 0);
+					if (length > MAX_CHARACTERS) throw new Error(sizeError);
+				}
+			}
 		}
 		return cells;
 	});
@@ -86,7 +92,7 @@ function heading(text: string) {
 	return text.trim().normalize('NFC').toLowerCase();
 }
 
-/** Single-select fields use the options already defined in Craft. */
+/** Selection fields use the options already defined in Craft. */
 function choices(field: CraftSchemaProperty) {
 	if (field.options != null && !Array.isArray(field.options))
 		throw new Error(
@@ -114,13 +120,46 @@ function decimal(text: string, comma: boolean): number | undefined {
 	return undefined;
 }
 
+/** Parse explicit answers so strings such as "no" turn a checkbox off. */
+function checkbox(value: unknown, name: string): boolean {
+	if (typeof value === 'boolean') return value;
+	if (value === 1 || value === 0) return value === 1;
+	if (typeof value === 'string') {
+		const answer = value.trim().toLowerCase();
+		if (['yes', 'true', 'ja', 'wahr', '1'].includes(answer)) return true;
+		if (['no', 'false', 'nein', 'falsch', '0'].includes(answer)) return false;
+	}
+	throw new Error('Use Yes or No for ' + name + '. Leave it blank to keep the current value.');
+}
+
+/** Multiple choices use one line per option in a cell. Commas are part of the option name. */
+function selections(field: CraftSchemaProperty, value: unknown): string[] | undefined {
+	const items = typeof value === 'string' ? value.split(/\r\n?|\n/) : value;
+	const invalid =
+		'Use each existing choice once for ' +
+		field.name +
+		'. Enter one per line in the same cell or use a list from the previous step.';
+	if (!Array.isArray(items)) throw new Error(invalid);
+	if (!items.length) return;
+	const allowed = new Set(choices(field));
+	const selected = new Set<string>();
+	for (const entry of items) {
+		if (typeof entry !== 'string' || !entry.trim() || !allowed.has(entry) || selected.has(entry))
+			throw new Error(invalid);
+		selected.add(entry);
+	}
+	return [...selected];
+}
+
 /** Validate cell types before constructing any write requests. Blank cells preserve saved values. */
 function readCell(
 	field: CraftSchemaProperty,
 	value: unknown,
 	comma: boolean,
-): string | number | undefined {
+): string | number | boolean | string[] | undefined {
 	if (value == null || (typeof value === 'string' && !value.trim())) return;
+	if (field.type === 'boolean') return checkbox(value, field.name);
+	if (field.type === 'multiSelect') return selections(field, value);
 	if (field.type === 'number') {
 		if (
 			typeof value === 'number' &&
@@ -161,7 +200,7 @@ export function syncTable(schema: CraftCollectionSchema) {
 		if (!name || names.has(name) || /[\r\n\t]/.test(field.name))
 			throw new Error('Rename empty or duplicate column names in Craft before comparing rows.');
 		names.add(name);
-		if (['text', 'number', 'select', 'singleSelect'].includes(field.type))
+		if (['text', 'number', 'select', 'singleSelect', 'multiSelect', 'boolean'].includes(field.type))
 			supported.set(name, field);
 		else excludedColumns.push(field.name);
 	}
