@@ -23,7 +23,7 @@ after publishing.
 Connection details, inventory counts, access procedures and operational evidence
 are maintained separately in internal documentation.
 
-## Unreleased checks · Folders and tables
+## Version 2.7.0 checks · Folders and tables
 
 The folder tests cover paths, nested moves, repeated moves, duplicate names, built-in locations, cycles and incomplete lists. Deletion requires an exact path and fresh checks of both documents and subfolders. The tests simulate changes before deletion and missing IDs after a write. No test deletes a populated folder in Craft.
 
@@ -43,7 +43,7 @@ docker run --rm --network none --read-only --tmpfs /tmp \
   -w /qa --entrypoint node n8nio/n8n:3.6.4 scripts/runtime-smoke.cjs
 ```
 
-The current check includes 76 scenarios and compares the outgoing methods, paths, query parameters and bodies. Use the AI test below to check the new fields, including column choices and folder confirmation. The unreleased v2 totals are 39 Documents and 28 Daily Notes actions. Version 1 keeps 16 and 19 respectively.
+The current check includes 76 scenarios and compares the outgoing methods, paths, query parameters and bodies. Use the AI test below to check the new fields, including column choices and folder confirmation. The 2.7.0 totals for node version 2 are 39 Documents and 28 Daily Notes actions. Version 1 keeps 16 and 19 respectively.
 
 ## Version 2.6.1 checks · AI tool descriptions
 

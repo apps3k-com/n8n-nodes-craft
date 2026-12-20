@@ -16,9 +16,9 @@ Mit **All Documents (Space)** und einer passenden Craft-Verbindung kannst du in 
 
 > **Ab 2.4.2** · Die Dokumentauswahl blendet den Papierkorb aus. **List → All Locations** kann weiterhin Einträge aus dem Papierkorb enthalten. Prüfe deshalb das Ziel vor einem Schreibvorgang.
 
-## Ordner anlegen, verschieben und entfernen · Noch nicht veröffentlicht
+## Ordner anlegen, verschieben und entfernen · Ab 2.7.0
 
-Nutze **Craft Documents** in Node-Version 2 mit **All Documents (Space)**. Diese Aktionen sind in Paket 2.6.1 noch nicht enthalten. Starte mit **Manual Trigger** und einer Eingabe. In der [Ordner-Vorlage](07-development.md) ist **Write Changes** ausgeschaltet.
+Nutze **Craft Documents** in Node-Version 2 mit **All Documents (Space)**. Du brauchst Paket 2.7.0 oder neuer. Starte mit **Manual Trigger** und einer Eingabe. In der [Ordner-Vorlage](07-development.md) ist **Write Changes** ausgeschaltet.
 
 1. Wähle **Folder → Create**. Gib unter **Folder Name** den Namen `Garten` ein. **Destination → Top Level** legt ihn auf der obersten Ebene an.
 2. Klicke auf **Execute step**. In der Ausgabe steht unter `path` der geplante Pfad. `preview` ist `true` und `written` ist `false`. Existiert dort schon ein Ordner dieses Namens, wähle einen anderen Namen.

@@ -1,8 +1,8 @@
 # 06 · Fehlerbehebung
 
-## Ein Ordner oder eine neue Tabelle fehlt · Noch nicht veröffentlicht
+## Ein Ordner oder eine neue Tabelle fehlt · Ab 2.7.0
 
-- **Die Aktion fehlt im Menü.** Die neuen Aktionen sind in Paket 2.6.1 noch nicht enthalten. Prüfe [Version und Updates](08-releases.md). Für [Ordner](02-connections.md) brauchst du **Craft Documents** mit **All Documents (Space)**.
+- **Die Aktion fehlt im Menü.** Wähle Node-Version 2 mit Paket 2.7.0 oder neuer. Prüfe [Version und Updates](08-releases.md). Für [Ordner](02-connections.md) brauchst du **Craft Documents** mit **All Documents (Space)**.
 - **Es ist nichts passiert.** Bei `preview` gleich `true` hast du nur eine Vorschau ausgeführt. Prüfe das Ziel und schalte erst dann **Write Changes** für genau eine Eingabe ein. Steht `unchanged` auf `true`, liegt der Ordner schon am Ziel.
 - **Der Ordner lässt sich nicht löschen.** Prüfe, ob er noch Dokumente oder Unterordner enthält. Lass dir den Pfad erneut anzeigen und übernimm ihn einschließlich der Leerzeichen. Bei zwei gleichlautenden Pfaden benenne einen Ordner in Craft um.
 - **Die Tabelle lässt sich nicht anlegen.** Öffne das Dokument oder die Tagesnotiz in Craft. Prüfe den Tag, vorhandene Tabellennamen und die Namen aller Spalten. Gib unter **Choices** jede Auswahl genau einmal in einer eigenen Zeile ein. [Tabellenformular prüfen](04-collections.md)

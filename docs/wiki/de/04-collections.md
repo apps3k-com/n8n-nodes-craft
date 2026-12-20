@@ -2,9 +2,9 @@
 
 Eine Collection ist eine Tabelle in einem Craft-Dokument oder einer Tagesnotiz. Jede Zeile ist ein Eintrag, jede Spalte ein Feld.
 
-## Eine Tabelle mit eigenen Spalten anlegen · Noch nicht veröffentlicht
+## Eine Tabelle mit eigenen Spalten anlegen · Ab 2.7.0
 
-Für **Collection → Create Collection** brauchst du die neue Fassung von Node-Version 2. Die Aktion fehlt noch in Paket 2.6.1. Starte mit einer der [beiden Tabellenvorlagen](07-development.md) oder mit **Manual Trigger** und einem Craft-Schritt.
+Für **Collection → Create Collection** brauchst du Node-Version 2 und Paket 2.7.0 oder neuer. Starte mit einer der [beiden Tabellenvorlagen](07-development.md) oder mit **Manual Trigger** und einem Craft-Schritt.
 
 1. Öffne **Craft Documents** und wähle unter **Document** ein freigegebenes Dokument über den Titel oder den eingefügten Craft-Link. Das funktioniert in **Selected Documents** und **All Documents (Space)**. In **Craft Daily Notes** gibst du unter **Daily Note Date** den Tag einer vorhandenen Notiz ein, etwa `2027-05-01`. Auch `today`, `yesterday` und `tomorrow` sind möglich.
 2. Wähle **Position → End** für das Ende der Seite oder **Start** für den Anfang. Trage unter **Collection Name** den Namen `Herbs` ein. Nenne die **Title Column** `Plant`. Hier steht später der Name jeder Pflanze.
@@ -16,7 +16,7 @@ Die Titelspalte genügt für eine einfache Liste. Du kannst bis zu 20 weitere Sp
 
 Jede Spalte braucht einen eigenen Namen. Eine gleichnamige Tabelle direkt auf der Seite stoppt den Lauf. Die Aktion ändert keine vorhandenen Tabellen und legt keine Beziehungen zwischen Tabellen an. Für eine tägliche Ausführung wechselt `today` mit dem Tag. Prüfe beim Testen mit einem festen Datum, welche Notiz du ausgewählt hast.
 
-### Checkboxen und Mehrfachauswahl abgleichen · Noch nicht veröffentlicht
+### Checkboxen und Mehrfachauswahl abgleichen · Ab 2.7.0
 
 Wähle die neue Tabelle im Dokument in der [Vorlage für Checkboxen und Mehrfachauswahl](07-development.md) aus. Starte **Sync Items** mit ausgeschaltetem **Write Changes**. Für eine leere Tabelle meldet `summary` zwei neue Zeilen.
 
@@ -81,7 +81,7 @@ Liefert ein Schritt viele Einträge, füge zwischen diesem Schritt und **Sync It
 ### Was beim Speichern gilt
 
 - Jede Zeile braucht einen Titel. Vergleiche Titel, Text oder Zahlen. Achte auf Groß- und Kleinschreibung bei Werten. „007“ bleibt in einer Textspalte erhalten. Doppelte Vergleichswerte in der Eingabe oder mehrere Treffer für eine Zeile stoppen den gesamten Abgleich.
-- Paket 2.6.1 unterstützt Titel, Text, Zahlen und bestehende Einfachauswahlwerte. Die oben beschriebene Erweiterung ergänzt Checkboxen und Mehrfachauswahl. Lass andere Spalten weg. Leere Zellen behalten bisherige Werte. Die Node löscht keine Zeilen.
+- Ab Paket 2.7.0 kannst du Titel, Text, Zahlen, Checkboxen und bestehende Werte für Einfach- und Mehrfachauswahl abgleichen. Lass andere Spalten weg. Leere Zellen behalten bisherige Werte. Die Node löscht keine Zeilen.
 - Wähle unter **Decimal Separator** für `1,25` die Option **Comma (1,25)** und für `1.25` die Option **Point (1.25)**. Lass Tausendertrennzeichen weg. Bereits als Zahlen übergebene Werte bleiben unverändert.
 - Bis zu 50 Datenzeilen und 100.000 Zeichen pro Liste. **Write Limit** zählt nur neue und geänderte Zeilen. Standard ist 10. Bei `withinLimit: false` wird nichts gespeichert. Teile die Liste auf oder erhöhe nach der Prüfung das Limit.
 - Die Node vergleicht beim Speichern erneut und liest das Ergebnis zurück. Währenddessen sollte niemand dieselben Zeilen ändern. [Hilfe bei einem abgebrochenen Lauf](06-troubleshooting.md) · [Vorlage](07-development.md)

@@ -2,9 +2,9 @@
 
 A collection is a table in a Craft document or daily note. Each row is an item and each column is a field.
 
-## Create a table with your own columns · Unreleased
+## Create a table with your own columns · Since 2.7.0
 
-**Collection → Create Collection** requires the upcoming build of node version 2. Package 2.6.1 does not include it yet. Start with one of the [two table examples](07-development.md) or use **Manual Trigger** and one Craft step.
+**Collection → Create Collection** requires node version 2 and package 2.7.0 or later. Start with one of the [two table examples](07-development.md) or use **Manual Trigger** and one Craft step.
 
 1. In **Craft Documents**, select a shared **Document** by searching for its title or pasting a Craft link. This works with both **Selected Documents** and **All Documents (Space)**. In **Craft Daily Notes**, enter the date of an existing note in **Daily Note Date**, such as `2027-05-01`. You can also use `today`, `yesterday` or `tomorrow`.
 2. Set **Position** to **End** to place the table below the page content or **Start** to put it above. Enter `Herbs` as the **Collection Name**. Set **Title Column** to `Plant`. This column will hold the name of each plant.
@@ -16,7 +16,7 @@ For a simple list, the title column is enough. You can add up to 20 extra column
 
 Use a unique name for every column. If a table with that name already exists at the top level of the page, the step stops. This action leaves existing tables alone and cannot link tables through relations. The value of `today` changes each day. Use a fixed date while testing to identify the exact note.
 
-### Compare checkboxes and multiple choices · Unreleased
+### Compare checkboxes and multiple choices · Since 2.7.0
 
 Choose your new document table in the [checkbox and multiple choice example](07-development.md). Run **Sync Items** with **Write Changes** off. For an empty table, `summary` shows two proposed additions.
 
@@ -81,7 +81,7 @@ If a step returns multiple items, add an n8n **Aggregate** step before **Sync It
 ### What gets saved
 
 - Every row needs a title. Match on a title, text or number. Values are case-sensitive. A text column preserves “007”. Duplicate input keys or multiple matches for any row stop the whole batch.
-- Package 2.6.1 supports titles, text, numbers and existing single-select choices. The unreleased feature above adds checkboxes and multiple choices. Leave out other columns. Blank cells preserve saved values. The node never deletes rows.
+- With package 2.7.0 or later, you can compare titles, text, numbers, checkboxes and existing single-select and multi-select choices. Leave out other columns. Blank cells preserve saved values. The node never deletes rows.
 - In **Decimal Separator** choose **Point (1.25)** for `1.25` or **Comma (1,25)** for `1,25`. Omit thousands separators. Numeric values from a previous step keep their value.
 - Each list can contain up to 50 data rows and 100,000 characters. **Write Limit** counts only new and changed rows. It defaults to 10. If `withinLimit` is `false`, the node saves nothing. Split the rows or raise the limit after checking the preview.
 - The node compares again before saving and reads the result back. Avoid concurrent changes to the same rows. [Recover from an interrupted run](06-troubleshooting.md) · [Try the template](07-development.md)

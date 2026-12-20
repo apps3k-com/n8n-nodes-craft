@@ -1,8 +1,8 @@
 # 06 · Troubleshooting
 
-## A folder or new table is missing · Unreleased
+## A folder or new table is missing · Since 2.7.0
 
-- **The action is missing.** Package 2.6.1 does not include these actions yet. Check [versions and updates](08-releases.md). [Folders](02-connections.md) require **Craft Documents** with **All Documents (Space)**.
+- **The action is missing.** Use node version 2 with package 2.7.0 or later. Check [versions and updates](08-releases.md). [Folders](02-connections.md) require **Craft Documents** with **All Documents (Space)**.
 - **Nothing changed.** If `preview` is `true`, you ran a preview. Check the destination before turning on **Write Changes** with a single input item. If `unchanged` is `true`, the folder is already there.
 - **The folder cannot be deleted.** Look for documents and subfolders first. Preview again and copy the path exactly, including spaces. If two paths look the same, rename one folder in Craft.
 - **The table cannot be created.** Open the document or daily note in Craft. Check the date, existing table names and all column names. Under **Choices**, enter each option once on a separate line. [Check the table form](04-collections.md)

@@ -2,7 +2,7 @@
 
 Unter **Settings → Community nodes** siehst du die installierte Paketversion. Vergleiche sie mit [dem Paket auf npm](https://www.npmjs.com/package/n8n-nodes-craft-apps3k). Eine neue Anleitung bedeutet nicht automatisch, dass die zugehörigen Felder schon in deinem n8n verfügbar sind.
 
-## Noch nicht veröffentlicht · Ordner und Tabellen
+## 2.7.0 · 20. Dezember 2026
 
 - In **Craft Documents** mit Space-Zugriff kannst du [Ordner anlegen, verschieben und leere Ordner löschen](02-connections.md). Zum Löschen musst du den vollständigen Pfad bestätigen.
 - In beiden Nodes kannst du [Tabellen mit eigenen Spalten erstellen](04-collections.md). Wähle dafür ein Dokument oder eine vorhandene Tagesnotiz.

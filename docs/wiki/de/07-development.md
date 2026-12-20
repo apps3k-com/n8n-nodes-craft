@@ -30,9 +30,9 @@ Für diese vier Vorlagen brauchst du das Paket 2.6.0 oder neuer. Importiere die 
 
 Vor dem Speichern findest du die einzelnen Schritte unter [Projekte und Papierkorb](02-connections.md), [Tabellen abgleichen](04-collections.md) und [Absätze bearbeiten](05-blocks-files.md).
 
-## Ordner und Tabellen planen · Noch nicht veröffentlicht
+## Ordner und Tabellen planen · Ab 2.7.0
 
-Diese vier Vorlagen benötigen die neue Fassung von Node-Version 2. In Paket 2.6.1 fehlen die Aktionen noch. Importiere die Datei wie oben beschrieben. Lass **Write Changes** aus und prüfe nach dem Start, ob `preview` auf `true` und `written` auf `false` steht.
+Diese vier Vorlagen benötigen Node-Version 2 und Paket 2.7.0 oder neuer. Importiere die Datei wie oben beschrieben. Lass **Write Changes** aus und prüfe nach dem Start, ob `preview` auf `true` und `written` auf `false` steht.
 
 | Vorlage | So probierst du sie aus | Ergebnis |
 | --- | --- | --- |

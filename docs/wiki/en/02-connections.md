@@ -16,9 +16,9 @@ Choose **All Documents (Space)** with a matching Craft connection. Node version 
 
 > **Since 2.4.2** · The document picker hides trashed documents. **List → All Locations** can still include items in Trash. Verify the destination before writing.
 
-## Create, move and remove folders · Unreleased
+## Create, move and remove folders · Since 2.7.0
 
-Use **Craft Documents** node version 2 with **All Documents (Space)**. Package 2.6.1 does not include these actions yet. Start with **Manual Trigger** and one input item. The [folder example](07-development.md) starts with **Write Changes** off.
+Use **Craft Documents** node version 2 with **All Documents (Space)**. You need package 2.7.0 or later. Start with **Manual Trigger** and one input item. The [folder example](07-development.md) starts with **Write Changes** off.
 
 1. Choose **Folder → Create**. Enter `Garden` in **Folder Name**. Keep **Destination → Top Level** to place it at the top of the space.
 2. Click **Execute step**. Check the proposed `path` in the output. You should see `preview` set to `true` and `written` set to `false`. If a folder with that name already exists there, choose another name.

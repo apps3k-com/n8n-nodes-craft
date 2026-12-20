@@ -8,7 +8,7 @@ Implemented features include named document, collection, folder and task
 selectors, direct IDs, local picker pagination, space document management,
 task operations, collection schema compatibility and clear selection errors.
 
-Unreleased work adds Space folder creation, moves and deletion of empty
+Version 2.7.0 adds Space folder creation, moves and deletion of empty
 folders with path confirmation. Both nodes can preview a new table and
 its columns before saving. Sync Items accepts checkboxes and multiple
 choices. Four manual examples cover the new forms and the comparison.

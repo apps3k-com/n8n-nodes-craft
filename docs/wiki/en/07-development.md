@@ -30,9 +30,9 @@ These four examples require package 2.6.0 or later. Import the file as described
 
 Before saving, follow the steps for [projects and Trash](02-connections.md), [comparing rows](04-collections.md) and [editing paragraphs](05-blocks-files.md).
 
-## Plan folders and tables · Unreleased
+## Plan folders and tables · Since 2.7.0
 
-These four examples require the upcoming build of node version 2. Package 2.6.1 does not have these actions yet. Import a file as described above. Keep **Write Changes** off, run the workflow and check that `preview` is `true` and `written` is `false`.
+These four examples require node version 2 and package 2.7.0 or later. Import a file as described above. Keep **Write Changes** off, run the workflow and check that `preview` is `true` and `written` is `false`.
 
 | Example | What to try | Result |
 | --- | --- | --- |

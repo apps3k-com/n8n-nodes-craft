@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-12-20
+
 ### Added
 
 - **Craft Documents → Folder** with **All Documents (Space)** can create and move folders by name and path. **Delete Empty Folder** requires an exact path confirmation and checks for documents and subfolders again before deleting.

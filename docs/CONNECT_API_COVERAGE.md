@@ -1,6 +1,6 @@
 # Craft Connect API coverage
 
-## Unreleased · Node version 2
+## 2.7.0 · Node version 2
 
 - The [Space API](https://connect.craft.do/api-docs/space) supplies `GET /folders` for previews and readback. **Create** sends a single entry with `name` and optional `parentFolderId` to `POST /folders`. **Move** sends one ID and a nested destination object to `PUT /folders/move`. Selecting the current parent skips the write.
 - **Delete Empty Folder** accepts one exact path. It checks the folder count, child list, `GET /documents?folderId=…` and a fresh tree before `DELETE /folders`. It checks the returned ID and reads the tree again. This is a client-side check. There is no lock between checking and deleting. The node does not offer a recursive delete or rely on where Craft might move remaining content.
@@ -110,7 +110,7 @@ request fields:
 
 The rendered HTML omits some array-item details even though the downloadable
 schema exposes them. Because the Space page gives conflicting descriptions of
-folder deletion, the unreleased operation is restricted to empty folders.
+folder deletion, the operation in version 2.7.0 is restricted to empty folders.
 
 ## Search parameter distinction
 

@@ -2,7 +2,7 @@
 
 Check the installed package version under **Settings → Community nodes**. Compare it with [the package on npm](https://www.npmjs.com/package/n8n-nodes-craft-apps3k). This guide can describe features before your n8n installation has them.
 
-## Unreleased · Folders and tables
+## 2.7.0 · December 20, 2026
 
 - With Space access, **Craft Documents** lets you [create and move folders or delete an empty folder](02-connections.md). Confirm the full path before deleting.
 - Both nodes can [create a table with your own columns](04-collections.md) in a document or an existing daily note.
