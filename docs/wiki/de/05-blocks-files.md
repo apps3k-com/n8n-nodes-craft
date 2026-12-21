@@ -2,9 +2,9 @@
 
 Ein Block ist zum Beispiel ein Absatz, eine Überschrift oder ein Anhang. Mit **Block → Get** liest du den Inhalt eines Dokuments oder einer Tagesnotiz und findest die Kennungen der einzelnen Blöcke.
 
-## Inhalte ohne Kennungen einfügen · Noch nicht veröffentlicht
+## Inhalte ohne Kennungen einfügen · Ab 2.8.0
 
-Diese Schritte benötigen Node-Version 2 mit den neuen Aktionen. Paket 2.7.0 enthält sie noch nicht. Verwende für den ersten Versuch ein eigenes Testdokument oder eine vorhandene Tagesnotiz. [Prüfe zuerst den Space](02-connections.md).
+Diese Schritte benötigen Node-Version 2 und Paket 2.8.0 oder neuer. Verwende für den ersten Versuch ein eigenes Testdokument oder eine vorhandene Tagesnotiz. [Prüfe zuerst den Space](02-connections.md).
 
 1. Verbinde **Manual Trigger** mit **Craft Documents** oder **Craft Daily Notes**. Wähle **Block → Add Content**.
 2. Wähle unter **Document** ein freigegebenes Dokument. Für eine Tagesnotiz gibst du unter **Daily Note Date** den Tag ein. Ein festes Datum wie `2027-05-03` bleibt auch morgen gleich.

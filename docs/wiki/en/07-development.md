@@ -43,9 +43,9 @@ These four examples require node version 2 and package 2.7.0 or later. Import a 
 
 Both tables include **Count**, **Season** and **In stock**. In the document, **Season** allows multiple choices. In the daily note it allows one. For the fourth example, first save the empty table from the document example once in your test document. Turn **Write Changes** off again. See [folders](02-connections.md) and [tables](04-collections.md) for the next steps.
 
-## Check the Space and preview content · Unreleased
+## Check the Space and preview content · Since 2.8.0
 
-These five templates need node version 2 with the new actions. Package 2.7.0 does not include them yet. Import the file as described above and select the matching connection. All templates leave Craft unchanged with the supplied settings.
+These five templates need node version 2 and package 2.8.0 or later. Import the file as described above and select the matching connection. All templates leave Craft unchanged with the supplied settings.
 
 | Template | How to try it | Result |
 | --- | --- | --- |

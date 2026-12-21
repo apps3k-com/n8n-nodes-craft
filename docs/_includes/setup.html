@@ -66,7 +66,7 @@
     </li>
   {% endif %}
   </ol>
-  <p>{% if lang == 'de' %}<strong>Noch nicht veröffentlicht</strong> · Mit Node-Version 2 und der neuen Aktion <strong>Connection → Get Info</strong> kannst du auch bei einem leeren Space den Namen und das Datum prüfen. <a href="{{ handbook | append: '02-connections.html' | relative_url }}">Space prüfen</a>{% else %}<strong>Unreleased</strong> · With node version 2 and the new <strong>Connection → Get Info</strong> action you can check the name and local date even in an empty Space. <a href="{{ handbook | append: '02-connections.html' | relative_url }}">Check the Space</a>{% endif %}</p>
+  <p>{% if lang == 'de' %}<strong>Ab 2.8.0</strong> · Mit Node-Version 2 und der neuen Aktion <strong>Connection → Get Info</strong> kannst du auch bei einem leeren Space den Namen und das Datum prüfen. <a href="{{ handbook | append: '02-connections.html' | relative_url }}">Space prüfen</a>{% else %}<strong>Since 2.8.0</strong> · With node version 2 and the new <strong>Connection → Get Info</strong> action you can check the name and local date even in an empty Space. <a href="{{ handbook | append: '02-connections.html' | relative_url }}">Check the Space</a>{% endif %}</p>
   <nav class="next" aria-label="{% if lang == 'de' %}Weiterlesen{% else %}Read more{% endif %}">
     <a href="{{ handbook | append: '06-troubleshooting.html' | relative_url }}">{% if lang == 'de' %}Der Test schlägt fehl{% else %}My test failed{% endif %}</a>
     <a href="{{ handbook | append: '07-development.html' | relative_url }}">{% if lang == 'de' %}Ersten Workflow bauen{% else %}Build a workflow{% endif %}</a>

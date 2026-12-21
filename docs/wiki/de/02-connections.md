@@ -2,9 +2,9 @@
 
 Der Zugriff hängt von deiner Verbindung in Craft ab. Wähle in n8n denselben Bereich. Wer nur ein Projekt bearbeitet, kann die Freigabe auf dessen Dokumente beschränken.
 
-## Space und Datum prüfen · Noch nicht veröffentlicht
+## Space und Datum prüfen · Ab 2.8.0
 
-Wenn du mehrere Verbindungen hast, kannst du vor dem ersten Schreiben prüfen, wo der Schritt arbeitet. Dafür brauchst du Node-Version 2 mit dieser neuen Funktion. In Paket 2.7.0 fehlt sie noch.
+Wenn du mehrere Verbindungen hast, kannst du vor dem ersten Schreiben prüfen, wo der Schritt arbeitet. Dafür brauchst du Node-Version 2 und Paket 2.8.0 oder neuer.
 
 1. Verbinde **Manual Trigger** mit **Craft Documents** oder **Craft Daily Notes** und wähle deine Verbindung.
 2. Wähle **Connection → Get Info** und dann **Execute step**. In Craft wird nichts geändert.

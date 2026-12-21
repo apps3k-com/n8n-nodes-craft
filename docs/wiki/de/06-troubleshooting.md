@@ -1,8 +1,8 @@
 # 06 · Fehlerbehebung
 
-## Die Textstelle fehlt oder der Schritt stoppt · Noch nicht veröffentlicht
+## Die Textstelle fehlt oder der Schritt stoppt · Ab 2.8.0
 
-Die neuen [Aktionen für Inhalte](05-blocks-files.md) benötigen Node-Version 2 mit diesen Funktionen. In 2.7.0 sind sie noch nicht verfügbar.
+Die neuen [Aktionen für Inhalte](05-blocks-files.md) benötigen Node-Version 2 und Paket 2.8.0 oder neuer.
 
 - **Falscher Tag oder falsche Seite** – Prüfe mit **Connection → Get Info** den Space und sein Datum. Wähle die vorhandene Notiz mit einem festen Datum oder öffne das Dokument in Craft und prüfe seine Freigabe.
 - **Die Zeile fehlt** – Unter **Selected Text** kannst du auch eine Überschrift wählen. **Paragraph** zeigt einfache Absätze. Beide Listen brauchen einen Änderungszeitpunkt von Craft und überspringen eingerückte Zeilen. Stehen unter der gewählten Zeile Unterpunkte, wähle als Einfügestelle **Before Selected Text** bei der nächsten Überschrift.

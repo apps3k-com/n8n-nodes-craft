@@ -32,7 +32,7 @@ collection filters, block positions and attachment names. The
 [public guide](https://apps3k-com.github.io/n8n-nodes-craft/) includes
 connection-specific setup and troubleshooting in two languages.
 
-Unreleased work adds Space and date information, guided text styles, comments,
+Version 2.8.0 adds Space and date information, guided text styles, comments,
 paragraph moves and guarded paragraph deletion. Markdown insertion and uploads
 can use a searchable text reference. The earlier ID-based controls remain available.
 

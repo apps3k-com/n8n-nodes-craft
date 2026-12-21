@@ -43,9 +43,9 @@ Diese vier Vorlagen benötigen Node-Version 2 und Paket 2.7.0 oder neuer. Import
 
 Die beiden Tabellen enthalten die Zusatzspalten **Count**, **Season** und **In stock**. Im Dokument erlaubt **Season** mehrere Werte, in der Tagesnotiz einen. Für das vierte Beispiel speichere die leere Tabelle aus dem Dokumentbeispiel einmal in deinem Testdokument. Schalte danach **Write Changes** wieder aus. Mehr dazu unter [Ordner](02-connections.md) und [Tabellen](04-collections.md).
 
-## Space und Inhalte prüfen · Noch nicht veröffentlicht
+## Space und Inhalte prüfen · Ab 2.8.0
 
-Diese fünf Vorlagen benötigen Node-Version 2 mit den neuen Aktionen. In Paket 2.7.0 fehlen sie noch. Importiere die Datei wie oben beschrieben und wähle die passende Verbindung. Keine Vorlage schreibt mit ihren Voreinstellungen nach Craft.
+Diese fünf Vorlagen benötigen Node-Version 2 und Paket 2.8.0 oder neuer. Importiere die Datei wie oben beschrieben und wähle die passende Verbindung. Keine Vorlage schreibt mit ihren Voreinstellungen nach Craft.
 
 | Vorlage | So probierst du sie aus | Ergebnis |
 | --- | --- | --- |

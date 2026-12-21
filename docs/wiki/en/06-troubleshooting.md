@@ -1,8 +1,8 @@
 # 06 · Troubleshooting
 
-## The line is missing or the step stopped · Unreleased
+## The line is missing or the step stopped · Since 2.8.0
 
-The new [content actions](05-blocks-files.md) require node version 2 with these features. Package 2.7.0 does not include them yet.
+The new [content actions](05-blocks-files.md) require node version 2 and package 2.8.0 or later.
 
 - **Wrong day or page** – Check the Space and its date with **Connection → Get Info**. Select the existing note by a fixed date or open the document in Craft and check sharing.
 - **Missing line** – **Selected Text** can include headings. **Paragraph** shows plain paragraphs. Both lists require a last edit time from Craft and skip indented lines. To keep indented children with their parent, use **Before Selected Text** at the next heading.

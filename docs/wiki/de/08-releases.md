@@ -2,12 +2,12 @@
 
 Unter **Settings → Community nodes** siehst du die installierte Paketversion. Vergleiche sie mit [dem Paket auf npm](https://www.npmjs.com/package/n8n-nodes-craft-apps3k). Eine neue Anleitung bedeutet nicht automatisch, dass die zugehörigen Felder schon in deinem n8n verfügbar sind.
 
-## Noch nicht veröffentlicht
+## 2.8.0 · 21. Dezember 2026
 
 - In Node-Version 2 zeigen beide Nodes mit [Connection → Get Info](02-connections.md) den verbundenen Space und das Datum vor Ort.
 - [Add Content, Add Comment, Move Paragraph und Delete Paragraph](05-blocks-files.md) bieten eine Vorschau. Zum Löschen musst du den Absatztext bestätigen. Die [fünf neuen Vorlagen](07-development.md) ändern mit den Voreinstellungen nichts in Craft.
 - Beim Einfügen von Markdown und beim Hochladen von Dateien kannst du die Position über eine Textzeile wählen. Diese Aktionen schreiben weiterhin sofort.
-- Bestehende Workflows, Verbindungen und Kennungen bleiben gültig. Du musst nichts umstellen. In Paket 2.7.0 fehlen die neuen Aktionen noch.
+- Bestehende Workflows, Verbindungen und Kennungen bleiben gültig. Du musst nichts umstellen.
 
 ## 2.7.0 · 20. Dezember 2026
 

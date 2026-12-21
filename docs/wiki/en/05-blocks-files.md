@@ -2,9 +2,9 @@
 
 A paragraph, heading or attachment is a block. Use **Block → Get** to read the content of a document or daily note and find the individual block IDs.
 
-## Add content without looking up IDs · Unreleased
+## Add content without looking up IDs · Since 2.8.0
 
-These steps need node version 2 with the new actions. Package 2.7.0 does not include them yet. Start with a test document or an existing daily note of your own. [Check the Space first](02-connections.md).
+These steps need node version 2 and package 2.8.0 or later. Start with a test document or an existing daily note of your own. [Check the Space first](02-connections.md).
 
 1. Connect **Manual Trigger** to **Craft Documents** or **Craft Daily Notes**. Choose **Block → Add Content**.
 2. Pick a shared document under **Document**. For a daily note, enter the day under **Daily Note Date**. A fixed date such as `2027-05-03` still points to the same day tomorrow.

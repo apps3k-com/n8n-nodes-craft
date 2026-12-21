@@ -85,29 +85,29 @@ its documentation and tests are included in the same change.
 
 ## Documentation destinations and audience boundary
 
-- The existing Craft copies are [Deutsch](craftdocs://open?blockId=7BB4EA02-A628-45A2-BC16-539C59724748&spaceId=795ef48a-f554-14a8-afa5-a503c41068a6) and [English](craftdocs://open?blockId=F04E0ABB-8657-47F4-8350-A20206E0A6FB&spaceId=795ef48a-f554-14a8-afa5-a503c41068a6).
-  Space: `795ef48a-f554-14a8-afa5-a503c41068a6`. Preserve these page IDs and their language assignment.
-- These German/English handbooks, README, CHANGELOG and `docs/` are public.
+- The two handbooks and changelog have a private Craft mirror. Keep its
+  Space, folder, document, chapter and appendix IDs in the private working
+  copy. Never copy the map or editor URLs to a public branch. Resolve
+  each destination and verify its root block ID against the private map
+  before writing. Preserve chapter IDs and languages.
+- The bilingual handbooks, README, CHANGELOG and public guides are for users.
   Include product usage and generic examples only. Never publish internal hosts,
-  account/vault identifiers, credential procedures, private tracker references,
+  account or vault identifiers, credential procedures, private tracker references,
   customer inventory, deployment logs or organization-specific runbooks there.
-- Internal operations, architecture/runbooks, access procedures and detailed test
-  evidence belong only in [Internal Documentation](craftdocs://open?blockId=D74221B9-E838-4693-B53B-78574BBB39B6&spaceId=795ef48a-f554-14a8-afa5-a503c41068a6).
-  Do not mirror those details into public Markdown or link to this page from the
-  public handbooks. This agent instruction file records the destination only.
-- The [public Changelog](craftdocs://open?blockId=3E5464FC-C3C6-4387-ADFB-DE3D5CAFC8C7&spaceId=795ef48a-f554-14a8-afa5-a503c41068a6)
-  is the Craft counterpart of `CHANGELOG.md`. Keep user-facing release notes in
-  sync, retain historical version/date boundaries and keep Unreleased separate.
-- Before publication, review both languages and the changelog for internal data.
-  Inspect the intended Craft page first, preserve existing IDs and read changes back.
-- Use the **Craft apps3k shared** MCP. Resolve the link and read the target before
-  edits; use the existing chapters instead of creating duplicate roots. Updates
-  to the user-designated documentation are authorized within the requested scope.
-- Keep the same numbered chapters in both languages. To mirror released
-  changes in Craft, read the mapped pages first and reconcile independent
-  edits. Verify updates by reading them back. If the connector cannot reach
-  the target space, finish the repository work and report which Craft copies
-  remain pending. The mapping is in `docs/wiki/craft-pages.json`.
+  Keep internal operations, architecture, access procedures and detailed test
+  evidence in separate private documentation. Its former Space was retired.
+  Do not link private material from the handbooks or expose the ID map on Pages.
+- Use the designated Craft connector. Check the Space ID before editing. Read
+  the mapped pages, reconcile independent edits and update them in place.
+  The legacy guide under Public Sites is outside this mapping.
+  Updates to the user-designated documentation are authorized within the requested scope.
+- Mirror all eight numbered chapters in each language and keep their internal
+  links, language switch and navigation working. Preserve the nested examples in chapter 7.
+  Point published downloads at GitHub Pages after checking the files. Preserve the release dates and version boundaries
+  from `CHANGELOG.md` and keep Unreleased separate.
+- Read changes back, following every page cursor. Check chapter targets,
+  downloads and changelog links. If a target is inaccessible, finish the
+  repository work and report which Craft copies remain pending.
 - GitHub Wiki is retired. Do not initialize it or restore the old wiki-sync job.
   There is no automatic Craft publishing workflow. Plane remains the task tracker.
 
@@ -119,7 +119,7 @@ its documentation and tests are included in the same change.
 | User guide: setup, tasks, collections, uploads | `docs/wiki/de/` / `docs/wiki/en/`, chapters 1–5 |
 | Troubleshooting and validation | Chapter 6; `docs/VALIDATION.md` |
 | User workflow examples | Public chapter 7 |
-| Internal architecture, operations and development | Internal Documentation above |
+| Internal architecture, operations and development | Private internal documentation |
 | User versions and updates | Public chapter 8 |
-| Internal release and contribution workflow | Internal Documentation above |
+| Internal release and contribution workflow | Private internal documentation |
 | Credential setup | [Documents](https://apps3k-com.github.io/n8n-nodes-craft/setup/documents/) and [Daily Notes](https://apps3k-com.github.io/n8n-nodes-craft/setup/daily-notes/) |

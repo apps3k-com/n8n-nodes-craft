@@ -1,6 +1,6 @@
 # Craft Connect API coverage
 
-## Unreleased · Guided content in node version 2
+## 2.8.0 · Guided content in node version 2
 
 - **Connection → Get Info** reads `GET /connection` and returns the Space name, time zone, local date and two clocks. It omits requester details and URL templates. It does not test write permission.
 - **Block → Add Content** builds an ordered `POST /blocks` from up to 20 lines. It escapes literal text, sets explicit Craft styles and verifies the returned order and content. This is a node limit. The older **Insert** operation still parses Markdown.

@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-12-21
+
 ### Added
 
 - Both nodes now offer **Connection → Get Info** in node version 2. Check the Space name, local date, time zone and clocks without reading a document.

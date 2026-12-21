@@ -2,9 +2,9 @@
 
 The connection in Craft determines what you can access. Pick the matching scope in n8n. If you only work on a single project, you can share just its documents.
 
-## Check the Space and its date · Unreleased
+## Check the Space and its date · Since 2.8.0
 
-If you use several connections, check the destination before your first write. This requires node version 2 with the new action. Package 2.7.0 does not include it yet.
+If you use several connections, check the destination before your first write. This requires node version 2 and package 2.8.0 or later.
 
 1. Connect **Manual Trigger** to **Craft Documents** or **Craft Daily Notes** and select your connection.
 2. Choose **Connection → Get Info**, then **Execute step**. This changes nothing in Craft.

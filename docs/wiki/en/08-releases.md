@@ -2,12 +2,12 @@
 
 Check the installed package version under **Settings → Community nodes**. Compare it with [the package on npm](https://www.npmjs.com/package/n8n-nodes-craft-apps3k). This guide can describe features before your n8n installation has them.
 
-## Unreleased
+## 2.8.0 · December 21, 2026
 
 - In node version 2 both nodes show the connected Space and its local date with [Connection → Get Info](02-connections.md).
 - [Add Content, Add Comment, Move Paragraph and Delete Paragraph](05-blocks-files.md) offer a preview. Deleting a paragraph requires its exact text. The [five new examples](07-development.md) start without writing to Craft.
 - Position Markdown and file uploads by selecting text. These actions still write immediately.
-- Existing workflows, credentials and IDs continue to work. No migration is needed. Package 2.7.0 does not include the new actions yet.
+- Existing workflows, credentials and IDs continue to work. No migration is needed.
 
 ## 2.7.0 · December 20, 2026
 
